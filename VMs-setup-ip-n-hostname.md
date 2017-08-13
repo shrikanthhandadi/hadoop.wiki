@@ -1,10 +1,10 @@
 #### Introduction
 Document guides to setup a fixed IP for VMs & few other things we need to take care while we have connect to each other hosts seamlessly say via SSH connections. Here we do not use any DNS lookup or anything, rather hosts file will be manually added with entries.
 Assuming we have below set of IP mappings & krbserver.exp.com is for kerberos service
-192.168.1.151 server1.exp.com  krbserver.exp.com
+*192.168.1.151 server1.exp.com  krbserver.exp.com  
 192.168.1.152 server2.exp.com  
 192.168.1.153 server3.exp.com  
-192.168.1.154 server4.exp.com  
+192.168.1.154 server4.exp.com*  
 
 #### Steps
 * Edit file /etc/network/interfaces & append with below content assuming the IP address is 192.168.1.151. We need to repeat the same for all other hosts
