@@ -20,3 +20,10 @@ Below are the list of screenshots with the entry that guides how to create a vir
 It is essential to choose the network type to be bridged if you are using wireless router for internet connection and would like to use the internet in the guest OS.
 
 
+![](https://github.com/shrikanthhandadi/hadoop/blob/master/hadoop-setup/images/vmsetup/vm1.png)
+![](https://github.com/shrikanthhandadi/hadoop/blob/master/hadoop-setup/images/vmsetup/vm2.png)
+![](https://github.com/shrikanthhandadi/hadoop/blob/master/hadoop-setup/images/vmsetup/vm3.png)
+
+![](https://github.com/shrikanthhandadi/hadoop/blob/master/hadoop-setup/images/vmsetup/vm4.png)
+![](https://github.com/shrikanthhandadi/hadoop/blob/master/hadoop-setup/images/vmsetup/vm5.png)
+
