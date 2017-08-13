@@ -130,6 +130,11 @@ sudo sed -i 's/#   GSSAPIAuthentication no/GSSAPIAuthentication yes/g' /etc/ssh/
 sudo sed -i 's/    GSSAPIDelegateCredentials no/    GSSAPIDelegateCredentials yes/g' /etc/ssh/ssh_config 
 ```
 
+*Restart SSH service
+```
+sudo invoke-rc.d ssh restart
+```
+
 ### Demo of user authentication using kerberos
 Lets say user called kuser1 who is local user of server server2.exp.com & he will be logging in from node server3.exp.com. Per kerberos model kuser1 & host server2.exp.com will be addded to kerberos principals & underneath ssh will delegate the login.
 
