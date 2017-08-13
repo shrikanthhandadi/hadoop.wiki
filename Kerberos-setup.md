@@ -139,7 +139,7 @@ Lets say user called kuser1 who is local user of server server2.exp.com & he wil
 sudo kadmin -p kadmin1/admin 
 	addpol -minlength 1 -minclasses 1 host
 	addprinc -policy host -randkey host/server2.exp.com
-	ktadd -k /etc/krb5.keytab -norandkey host/server2.exp.com
+	ktadd -k /etc/krb5.keytab -randkey host/server2.exp.com
 ```
 * Add user also into kerberos database & remember the password
 ```
