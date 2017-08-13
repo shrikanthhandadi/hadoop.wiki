@@ -1,5 +1,5 @@
 Welcome to the hadoop wiki!
 
-VM setup
-Kerberos setup
 
+1. VM Setup
+2. [Kerberos setup](https://github.com/shrikanthhandadi/hadoop/wiki/Kerberos-setup)
