@@ -38,7 +38,7 @@ sudo sh -c 'echo "server1.exp.com" > /etc/hostname'
 
 * Update the hosts file with all the servers with below content
 ```
-sudo sed -i '3i 192.168.1.151 server1.exp.com krbserver.exp.com \n192.168.1.152 server2.exp.com \n192.168.1.153 server3.exp.com\n192.168.1.154 server4.exp.com\n' hosts
+sudo sed -i '3i 192.168.1.151 server1.exp.com krbserver.exp.com \n192.168.1.152 server2.exp.com \n192.168.1.153 server3.exp.com\n192.168.1.154 server4.exp.com\n' /etc/hosts
 ```
 ```
 192.168.1.151 server1.exp.com  krbserver.exp.com
