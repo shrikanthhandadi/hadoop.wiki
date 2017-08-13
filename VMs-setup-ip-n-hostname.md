@@ -27,14 +27,18 @@ gateway 192.168.1.1
 netmask 255.255.255.0
 dns-nameservers 8.8.4.4 8.8.8.8
 ```
+* Now we are good to reboot the server & can connect to the server externally using putty 
+```
+sudo rebooot
+```
 * Update the hostname to server1.exp.com
 ```
-sudo vi /etc/hostname
+sudo sh -c 'echo "server1.exp.com" > /etc/hostname'
 ```
 
 * Update the hosts file with all the servers with below content
 ```
-sudo vi /etc/hosts
+sudo sed -i '3i 192.168.1.151 server1.exp.com krbserver.exp.com \n192.168.1.152 server2.exp.com \n192.168.1.153 server3.exp.com\n192.168.1.154 server4.exp.com\n' hosts
 ```
 ```
 192.168.1.151 server1.exp.com  krbserver.exp.com
@@ -45,10 +49,7 @@ sudo vi /etc/hosts
 
 * Now if you are using windows update hosts file located at `C:\Windows\System32\drivers\etc\hosts` with above content
 
-* Now restart the VMs & you should be able to access the hosts via fixed IP.
-```
-sudo reboot
-```
+
 
 If you are using windows as host OS, you can use tools like superputty to access the hosts.
 
