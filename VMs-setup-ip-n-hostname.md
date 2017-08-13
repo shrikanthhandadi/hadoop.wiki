@@ -7,6 +7,10 @@ Assuming we have below set of IP mappings & krbserver.exp.com is for kerberos se
 192.168.1.154 server4.exp.com*  
 
 #### Steps
+* Install SSH server so that we would be ablt to switch over to connect to servers remotely
+```
+sudo apt-get install openssh-server
+```
 * Edit file /etc/network/interfaces & append with below content assuming the IP address is 192.168.1.151. We need to repeat the same for all other hosts
 
 ```
