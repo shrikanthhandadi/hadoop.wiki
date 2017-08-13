@@ -130,7 +130,7 @@ sudo sed -i 's/#   GSSAPIAuthentication no/GSSAPIAuthentication yes/g' /etc/ssh/
 sudo sed -i 's/    GSSAPIDelegateCredentials no/    GSSAPIDelegateCredentials yes/g' /etc/ssh/ssh_config 
 ```
 
-*Restart SSH service
+* Restart SSH service
 ```
 sudo invoke-rc.d ssh restart
 ```
