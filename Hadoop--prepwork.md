@@ -21,5 +21,19 @@ sudo apt-get install oracle-java8-installer
 ```
 which java
 java -version
+ls -ltr /usr/bin/java /etc/alternatives/java
 ```
+
+### Downloads
+Download Hadoop & Hive which we will set up to directory of your choice, say ~/downloads/hadoop
+
+* Download Hadoop
+```
+wget -P ~/downloads/hadoop http://www-us.apache.org/dist/hadoop/common/hadoop-2.8.1/hadoop-2.8.1.tar.gz
+```
+* Download Hive
+```
+wget -P ~/downloads/hadoop http://www-eu.apache.org/dist/hive/hive-2.3.0/apache-hive-2.3.0-bin.tar.gz
+```
+
 
