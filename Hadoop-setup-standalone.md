@@ -46,3 +46,10 @@ sudo chmod 50 /usr/local/hadoop/pseudo/hadoop-2.8.1/etc/hadoop/container-executo
 ```
 sudo sed -i 's/${JAVA_HOME}/\/usr\/lib\/jvm\/java-8-oracle/' /usr/local/hadoop/pseudo/hadoop-2.8.1/etc/hadoop/hadoop-env.sh
 ```
+
+* Update hadoop-policy.xml
+```
+sudo sed -i 's/<configuration>/<configuration>\n\t<property>\n\t\t<name>security.inter.tracker.protocol.acl<\/name>\n\t\t<value>*<\/value>\n\t\t<description>ACL for InterTrackerProtocol, which is used by tasktrackers to communicate with the jobtracker.<\/description>\n\t<\/property>/' /usr/local/hadoop/pseudo/hadoop-2.8.1/etc/hadoop/hadoop-policy.xml
+
+sudo sed -i 's/\t/    /g' /usr/local/hadoop/pseudo/hadoop-2.8.1/etc/hadoop/hadoop-policy.xml
+```
