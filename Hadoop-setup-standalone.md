@@ -29,3 +29,12 @@ sudo sed -i 's/<configuration>/<configuration>\n\t<property>\n\t\t<name>yarn.nod
 ```
 sudo sed -i 's/\t/    /g' /usr/local/hadoop/pseudo/hadoop-2.8.1/etc/hadoop/yarn-site.xml
 ```
+
+* Update mapred-site.xml
+```
+sudo cp /usr/local/hadoop/pseudo/hadoop-2.8.1/etc/hadoop/mapred-site.xml.template /usr/local/hadoop/pseudo/hadoop-2.8.1/etc/hadoop/mapred-site.xml
+
+sudo sed -i 's/<configuration>/<configuration>\n\t<property>\n\t\t<name>mapreduce.framework.name<\/name>\n\t\t<value>yarn<\/value>\n\t<\/property>\n\t<property>\n\t\t<name>mapreduce.app-submission.cross-platform<\/name>\n\t\t<value>true<\/value>\n\t<\/property>\n\t<property>\n\t\t<name>mapred.map.child.java.opts<\/name>\n\t\t<value>-Xdebug -Xrunjdwp:transport=dt_socket,address=5001,server=y,suspend=n<\/value>\n\t<\/property>\n\n\t<property>\n\t\t<name>mapreduce.jobhistory.address<\/name>\n\t\t<value>0.0.0.0:10020<\/value>\n\t<\/property>\n\t<property>\n\t\t<name>mapreduce.jobhistory.keytab<\/name>\n\t\t<value>\/usr\/local\/hadoop\/secure\/keytabs\/mapred.keytab<\/value>\n\t<\/property>\n\t<property>\n\t\t<name>mapreduce.jobhistory.principal<\/name>\n\t\t<value>mapred\/namenode.exp.com@EXP.COM<\/value>\n\t<\/property>\n\n\t<!-- To enable SSL -->\t\n\t<property>\n\t\t<name>mapreduce.jobhistory.http.policy<\/name>\n\t\t<value>HTTPS_ONLY<\/value>\n\t<\/property>/' /usr/local/hadoop/pseudo/hadoop-2.8.1/etc/hadoop/mapred-site.xml
+
+sudo sed -i 's/\t/    /g' /usr/local/hadoop/pseudo/hadoop-2.8.1/etc/hadoop/mapred-site.xml
+```
