@@ -41,3 +41,8 @@ sudo sh -c 'echo "yarn.nodemanager.linux-container-executor.group=hadoop\nbanned
 
 sudo chmod 50 /usr/local/hadoop/pseudo/hadoop-2.8.1/etc/hadoop/container-executor.cfg
 ```
+
+* Update hadoop-env.sh 
+```
+sudo sed -i 's/${JAVA_HOME}/\/usr\/lib\/jvm\/java-8-oracle/' /usr/local/hadoop/pseudo/hadoop-2.8.1/etc/hadoop/hadoop-env.sh
+```
