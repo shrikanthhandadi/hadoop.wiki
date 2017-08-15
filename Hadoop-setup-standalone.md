@@ -21,3 +21,11 @@ sudo sed -i 's/<configuration>/<configuration>\n\t<property>\n\t\t<name>dfs.repl
 ```
 sudo sed -i 's/\t/    /g' /usr/local/hadoop/pseudo/hadoop-2.8.1/etc/hadoop/hdfs-site.xml
 ```
+
+* Update yarn-site.xml
+```
+sudo sed -i 's/<configuration>/<configuration>\n\t<property>\n\t\t<name>yarn.nodemanager.aux-services<\/name>\n\t\t<value>mapreduce_shuffle<\/value>\n\t<\/property>\n\t<property>\n\t\t<name>yarn.nodemanager.vmem-pmem-ratio<\/name>\n\t\t<value>4<\/value>\n\t<\/property>\n\t<property>\n\t\t<name>yarn.log-aggregation-enable<\/name>\n\t\t<value>true<\/value>\n\t<\/property>\n\n\t<property>\n\t\t<name>yarn.resourcemanager.keytab<\/name>\n\t\t<value>\/usr\/local\/hadoop\/secure\/keytabs\/yarn.keytab<\/value>\n\t<\/property>\n\t<property>\n\t\t<name>yarn.resourcemanager.principal<\/name>\n\t\t<value>yarn\/_HOST@EXP.COM<\/value>\n\t<\/property>\n\t<property>\n\t\t<name>yarn.nodemanager.keytab<\/name>\n\t\t<value>\/usr\/local\/hadoop\/secure\/keytabs\/yarn.keytab<\/value>\n\t<\/property>\n\t<property>\n\t\t<name>yarn.nodemanager.principal<\/name>\n\t\t<value>yarn\/_HOST@EXP.COM<\/value>\n\t<\/property>\n\t<property>\n\t\t<name>yarn.nodemanager.container-executor.class<\/name>\n\t\t<value>org.apache.hadoop.yarn.server.nodemanager.LinuxContainerExecutor<\/value>\n\t<\/property>\n\t<property>\n\t\t<name>yarn.nodemanager.linux-container-executor.group<\/name>\n\t\t<value>hadoop<\/value>\n\t<\/property>\n\n\t<!-- To enable SSL -->\n\t<property>\n\t\t<name>yarn.http.policy<\/name>\n\t\t<value>HTTPS_ONLY<\/value>\n\t<\/property>/' /usr/local/hadoop/pseudo/hadoop-2.8.1/etc/hadoop/yarn-site.xml
+```
+```
+sudo sed -i 's/\t/    /g' /usr/local/hadoop/pseudo/hadoop-2.8.1/etc/hadoop/yarn-site.xml
+```
