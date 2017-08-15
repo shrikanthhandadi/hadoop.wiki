@@ -35,7 +35,14 @@ wget -P ~/downloads/hadoop http://www-us.apache.org/dist/hadoop/common/hadoop-2.
 ```
 wget -P ~/downloads/hadoop http://www-eu.apache.org/dist/hive/hive-2.3.0/apache-hive-2.3.0-bin.tar.gz
 ```
+### Create common directory structure
+```
+sudo mkdir -p /usr/local/hadoop/pseudo
+sudo mkdir -p /usr/local/hadoop/secure
+sudo mkdir -p /usr/local/hadoop/fully
+sudo mkdir -p /usr/local/hadoop/bin
 
+```
 ### Setup users & groups
 
 ### Setup password less authentication 
