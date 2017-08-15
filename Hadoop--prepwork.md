@@ -36,4 +36,8 @@ wget -P ~/downloads/hadoop http://www-us.apache.org/dist/hadoop/common/hadoop-2.
 wget -P ~/downloads/hadoop http://www-eu.apache.org/dist/hive/hive-2.3.0/apache-hive-2.3.0-bin.tar.gz
 ```
 
+### Setup users & groups
 
+### Setup password less authentication 
+
+### Generate keytabs
