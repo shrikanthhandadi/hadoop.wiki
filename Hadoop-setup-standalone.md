@@ -36,6 +36,8 @@ sudo sed -i 's/\t/    /g' /usr/local/hadoop/pseudo/hadoop-2.8.1/etc/hadoop/mapre
 ```
 
 * Update file container-executor.cfg
+```
 sudo sh -c 'echo "yarn.nodemanager.linux-container-executor.group=hadoop\nbanned.users=hdfs,yarn,mapred,bin\nallowed.system.users=hduser1\nmin.user.id=1000" > /usr/local/hadoop/pseudo/hadoop-2.8.1/etc/hadoop/container-executor.cfg'
 
 sudo chmod 50 /usr/local/hadoop/pseudo/hadoop-2.8.1/etc/hadoop/container-executor.cfg
+```
