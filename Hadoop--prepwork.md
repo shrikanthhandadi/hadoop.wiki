@@ -7,7 +7,7 @@ Identify the right version of Java for your choice of Hadoop version. Typically 
 ```
 apt-cache search jdk | grep -i oracle
 ```
-If not add using below command
+If not add the repository & synch-up the cache using below commands.
 ```
 sudo apt-get install software-properties-common
 sudo add-apt-repository ppa:webupd8team/java
@@ -22,3 +22,4 @@ sudo apt-get install oracle-java8-installer
 which java
 java -version
 ```
+
