@@ -1,11 +1,15 @@
 ### Introduction
 This section describes set of user ids we would use & their responsibilities
 
+
 #### User groups
 ***hadoop*** - the group where all hadoop application & deployment user ids will fall under  
 
 * Add user group
-``` sudo addgroup hadoop```
+``` 
+sudo addgroup hadoop
+```
+
 
 #### User IDs
 ***hadooprt*** - user id used for all deployments, this will be added to sudoer  
@@ -19,23 +23,31 @@ This section describes set of user ids we would use & their responsibilities
 * Add all above users using below commands
 ```
 sudo adduser hadooprt hadoop
-sudo adduser hadfs hadoop
-sudo adduser yarn hadoop
-sudo adduser mapred hadoop
-sudo adduser hive hadoop
-sudo adduser hduser1
-sudo adduser hiveuser1
+sudo useradd -r -s /bin/false -M -G hadoop hdfs
+sudo adduser --system --no-create-home hadfs hadoop
+sudo adduser --system --no-create-home yarn hadoop
+sudo adduser --system --no-create-home mapred hadoop
+sudo adduser --system --no-create-home hive hadoop
+sudo adduser --system --no-create-home hduser1
+sudo adduser --system --no-create-home hiveuser1
 sudo usermod -aG sudo hadooprt
 ```
 * Disable login password for all the users & set it to '*K*' - which sets login only by kerberos
+```
 sudo usermod -p '*K*' hadfs 
 sudo usermod -p '*K*' yarn 
 sudo usermod -p '*K*' mapred 
 sudo usermod -p '*K*' hive 
 sudo usermod -p '*K*' hduser1
 sudo usermod -p '*K*' hiveuser1
+```
 
 #### Keytab files
+We use kerberos for services & users to authenticate on each other
+Execute below commands over kadmin 
+
+addPrns 111
+
 
 
  
