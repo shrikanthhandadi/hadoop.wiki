@@ -42,19 +42,27 @@ scp shrikanth@$SRC_HOST:$CLIENT_KEY_LOCATION/$ALL_JKS $CLIENT_KEY_LOCATION
 keytool -import -noprompt -alias $hostname -file $SERVER_KEY_LOCATION/$CERTIFICATE_NAME -keystore $CLIENT_KEY_LOCATION/$ALL_JKS -storepass $CLIENT_TRUSTSTORE_PASSWORD
 ```
 * Now generate server keys for both pseudo & fully on each servers by executing below commands
+```
 export ROOTDIR=/usr/local/hadoop/pseudo/ssl
 sudo -E gen-server-key.sh
-
+```
+```
 export ROOTDIR=/usr/local/hadoop/fully/ssl
 sudo -E gen-server-key.sh
+```
 
 * Now generate client keys on each hosts for both fully & pseudo. Say in order of servers 1->2->3->4->1. Set the SRCHOST accordingly.
+```
 export SRCHOST=server1.exp.com
 export ROOTDIR=/usr/local/hadoop/pseudo/ssl
 sudo -E gen-client-key.sh
-
+```
+```
 export ROOTDIR=/usr/local/hadoop/fully/ssl
 sudo -E gen-client-key.sh
+```
 
 * Validate the common truststore file on all hosts.
+```
 keytool -list -v -keystore $CLIENT_KEY_LOCATION/$ALL_JKS -storepass $CLIENT_TRUSTSTORE_PASSWORD
+```
