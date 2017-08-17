@@ -4,7 +4,7 @@ Ref: https://www.ibm.com/support/knowledgecenter/SSPT3X_4.1.0/com.ibm.swg.im.inf
 
 Below set of steps you need to perform in all 4 servers. 
 
-* Login to your server using username hdrt & create gen-server-key.sh with below content under ~/downloads/hadoop. 
+* Login to your server using username hadooprt & create gen-server-key.sh with below content under ~/downloads/hadoop. 
   Set execute permission using ```chmod 755 gen-server-key.sh```.
 ```
 #!\bin\bash
