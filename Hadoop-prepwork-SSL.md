@@ -77,9 +77,9 @@ keytool -list -v -keystore /usr/local/hadoop/fully/ssl/CLIENT_KEY_LOCATION/all.j
 keytool -list -v -keystore /usr/local/hadoop/pseudo/ssl/CLIENT_KEY_LOCATION/all.jks -storepass passw0rd
  keytool -list -v -keystore /usr/local/hadoop/fully/ssl/CLIENT_KEY_LOCATION/all.jks -storepass passw0rd | grep Alias
 ```
-* Copy all.jks to all the servers under CLIENT_KEY_LOCATION
+* Copy all.jks from server4 to all the servers under CLIENT_KEY_LOCATION
 ```
-scp hadoopdu@server1.exp.com:/usr/local/hadoop/fully/ssl/CLIENT_KEY_LOCATION/all.jks /usr/local/hadoop/fully/ssl/CLIENT_KEY_LOCATION/all.jks
+scp hadoopdu@server4.exp.com:/usr/local/hadoop/fully/ssl/CLIENT_KEY_LOCATION/all.jks /usr/local/hadoop/fully/ssl/CLIENT_KEY_LOCATION/all.jks
 ```
 
 
