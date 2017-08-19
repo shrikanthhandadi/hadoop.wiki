@@ -57,12 +57,12 @@ keytool -import -noprompt -alias $hostname -file $SERVER_KEY_LOCATION/$CERTIFICA
 ./gen-server-key.sh /usr/local/hadoop/fully/ssl
 ```
 
-* Now generate client keys on each hosts for both fully & pseudo. Say in order of servers 1->2->3->4->1. Set the SRCHOST accordingly.
+* Now generate client keys for pseudo ***only in server1.exp.com*** & fully on each host in order of servers ```server1.exp.com server2.exp.com server3.exp.com server4.exp.com server1.exp.com``` by passing argument accordingly
 ```
 ./gen-client-key.sh /usr/local/hadoop/pseudo/ssl
 ```
 ```
-./gen-client-key.sh /usr/local/hadoop/fully/ssl <server1.exp.com server2.exp.com server3.exp.com server4.exp.com server1.exp.com>
+./gen-client-key.sh /usr/local/hadoop/fully/ssl server1.exp.com
 ```
 
 * Validate the common truststore file on all hosts.
