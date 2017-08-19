@@ -64,7 +64,7 @@ keytool -import -noprompt -alias $hostname -file $SERVER_KEY_LOCATION/$CERTIFICA
 ./gen-client-key.sh /usr/local/hadoop/pseudo/ssl
 ```
 
-* Generate client & server keys for fully on each host in order of servers ```server1.exp.com server2.exp.com server3.exp.com server4.exp.com server1.exp.com``` by passing argument accordingly
+* Generate client & server keys for fully on each host in order of servers ```server1.exp.com server2.exp.com server3.exp.com server4.exp.com server1.exp.com```. The host that you need to input is previous host say for server2 server1 like that server1 server4 at  the end. Basically idea is to have all.jks to contain all the client keys at the end -that you can verify using command below.
 
 ```
 ./gen-server-key.sh /usr/local/hadoop/fully/ssl
@@ -76,3 +76,9 @@ keytool -import -noprompt -alias $hostname -file $SERVER_KEY_LOCATION/$CERTIFICA
 keytool -list -v -keystore /usr/local/hadoop/fully/ssl/CLIENT_KEY_LOCATION/all.jks -storepass passw0rd
 keytool -list -v -keystore /usr/local/hadoop/pseudo/ssl/CLIENT_KEY_LOCATION/all.jks -storepass passw0rd
 ```
+* Copy all.jks to all the servers under CLIENT_KEY_LOCATION
+```
+scp hadoopdu@server1.exp.com:/usr/local/hadoop/fully/ssl/CLIENT_KEY_LOCATION/all.jks /usr/local/hadoop/fully/ssl/CLIENT_KEY_LOCATION/all.jks
+```
+
+
