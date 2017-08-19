@@ -21,8 +21,8 @@ Below are the list of user ids & all are **system** users except hadooprt.
 * Add all above users using below commands in each hosts
 ```
 sudo useradd -m -d /home/hadoopdu/ -s /bin/bash -G hadoop,sudo hadoopdu
-sudo passwd hadoopdu
 sudo usermod -g hadoop hadoopdu
+sudo passwd hadoopdu
 
 sudo useradd -p '*K*' -r -s /bin/false -M -G hadoop hdfs
 sudo useradd -p '*K*' -r -s /bin/false -M -G hadoop yarn 
