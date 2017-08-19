@@ -21,7 +21,6 @@ Below are the list of user ids & all are **system** users except hadooprt.
 * Add all above users using below commands
 ```
 sudo useradd -G sudo,hadoop hadooprt
-
 sudo useradd -p '*K*' -r -s /bin/false -M -G hadoop hdfs
 sudo useradd -p '*K*' -r -s /bin/false -M -G hadoop yarn 
 sudo useradd -p '*K*' -r -s /bin/false -M -G hadoop mapred 
@@ -48,12 +47,15 @@ sudo kadmin.local
     addprinc -policy service -randkey HTTP/server1.exp.com
     addprinc -policy service -randkey yarn/server1.exp.com
     addprinc -policy service -randkey mapred/server1.exp.com
+
     addprinc -policy service -randkey hdfs/server2.exp.com
     addprinc -policy service -randkey HTTP/server2.exp.com
     addprinc -policy service -randkey yarn/server2.exp.com
+
     addprinc -policy service -randkey hdfs/server3.exp.com
     addprinc -policy service -randkey HTTP/server3.exp.com
     addprinc -policy service -randkey yarn/server3.exp.com
+
     addprinc -policy service -randkey hdfs/server4.exp.com
     addprinc -policy service -randkey HTTP/server4.exp.com
     addprinc -policy service -randkey yarn/server4.exp.com
