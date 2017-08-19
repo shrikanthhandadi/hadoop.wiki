@@ -8,7 +8,8 @@ Below set of steps you need to perform in all 4 servers.
   Set execute permission using ```chmod 755 gen-server-key.sh```.  
 Once files created for repeating steps in next host you can copy file from previous host by executing
 ```
-scp -r hadoopdu@server1.exp.com:/home/hadoopdu/downloads/hadoop/ ~/downloads/hadoop
+mkdir ~/downloads
+scp -r hadoopdu@server1.exp.com:/home/hadoopdu/downloads/hadoop/ ~/downloads/
 ```
 #!/bin/bash
 export SERVER_KEY_LOCATION=$1/SERVER_KEY_LOCATION
