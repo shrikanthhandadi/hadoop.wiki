@@ -11,6 +11,8 @@ Once files created for repeating steps in next host you can copy file from previ
 mkdir ~/downloads
 scp -r hadoopdu@server1.exp.com:/home/hadoopdu/downloads/hadoop/ ~/downloads/
 ```
+
+```
 #!/bin/bash
 export SERVER_KEY_LOCATION=$1/SERVER_KEY_LOCATION
 export SERVER_KEYPASS_PASSWORD=SERVER_KEYPASS_PASSWORD
