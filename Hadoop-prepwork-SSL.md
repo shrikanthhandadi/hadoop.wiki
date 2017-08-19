@@ -75,6 +75,7 @@ keytool -import -noprompt -alias $hostname -file $SERVER_KEY_LOCATION/$CERTIFICA
 ```
 keytool -list -v -keystore /usr/local/hadoop/fully/ssl/CLIENT_KEY_LOCATION/all.jks -storepass passw0rd
 keytool -list -v -keystore /usr/local/hadoop/pseudo/ssl/CLIENT_KEY_LOCATION/all.jks -storepass passw0rd
+ keytool -list -v -keystore /usr/local/hadoop/fully/ssl/CLIENT_KEY_LOCATION/all.jks -storepass passw0rd | grep Alias
 ```
 * Copy all.jks to all the servers under CLIENT_KEY_LOCATION
 ```
