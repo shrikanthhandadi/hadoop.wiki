@@ -69,8 +69,7 @@ sudo kadmin.local
 * Now go to every host add base directory & generate keytabs on these principals in target location
 ```
 sudo mkdir -p /usr/local/hadoop/secure/keytabs
-sudo chown hadoopdu:hadoop /usr/local/hadoop
-sudo chmod -R 644 /usr/local/hadoop
+sudo chown -R hadoopdu:hadoop /usr/local/hadoop
 
 sudo kadmin -p kadmin1/admin
    ktadd -k /usr/local/hadoop/secure/keytabs/hdfs.keytab -randley hdfs/server1.exp.com
@@ -100,17 +99,10 @@ sudo chown hdfs:hadoop /usr/local/hadoop/secure/keytabs/http.keytab
 sudo chown yarn:hadoop /usr/local/hadoop/secure/keytabs/yarn.keytab
 sudo chown mapred:hadoop /usr/local/hadoop/secure/keytabs/mapred.keytab
 ```
-* Change permission to read only by owners
-```
-sudo chmod 400 /usr/local/hadoop/secure/keytabs/hdfs.keytab
-sudo chmod 400 /usr/local/hadoop/secure/keytabs/http.keytab
-sudo chmod 400 /usr/local/hadoop/secure/keytabs/yarn.keytab
-sudo chmod 400 /usr/local/hadoop/secure/keytabs/mapred.keytab
-```
 * You can verify the content & generate ticket using using below commands
 ```
-klist -k -t /usr/local/hadoop/secure/keytabs/hdfs.keytab
-kinit -k -t /usr/local/hadoop/secure/keytabs/hdfs.keytab hdfs
+sudo klist -k -t /usr/local/hadoop/secure/keytabs/hdfs.keytab
+sudo kinit -k -t /usr/local/hadoop/secure/keytabs/hdfs.keytab hdfs/server1.exp.com
 ```
 
 
