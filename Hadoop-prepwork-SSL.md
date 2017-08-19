@@ -51,7 +51,7 @@ export CLIENT_TRUSTSTORE_PASSWORD=passw0rd
 
 mkdir -p $CLIENT_KEY_LOCATION
 
-if [ -z "$1" ]
+if [ -n "$2" ]
 then
 scp hadoopdu@$2:$CLIENT_KEY_LOCATION/$ALL_JKS $CLIENT_KEY_LOCATION
 fi
