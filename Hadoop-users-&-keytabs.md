@@ -1,7 +1,7 @@
-### Introduction
+## Introduction
 This section describes set of user ids we would use & their responsibilities
 
-#### User groups
+## User groups
 ***hadoop*** - the group where all hadoop application & deployment user ids will fall under  
 
 * Add user group
@@ -9,7 +9,7 @@ This section describes set of user ids we would use & their responsibilities
 sudo addgroup hadoop
 ```
 
-#### User IDs.
+## User IDs.
 Below are the list of user ids & all are **system** users except hadooprt. 
 
 ***hadooprt*** - user id used for all deployments, this will be added to sudoer & a normal user 
@@ -32,7 +32,7 @@ sudo useradd -p '*K*' -r -s /bin/false -M -G hadoop hduser1
 ***-s /bin/false*** default shell set to disabled  
 ***-M*** bo home directory  
 
-#### Keytab files
+## Keytab files
 
 Add policies ***user, admin, service, host*** if not exists, since it is already added in kerberos general setup.  
 
