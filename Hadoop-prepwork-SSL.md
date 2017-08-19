@@ -4,7 +4,7 @@ Ref: https://www.ibm.com/support/knowledgecenter/SSPT3X_4.1.0/com.ibm.swg.im.inf
 
 Below set of steps you need to perform in all 4 servers. 
 
-* Login to your server using username hadooprt & create gen-server-key.sh with below content under ~/downloads/hadoop. 
+* Login to your server using username hadoopdu & create ```gen-server-key.sh``` with below content under ```~/downloads/hadoop```. 
   Set execute permission using ```chmod 755 gen-server-key.sh```.
 ```
 #!\bin\bash
@@ -30,7 +30,7 @@ keytool -export -alias $hostname -keystore $KEYSTORE_FILE -rfc -file $CERTIFICAT
 keytool -import -noprompt -alias $hostname -file $CERTIFICATE_NAME -keystore $TRUSTSTORE_FILE -storepass $SERVER_TRUSTSTORE_PASSWORD
 
 ```
-* Create gen-client-key.sh with below content under same location & set executable permission.
+* Create ```gen-client-key.sh``` with below content under same location & set executable permission.
 ```
 #!\bin\bash
 export SERVER_KEY_LOCATION=$ROOTDIR/SERVER_KEY_LOCATION
