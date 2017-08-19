@@ -46,7 +46,7 @@ scp hadoopdu@$2:$CLIENT_KEY_LOCATION/$ALL_JKS $CLIENT_KEY_LOCATION
 keytool -import -noprompt -alias $hostname -file $SERVER_KEY_LOCATION/$CERTIFICATE_NAME -keystore $CLIENT_KEY_LOCATION/$ALL_JKS -storepass $CLIENT_TRUSTSTORE_PASSWORD
 
 ```
-* Now generate server keys for both pseudo & fully on each servers by executing below commands
+* Now generate server keys for pseudo ***only in server1.exp.com*** & fully on each servers by executing below commands
 ```
 ./gen-server-key.sh /usr/local/hadoop/pseudo/ssl
 ```
@@ -59,7 +59,7 @@ keytool -import -noprompt -alias $hostname -file $SERVER_KEY_LOCATION/$CERTIFICA
 ./gen-client-key.sh /usr/local/hadoop/pseudo/ssl server1.exp.com
 ```
 ```
-./gen-client-key.sh /usr/local/hadoop/fully/ssl server1.exp.com
+./gen-client-key.sh /usr/local/hadoop/fully/ssl <server1.exp.com server2.exp.com server3.exp.com server4.exp.com server1.exp.com>
 ```
 
 * Validate the common truststore file on all hosts.
