@@ -42,7 +42,10 @@ export CLIENT_TRUSTSTORE_PASSWORD=passw0rd
 
 mkdir -p $CLIENT_KEY_LOCATION
 
+if [ -z "$1" ]
+then
 scp hadoopdu@$2:$CLIENT_KEY_LOCATION/$ALL_JKS $CLIENT_KEY_LOCATION
+fi
 keytool -import -noprompt -alias $hostname -file $SERVER_KEY_LOCATION/$CERTIFICATE_NAME -keystore $CLIENT_KEY_LOCATION/$ALL_JKS -storepass $CLIENT_TRUSTSTORE_PASSWORD
 
 ```
@@ -56,7 +59,7 @@ keytool -import -noprompt -alias $hostname -file $SERVER_KEY_LOCATION/$CERTIFICA
 
 * Now generate client keys on each hosts for both fully & pseudo. Say in order of servers 1->2->3->4->1. Set the SRCHOST accordingly.
 ```
-./gen-client-key.sh /usr/local/hadoop/pseudo/ssl server1.exp.com
+./gen-client-key.sh /usr/local/hadoop/pseudo/ssl
 ```
 ```
 ./gen-client-key.sh /usr/local/hadoop/fully/ssl <server1.exp.com server2.exp.com server3.exp.com server4.exp.com server1.exp.com>
