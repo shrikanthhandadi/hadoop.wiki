@@ -7,7 +7,7 @@ Below set of steps you need to perform in all 4 servers.
 * Login to your server using username hadoopdu & create ```gen-server-key.sh``` with below content under ```~/downloads/hadoop```. 
   Set execute permission using ```chmod 755 gen-server-key.sh```.
 ```
-#!\bin\bash
+#!/bin/bash
 export SERVER_KEY_LOCATION=$ROOTDIR/SERVER_KEY_LOCATION
 export SERVER_KEYPASS_PASSWORD=SERVER_KEYPASS_PASSWORD
 export KEYSTORE_FILE=keystore.jks
@@ -32,7 +32,7 @@ keytool -import -noprompt -alias $hostname -file $CERTIFICATE_NAME -keystore $TR
 ```
 * Create ```gen-client-key.sh``` with below content under same location & set executable permission.
 ```
-#!\bin\bash
+#!/bin/bash
 export SERVER_KEY_LOCATION=$ROOTDIR/SERVER_KEY_LOCATION
 export CLIENT_KEY_LOCATION=$ROOTDIR/CLIENT_KEY_LOCATION
 export ALL_JKS=all.jks
@@ -44,11 +44,11 @@ keytool -import -noprompt -alias $hostname -file $SERVER_KEY_LOCATION/$CERTIFICA
 * Now generate server keys for both pseudo & fully on each servers by executing below commands
 ```
 export ROOTDIR=/usr/local/hadoop/pseudo/ssl
-sudo -E gen-server-key.sh
+sudo -E bash -c ./gen-server-key.sh
 ```
 ```
 export ROOTDIR=/usr/local/hadoop/fully/ssl
-sudo -E gen-server-key.sh
+sudo -E bash -c ./gen-server-key.sh
 ```
 
 * Now generate client keys on each hosts for both fully & pseudo. Say in order of servers 1->2->3->4->1. Set the SRCHOST accordingly.
