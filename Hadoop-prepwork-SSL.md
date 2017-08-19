@@ -2,11 +2,14 @@
 ### SSL setup -self signed certifcate 
 Ref: https://www.ibm.com/support/knowledgecenter/SSPT3X_4.1.0/com.ibm.swg.im.infosphere.biginsights.admin.doc/doc/admin_ssl_hbase_mr_yarn_hdfs_web.html
 
-Below set of steps you need to perform in all 4 servers. 
+Below set of steps you need to perform in all 4 servers.
 
-* Login to your server using username hadoopdu & create ```gen-server-key.sh``` with below content under ```~/downloads/hadoop```. 
+* Login to server1.exp.com using user hadoopdu ```ssh hadoopdu@server1.exp.com``` 
+
+* Create ```gen-server-key.sh``` with below content under ```~/downloads/hadoop```. 
   Set execute permission using ```chmod 755 gen-server-key.sh```.  
-Once files created for repeating steps in next host you can copy file from previous host by executing
+
+Once files created in any one host for repeating steps in next host you can copy file from previous host by executing
 ```
 mkdir ~/downloads
 scp -r hadoopdu@server1.exp.com:/home/hadoopdu/downloads/hadoop/ ~/downloads/
