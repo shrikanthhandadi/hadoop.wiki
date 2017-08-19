@@ -37,9 +37,9 @@ sudo getent group hadoop
 
 Add policies ***user, admin, service, host*** if not exists, since few of them already added in kerberos general setup.  
 
-* Login to kerberos admin server krbserver.exp.com & execute below commands
+* Login to kerberos admin server *krbserver.exp.com* & execute below commands
 ```
-sudo kadmin -p kadmin1/admin
+sudo kadmin.local
 	addpol -minlength 1 -minclasses 1 user
 	addpol -minlength 1 -minclasses 1 admin
 	addpol -minlength 1 -minclasses 1 service
