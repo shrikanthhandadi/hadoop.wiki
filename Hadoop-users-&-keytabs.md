@@ -1,7 +1,6 @@
 ### Introduction
 This section describes set of user ids we would use & their responsibilities
 
-
 #### User groups
 ***hadoop*** - the group where all hadoop application & deployment user ids will fall under  
 
@@ -10,44 +9,100 @@ This section describes set of user ids we would use & their responsibilities
 sudo addgroup hadoop
 ```
 
+#### User IDs.
+Below are the list of user ids & all are **system** users except hadooprt. 
 
-#### User IDs
-***hadooprt*** - user id used for all deployments, this will be added to sudoer  
+***hadooprt*** - user id used for all deployments, this will be added to sudoer & a normal user 
 ***hdfs*** - user id which would be used to run namenode, secondary namenode & datanode applications  
 ***yarn*** - user id which would be used to run resource manager & node manager  
 ***mapred*** - user id which would be used to run  job history server  
-***hive*** - hive server will be running under this used id  
-***hduser1*** - test hadoop user  
-***hiveuser1*** - test hive user 
+***hadoopu1*** - test hadoop user  
 
 * Add all above users using below commands
 ```
-sudo adduser hadooprt hadoop
-sudo useradd -r -s /bin/false -M -G hadoop hdfs
-sudo adduser --system --no-create-home hadfs hadoop
-sudo adduser --system --no-create-home yarn hadoop
-sudo adduser --system --no-create-home mapred hadoop
-sudo adduser --system --no-create-home hive hadoop
-sudo adduser --system --no-create-home hduser1
-sudo adduser --system --no-create-home hiveuser1
-sudo usermod -aG sudo hadooprt
+sudo useradd -G sudo,hadoop hadooprt
+
+sudo useradd -p '*K*' -r -s /bin/false -M -G hadoop hdfs
+sudo useradd -p '*K*' -r -s /bin/false -M -G hadoop yarn 
+sudo useradd -p '*K*' -r -s /bin/false -M -G hadoop mapred 
+sudo useradd -p '*K*' -r -s /bin/false -M -G hadoop hduser1
 ```
-* Disable login password for all the users & set it to '*K*' - which sets login only by kerberos
-```
-sudo usermod -p '*K*' hadfs 
-sudo usermod -p '*K*' yarn 
-sudo usermod -p '*K*' mapred 
-sudo usermod -p '*K*' hive 
-sudo usermod -p '*K*' hduser1
-sudo usermod -p '*K*' hiveuser1
-```
+***-p '*K*'*** encrypted password that symbolic way to say only kerberos base login & regular password login disabled  
+***-r *** user type flag to indicate as system user  
+***-s /bin/false*** default shell set to disabled  
+***-M*** bo home directory  
 
 #### Keytab files
-We use kerberos for services & users to authenticate on each other
-Execute below commands over kadmin 
 
-addPrns 111
+Add policies ***user, admin, service, host*** if not exists, since it is already added in kerberos general setup.  
+
+* Login to kerberos admin server krbserver.exp.com & execute below commands
+```
+sudo kadmin.local 
+	addpol -minlength 1 -minclasses 1 user
+	addpol -minlength 1 -minclasses 1 admin
+	addpol -minlength 1 -minclasses 1 service
+	addpol -minlength 1 -minclasses 1 host
+```
+
+* Add principals for all services & HTTP service against hosts under service policy. There wont be any password & set to randkey
+```
+sudo kadmin.local
+    addprinc -policy service -randkey hdfs/server1.exp.com
+    addprinc -policy service -randkey HTTP/server1.exp.com
+    addprinc -policy service -randkey yarn/server1.exp.com
+    addprinc -policy service -randkey mapred/server1.exp.com
+    addprinc -policy service -randkey hdfs/server2.exp.com
+    addprinc -policy service -randkey HTTP/server2.exp.com
+    addprinc -policy service -randkey yarn/server2.exp.com
+    addprinc -policy service -randkey hdfs/server3.exp.com
+    addprinc -policy service -randkey HTTP/server3.exp.com
+    addprinc -policy service -randkey yarn/server3.exp.com
+    addprinc -policy service -randkey hdfs/server4.exp.com
+    addprinc -policy service -randkey HTTP/server4.exp.com
+    addprinc -policy service -randkey yarn/server4.exp.com
+```
+* Now go to every host & generate keytabs on these principles in target location
+```
+sudo kadmin -p kadmin1/admin
+   ktadd -k /usr/local/hadoop/secure/keytabs/hdfs.keytab -randley hdfs/server1.exp.com
+   ktadd -k /usr/local/hadoop/secure/keytabs/yarn.keytab -randley yarn/server1.exp.com
+   ktadd -k /usr/local/hadoop/secure/keytabs/mapred.keytab -randley mapred/server1.exp.com
+   ktadd -k /usr/local/hadoop/secure/keytabs/http.keytab -randley HTTP/server1.exp.com
+
+sudo kadmin -p kadmin1/admin
+   ktadd -k /usr/local/hadoop/secure/keytabs/hdfs.keytab -randley hdfs/server2.exp.com
+   ktadd -k /usr/local/hadoop/secure/keytabs/http.keytab -randley HTTP/server1.exp.com
+   ktadd -k /usr/local/hadoop/secure/keytabs/yarn.keytab -randley yarn/server2.exp.com
+
+sudo kadmin -p kadmin1/admin
+   ktadd -k /usr/local/hadoop/secure/keytabs/hdfs.keytab -randley hdfs/server1.exp.com
+   ktadd -k /usr/local/hadoop/secure/keytabs/http.keytab -randley HTTP/server1.exp.com
+   ktadd -k /usr/local/hadoop/secure/keytabs/yarn.keytab -randley yarn/server1.exp.com
+
+sudo kadmin -p kadmin1/admin
+   ktadd -k /usr/local/hadoop/secure/keytabs/hdfs.keytab -randley hdfs/server1.exp.com
+   ktadd -k /usr/local/hadoop/secure/keytabs/http.keytab -randley HTTP/server1.exp.com
+   ktadd -k /usr/local/hadoop/secure/keytabs/yarn.keytab -randley yarn/server1.exp.com
+```
+* Now update the ownerships of each of keytabs created
+```
+sudo chown hdfs:hadoop /usr/local/hadoop/secure/keytabs/hdfs.keytab
+sudo chown hdfs:hadoop /usr/local/hadoop/secure/keytabs/http.keytab
+sudo chown yarn:hadoop /usr/local/hadoop/secure/keytabs/yarn.keytab
+sudo chown mapred:hadoop /usr/local/hadoop/secure/keytabs/mapred.keytab
+```
+* Change permission to read only by owners
+```
+sudo chmod 400 /usr/local/hadoop/secure/keytabs/hdfs.keytab
+sudo chmod 400 /usr/local/hadoop/secure/keytabs/http.keytab
+sudo chmod 400 /usr/local/hadoop/secure/keytabs/yarn.keytab
+sudo chmod 400 /usr/local/hadoop/secure/keytabs/mapred.keytab
+```
+* You can verify the content & generate ticket using using below commands
+```
+klist -k -t /usr/local/hadoop/secure/keytabs/hdfs.keytab
+kinit -k -t /usr/local/hadoop/secure/keytabs/hdfs.keytab hdfs
+```
 
 
-
- 
