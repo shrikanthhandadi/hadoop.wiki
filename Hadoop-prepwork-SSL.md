@@ -23,7 +23,7 @@ export ST=KA
 export CNT=India
 
 mkdir -p $SERVER_KEY_LOCATION
-mkdir -p $CLIENT_KEY_LOCATION
+
 cd $SERVER_KEY_LOCATION
 keytool -genkey -alias $hostname -keyalg RSA -keysize 1024 -dname "CN=$hostname,OU=$ORG_UNIT,O=$ORG,L=$LOC,ST=$ST,C=$CNT" -keypass $SERVER_KEYPASS_PASSWORD -keystore $KEYSTORE_FILE -storepass $SERVER_STOREPASS_PASSWORD
 keytool -export -alias $hostname -keystore $KEYSTORE_FILE -rfc -file $CERTIFICATE_NAME -storepass $SERVER_STOREPASS_PASSWORD
@@ -38,8 +38,11 @@ export CLIENT_KEY_LOCATION=$ROOTDIR/CLIENT_KEY_LOCATION
 export ALL_JKS=all.jks
 export CLIENT_TRUSTSTORE_PASSWORD=passw0rd
 
+mkdir -p $CLIENT_KEY_LOCATION
+
 scp shrikanth@$SRC_HOST:$CLIENT_KEY_LOCATION/$ALL_JKS $CLIENT_KEY_LOCATION
 keytool -import -noprompt -alias $hostname -file $SERVER_KEY_LOCATION/$CERTIFICATE_NAME -keystore $CLIENT_KEY_LOCATION/$ALL_JKS -storepass $CLIENT_TRUSTSTORE_PASSWORD
+
 ```
 * Now generate server keys for both pseudo & fully on each servers by executing below commands
 ```
