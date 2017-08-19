@@ -26,7 +26,7 @@ sudo passwd hadoopdu
 sudo useradd -p '*K*' -r -s /bin/false -M -G hadoop hdfs
 sudo useradd -p '*K*' -r -s /bin/false -M -G hadoop yarn 
 sudo useradd -p '*K*' -r -s /bin/false -M -G hadoop mapred 
-sudo useradd -p '*K*' -r -s /bin/false -M -G hadoop hduser1
+sudo useradd -p '*K*' -r -s /bin/false -M -G hadoop hadoopu1
 ``` 
 
 ## Keytab files
