@@ -20,7 +20,7 @@ Below are the list of user ids & all are **system** users except hadooprt.
 
 * Add all above users using below commands
 ```
-sudo useradd -G sudo,hadoop hadooprt
+sudo useradd -G sudo,hadoop hadoopdu
 sudo useradd -p '*K*' -r -s /bin/false -M -G hadoop hdfs
 sudo useradd -p '*K*' -r -s /bin/false -M -G hadoop yarn 
 sudo useradd -p '*K*' -r -s /bin/false -M -G hadoop mapred 
