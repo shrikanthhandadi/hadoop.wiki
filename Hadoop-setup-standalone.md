@@ -1,5 +1,9 @@
 #### Create initial run time
 
+* Login to server using user *hadoopdu*
+```
+ssh hadoopdu@server1.exp.com
+```
 * Create the deployment
 ```
 sudo tar -xzvf ~/downloads/hadoop/hadoop-2.8.1.tar.gz -C /usr/local/hadoop/pseudo/
@@ -72,3 +76,5 @@ sudo sed -i 's/\t/    /g' /usr/local/hadoop/pseudo/hadoop-2.8.1/etc/hadoop/ssl-s
 ```
 sudo sh -c 'echo "server1.exp.com" > /usr/local/hadoop/pseudo/hadoop-2.8.1/etc/hadoop/slaves'
 ```
+
+### Create startup scripts
