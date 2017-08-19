@@ -80,18 +80,18 @@ sudo kadmin -p kadmin1/admin
 
 sudo kadmin -p kadmin1/admin
    ktadd -k /usr/local/hadoop/secure/keytabs/hdfs.keytab -randley hdfs/server2.exp.com
-   ktadd -k /usr/local/hadoop/secure/keytabs/http.keytab -randley HTTP/server1.exp.com
+   ktadd -k /usr/local/hadoop/secure/keytabs/http.keytab -randley HTTP/server2.exp.com
    ktadd -k /usr/local/hadoop/secure/keytabs/yarn.keytab -randley yarn/server2.exp.com
 
 sudo kadmin -p kadmin1/admin
-   ktadd -k /usr/local/hadoop/secure/keytabs/hdfs.keytab -randley hdfs/server1.exp.com
-   ktadd -k /usr/local/hadoop/secure/keytabs/http.keytab -randley HTTP/server1.exp.com
-   ktadd -k /usr/local/hadoop/secure/keytabs/yarn.keytab -randley yarn/server1.exp.com
+   ktadd -k /usr/local/hadoop/secure/keytabs/hdfs.keytab -randley hdfs/server3.exp.com
+   ktadd -k /usr/local/hadoop/secure/keytabs/http.keytab -randley HTTP/server3.exp.com
+   ktadd -k /usr/local/hadoop/secure/keytabs/yarn.keytab -randley yarn/server3.exp.com
 
 sudo kadmin -p kadmin1/admin
-   ktadd -k /usr/local/hadoop/secure/keytabs/hdfs.keytab -randley hdfs/server1.exp.com
-   ktadd -k /usr/local/hadoop/secure/keytabs/http.keytab -randley HTTP/server1.exp.com
-   ktadd -k /usr/local/hadoop/secure/keytabs/yarn.keytab -randley yarn/server1.exp.com
+   ktadd -k /usr/local/hadoop/secure/keytabs/hdfs.keytab -randley hdfs/server4.exp.com
+   ktadd -k /usr/local/hadoop/secure/keytabs/http.keytab -randley HTTP/server4.exp.com
+   ktadd -k /usr/local/hadoop/secure/keytabs/yarn.keytab -randley yarn/server4.exp.com
 ```
 * Now update the ownerships of each of keytabs created
 ```
