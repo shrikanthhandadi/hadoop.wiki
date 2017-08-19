@@ -1,10 +1,10 @@
 ## Introduction
-This section describes set of user ids we would use & their responsibilities
+This section describes how to create set of users, kerberos principals, keytabs we need to create in each hosts. You will be using any user with *sudo* access to execute these steps. 
 
 ## User groups
 ***hadoop*** - the group where all hadoop application & deployment user ids will fall under  
 
-* Add user group
+* Add user group hadoop in all the hosts
 ``` 
 sudo addgroup hadoop
 ```
@@ -18,7 +18,7 @@ Below are the list of user ids & all are **system** users except hadooprt.
 ***mapred*** - user id which would be used to run  job history server  
 ***hadoopu1*** - test hadoop user  
 
-* Add all above users using below commands
+* Add all above users using below commands in each hosts
 ```
 sudo useradd -G sudo,hadoop hadoopdu
 sudo passwd hadoopdu
