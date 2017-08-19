@@ -26,11 +26,7 @@ sudo useradd -p '*K*' -r -s /bin/false -M -G hadoop hdfs
 sudo useradd -p '*K*' -r -s /bin/false -M -G hadoop yarn 
 sudo useradd -p '*K*' -r -s /bin/false -M -G hadoop mapred 
 sudo useradd -p '*K*' -r -s /bin/false -M -G hadoop hduser1
-```
-***-p '*K*'*** encrypted password that symbolic way to say only kerberos base login & regular password login disabled  
-***-r *** user type flag to indicate as system user  
-***-s /bin/false*** default shell set to disabled  
-***-M*** bo home directory  
+``` 
 
 ## Keytab files
 
