@@ -67,5 +67,6 @@ keytool -import -noprompt -alias $hostname -file $SERVER_KEY_LOCATION/$CERTIFICA
 
 * Validate the common truststore file on all hosts.
 ```
-keytool -list -v -keystore $CLIENT_KEY_LOCATION/$ALL_JKS -storepass $CLIENT_TRUSTSTORE_PASSWORD
+keytool -list -v -keystore /usr/local/hadoop/fully/ssl/CLIENT_KEY_LOCATION/all.jks -storepass passw0rd
+keytool -list -v -keystore /usr/local/hadoop/pseudo/ssl/CLIENT_KEY_LOCATION/all.jks -storepass passw0rd
 ```
