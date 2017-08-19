@@ -103,6 +103,7 @@ sudo chown mapred:hadoop /usr/local/hadoop/secure/keytabs/mapred.keytab
 ```
 sudo klist -k -t /usr/local/hadoop/secure/keytabs/hdfs.keytab
 sudo kinit -k -t /usr/local/hadoop/secure/keytabs/hdfs.keytab hdfs/server1.exp.com
+sudo klist
 ```
 
 
