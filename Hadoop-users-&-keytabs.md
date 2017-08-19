@@ -12,8 +12,8 @@ sudo addgroup hadoop
 ## User IDs.
 Below are the list of user ids & all are **system** users except hadooprt. 
 
-***hadooprt*** - user id used for all deployments, this will be added to sudoer & a normal user 
-***hdfs*** - user id which would be used to run namenode, secondary namenode & datanode applications  
+***hadoopdu*** - deployment user id used for all deployments, this will be added to sudoer & a normal user  
+***hdfs*** - user id which would be used to run namenode, secondary namenode & datanode applications   
 ***yarn*** - user id which would be used to run resource manager & node manager  
 ***mapred*** - user id which would be used to run  job history server  
 ***hadoopu1*** - test hadoop user  
@@ -34,7 +34,7 @@ sudo useradd -p '*K*' -r -s /bin/false -M -G hadoop hduser1
 
 ## Keytab files
 
-Add policies ***user, admin, service, host*** if not exists, since it is already added in kerberos general setup.  
+Add policies ***user, admin, service, host*** if not exists, since few of them already added in kerberos general setup.  
 
 * Login to kerberos admin server krbserver.exp.com & execute below commands
 ```
@@ -62,8 +62,12 @@ sudo kadmin.local
     addprinc -policy service -randkey HTTP/server4.exp.com
     addprinc -policy service -randkey yarn/server4.exp.com
 ```
-* Now go to every host & generate keytabs on these principles in target location
+* Now go to every host add base directory & generate keytabs on these principals in target location
 ```
+sudo mkdir -p /usr/local/hadoop/secure/keytabs
+sudo chown hadoopdu:hadoop /usr/local/hadoop
+sudo chmod -R 644 /usr/local/hadoop
+
 sudo kadmin -p kadmin1/admin
    ktadd -k /usr/local/hadoop/secure/keytabs/hdfs.keytab -randley hdfs/server1.exp.com
    ktadd -k /usr/local/hadoop/secure/keytabs/yarn.keytab -randley yarn/server1.exp.com
