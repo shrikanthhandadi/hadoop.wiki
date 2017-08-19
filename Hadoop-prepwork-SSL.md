@@ -58,19 +58,16 @@ fi
 keytool -import -noprompt -alias $hostname -file $SERVER_KEY_LOCATION/$CERTIFICATE_NAME -keystore $CLIENT_KEY_LOCATION/$ALL_JKS -storepass $CLIENT_TRUSTSTORE_PASSWORD
 
 ```
-* Now generate server keys for pseudo ***only in server1.exp.com*** & fully on each servers by executing below commands
+* Now generate server & client keys for pseudo ***only in server1.exp.com***
 ```
 ./gen-server-key.sh /usr/local/hadoop/pseudo/ssl
-```
-```
-./gen-server-key.sh /usr/local/hadoop/fully/ssl
-```
-
-* Now generate client keys for pseudo ***only in server1.exp.com*** & fully on each host in order of servers ```server1.exp.com server2.exp.com server3.exp.com server4.exp.com server1.exp.com``` by passing argument accordingly
-```
 ./gen-client-key.sh /usr/local/hadoop/pseudo/ssl
 ```
+
+* Generate client & server keys for fully on each host in order of servers ```server1.exp.com server2.exp.com server3.exp.com server4.exp.com server1.exp.com``` by passing argument accordingly
+
 ```
+./gen-server-key.sh /usr/local/hadoop/fully/ssl
 ./gen-client-key.sh /usr/local/hadoop/fully/ssl server1.exp.com
 ```
 
