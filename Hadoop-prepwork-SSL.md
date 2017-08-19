@@ -5,7 +5,10 @@ Ref: https://www.ibm.com/support/knowledgecenter/SSPT3X_4.1.0/com.ibm.swg.im.inf
 Below set of steps you need to perform in all 4 servers. 
 
 * Login to your server using username hadoopdu & create ```gen-server-key.sh``` with below content under ```~/downloads/hadoop```. 
-  Set execute permission using ```chmod 755 gen-server-key.sh```.
+  Set execute permission using ```chmod 755 gen-server-key.sh```.  
+Once files created for repeating steps in next host you can copy file from previous host by executing
+```
+scp -r hadoopdu@server1.exp.com:/home/hadoopdu/downloads/hadoop/ ~/downloads/hadoop
 ```
 #!/bin/bash
 export SERVER_KEY_LOCATION=$1/SERVER_KEY_LOCATION
