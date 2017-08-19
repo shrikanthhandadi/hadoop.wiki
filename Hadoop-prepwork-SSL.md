@@ -35,6 +35,7 @@ keytool -import -noprompt -alias $hostname -file $CERTIFICATE_NAME -keystore $TR
 #!/bin/bash
 export SERVER_KEY_LOCATION=$1/SERVER_KEY_LOCATION
 export CLIENT_KEY_LOCATION=$1/CLIENT_KEY_LOCATION
+export hostname=`hostname`
 export CERTIFICATE_NAME=ceritficate.jks
 export ALL_JKS=all.jks
 export CLIENT_TRUSTSTORE_PASSWORD=passw0rd
