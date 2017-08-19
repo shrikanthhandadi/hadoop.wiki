@@ -28,6 +28,10 @@ sudo useradd -p '*K*' -r -s /bin/false -M -G hadoop yarn
 sudo useradd -p '*K*' -r -s /bin/false -M -G hadoop mapred 
 sudo useradd -p '*K*' -r -s /bin/false -M -G hadoop hadoopu1
 ``` 
+* You can verify users added in group by below command
+```
+sudo getent group hadoop
+```
 
 ## Keytab files
 
