@@ -99,7 +99,7 @@ sh -c 'echo "PWD=/usr/local/hadoop\n$PWD/start-dfs\n$PWD/start-yarn\n$PWD/start-
 
 sh -c 'echo "sudo -H -u root rm /usr/local/hadoop/current\nsudo -H -u root ln -s /usr/local/hadoop/pseudo/hadoop-2.8.1 /usr/local/hadoop/current\n/usr/local/hadoop/bin/start-all" > /usr/local/hadoop/bin/start-pseudo'
 
-sh -c 'echo "sudo -H -u root rm /usr/local/hadoop/current\nsudo -H -u root ln -s /usr/local/hadoop/fully/hadoop-2.8.1 /usr/local/hadoop/current\n/usr/local/hadoop/bin/start-all" > /usr/local/hadoop/bin/start-pseudo'
+sh -c 'echo "sudo -H -u root rm /usr/local/hadoop/current\nsudo -H -u root ln -s /usr/local/hadoop/fully/hadoop-2.8.1 /usr/local/hadoop/current\n/usr/local/hadoop/bin/start-all" > /usr/local/hadoop/bin/start-fully'
 
 echo "sudo -H -u hdfs bash -c '/usr/local/hadoop/current/sbin/stop-dfs.sh'" > /usr/local/hadoop/bin/stop-dfs
 
