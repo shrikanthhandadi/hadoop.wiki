@@ -88,7 +88,7 @@ sudo invoke-rc.d krb5-kdc restart
 
 * Below is the optional step to tail the kerberos related logs
 ``` 
-cd /var/log; sudo tail -F daemon.log sulog user.log auth.log debug kern.log syslog dmesg messages {krb5kdc,kadmin,krb5lib}.log 
+cd /var/log; sudo tail -F auth.log kern.log syslog dmesg {krb5kdc,kadmin,krb5lib}.log  
 ```
 
 * Add admin login which will enable you to login from remote host
