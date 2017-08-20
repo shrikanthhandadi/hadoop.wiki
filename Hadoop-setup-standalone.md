@@ -85,8 +85,6 @@ mkdir /usr/local/hadoop/bin
 
 * Create the start-pseudo
 ```
-
-
 echo "sudo -H -u hdfs bash -c '/usr/local/hadoop/current/sbin/start-dfs.sh'" > /usr/local/hadoop/bin/start-dfs
 
 echo "sudo -H -u yarn bash -c '/usr/local/hadoop/current/sbin/start-yarn.sh'" > /usr/local/hadoop/bin/start-yarn
