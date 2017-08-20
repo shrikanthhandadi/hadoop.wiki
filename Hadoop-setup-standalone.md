@@ -4,6 +4,10 @@
 ```
 ssh hadoopdu@server1.exp.com
 ```
+* Download hadoop if not exists 
+```
+wget -P ~/downloads/hadoop http://www-us.apache.org/dist/hadoop/common/hadoop-2.8.1/hadoop-2.8.1.tar.gz
+```
 * Create the deployment
 ```
 sudo tar -xzvf ~/downloads/hadoop/hadoop-2.8.1.tar.gz -C /usr/local/hadoop/pseudo/
