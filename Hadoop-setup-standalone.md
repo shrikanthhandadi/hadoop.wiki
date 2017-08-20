@@ -109,4 +109,5 @@ sh -c 'echo "sudo -H -u root rm /usr/local/hadoop/current\nsudo -H -u root ln -s
 
 sh -c 'echo "sudo -H -u root rm /usr/local/hadoop/current\nsudo -H -u root ln -s /usr/local/hadoop/fully/hadoop-2.8.1 /usr/local/hadoop/current\n/usr/local/hadoop/bin/stop-all" > /usr/local/hadoop/bin/stop-fully'
 
+chmod 744 /usr/local/hadoop/bin/*
 ```
