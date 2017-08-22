@@ -24,11 +24,20 @@ sudo useradd -m -d /home/hadoopdu/ -s /bin/bash -G hadoop,sudo hadoopdu
 sudo usermod -g hadoop hadoopdu
 sudo passwd hadoopdu
 
-sudo useradd -p '*K*' -r -s /bin/false -M -G hadoop hdfs
+sudo useradd -r -s /bin/bash -m -G hadoop hdfs
+sudo passwd hdfs
+
 sudo useradd -p '*K*' -r -s /bin/false -M -G hadoop yarn 
 sudo useradd -p '*K*' -r -s /bin/false -M -G hadoop mapred 
 sudo useradd -p '*K*' -r -s /bin/false -M -G hadoop hadoopu1
 ``` 
+*Generate ssh keys & leave options as default
+```
+ssh hdfs@server1.exp.com
+ssh-keygen -t rsa
+ssh-copy-id -i hdfs@server1.exp.com
+```
+
 * You can verify users added in group by below command
 ```
 sudo getent group hadoop
