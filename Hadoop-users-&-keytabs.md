@@ -27,7 +27,9 @@ sudo passwd hadoopdu
 sudo useradd -r -s /bin/bash -m -G hadoop hdfs
 sudo passwd hdfs
 
-sudo useradd -p '*K*' -r -s /bin/false -M -G hadoop yarn 
+sudo useradd -r -s /bin/bash -m -G hadoop yarn 
+sudo passwd yarn 
+
 sudo useradd -p '*K*' -r -s /bin/false -M -G hadoop mapred 
 sudo useradd -p '*K*' -r -s /bin/false -M -G hadoop hadoopu1
 ``` 
@@ -36,6 +38,10 @@ sudo useradd -p '*K*' -r -s /bin/false -M -G hadoop hadoopu1
 ssh hdfs@server1.exp.com
 ssh-keygen -t rsa
 ssh-copy-id -i hdfs@server1.exp.com
+
+ssh yarn@server1.exp.com
+ssh-keygen -t rsa
+ssh-copy-id -i yarn@server1.exp.com
 ```
 
 * You can verify users added in group by below command
