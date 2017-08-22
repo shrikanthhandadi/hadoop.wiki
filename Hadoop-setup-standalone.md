@@ -80,7 +80,10 @@ sudo sed -i 's/\t/    /g' /usr/local/hadoop/pseudo/hadoop-2.8.1/etc/hadoop/ssl-s
 ```
 sudo sh -c 'echo "server1.exp.com" > /usr/local/hadoop/pseudo/hadoop-2.8.1/etc/hadoop/slaves'
 ```
-
+* Format the dfs
+```
+/usr/local/hadoop/pseudo/hadoop-2.8.1/bin/hdfs namenode -format
+```
 ### Create startup scripts
 * Create bin directory
 ```
