@@ -82,7 +82,9 @@ sudo sh -c 'echo "server1.exp.com" > /usr/local/hadoop/pseudo/hadoop-2.8.1/etc/h
 ```
 * Format the dfs
 ```
-/usr/local/hadoop/pseudo/hadoop-2.8.1/bin/hdfs namenode -format
+sudo mkdir /usr/local/hadoop/pseudo/hdfsdata
+sudo chown hdfs:hadoop /usr/local/hadoop/pseudo/hdfsdata
+sudo -H -u hdfs bash -c "/usr/local/hadoop/pseudo/hadoop-2.8.1/bin/hdfs namenode -format"
 ```
 ### Create startup scripts
 * Create bin directory
