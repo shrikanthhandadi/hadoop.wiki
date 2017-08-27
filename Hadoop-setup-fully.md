@@ -98,6 +98,11 @@ sudo -H -u hdfs bash -c "/usr/local/hadoop/fully/hadoop-2.8.1/bin/hdfs namenode 
 ```
 ### Create secondary namenode & data nodes
 
+* Create logs target directory with full permission
+```
+mkdir /usr/local/hadoop/fully/hadoop-2.8.1/logs
+chmod 774 /usr/local/hadoop/fully/hadoop-2.8.1/logs
+```
 * Create archive out of runtime  
 ```
 cd /usr/local/hadoop/fully/
