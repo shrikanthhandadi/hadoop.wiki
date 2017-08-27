@@ -38,6 +38,10 @@ sudo useradd -p '*K*' -r -s /bin/false -M -G hadoop hadoopu1
 ssh hdfs@server1.exp.com
 ssh-keygen -t rsa
 ssh-copy-id -i hdfs@server1.exp.com
+ssh-copy-id -i hdfs@server2.exp.com
+ssh-copy-id -i hdfs@server3.exp.com
+ssh-copy-id -i hdfs@server4.exp.com
+
 
 ssh yarn@server1.exp.com
 ssh-keygen -t rsa
