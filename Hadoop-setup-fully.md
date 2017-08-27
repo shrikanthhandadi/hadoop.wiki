@@ -96,3 +96,25 @@ sudo chown hdfs:hadoop /usr/local/hadoop/fully/hdfs
 sudo -H -u hdfs bash -c "/usr/local/hadoop/fully/hadoop-2.8.1/bin/hdfs namenode -format"
 
 ```
+### Create secondary namenode & data nodes
+
+* Create archive out of runtime  
+```
+cd /usr/local/hadoop/fully/
+tar -czvf ~/downloads/hadoop/hadoop-2.8.1-fully.tar.gz hadoop-2.8.1/*
+
+```
+* Copy archives to target hosts  
+```
+scp /home/hadoopdu//downloads/hadoop/hadoop-2.8.1-fully.tar.gz  hadoopdu@server2.exp.com:/tmp/
+scp /home/hadoopdu//downloads/hadoop/hadoop-2.8.1-fully.tar.gz  hadoopdu@server3.exp.com:/tmp/
+scp /home/hadoopdu//downloads/hadoop/hadoop-2.8.1-fully.tar.gz  hadoopdu@server4.exp.com:/tmp/
+
+```
+* Extract in all the targets
+```
+ssh hadoopdu@server2.exp.com 'tar -xzvf /tmp/hadoop-2.8.1-fully.tar.gz -C /usr/local/hadoop/fully/'
+ssh hadoopdu@server3.exp.com 'tar -xzvf /tmp/hadoop-2.8.1-fully.tar.gz -C /usr/local/hadoop/fully/'
+ssh hadoopdu@server4.exp.com 'tar -xzvf /tmp/hadoop-2.8.1-fully.tar.gz -C /usr/local/hadoop/fully/'
+
+```
