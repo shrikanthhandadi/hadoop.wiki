@@ -89,24 +89,24 @@ sed -i 's/\t/    /g' /usr/local/hadoop/fully/hadoop-2.8.1/etc/hadoop/ssl-server.
 ```
 sh -c 'echo "server3.exp.com\nserver4.exp.com" > /usr/local/hadoop/fully/hadoop-2.8.1/etc/hadoop/slaves'
 ```
-* Format the dfs
+* Create the hdfs target directory
 ```
 mkdir /usr/local/hadoop/fully/hdfs
 sudo chown hdfs:hadoop /usr/local/hadoop/fully/hdfs
-sudo -H -u hdfs bash -c "/usr/local/hadoop/fully/hadoop-2.8.1/bin/hdfs namenode -format"
-
 ```
-### Create secondary namenode & data nodes
 
 * Create logs target directory with full permission
 ```
 mkdir /usr/local/hadoop/fully/hadoop-2.8.1/logs
 chmod 774 /usr/local/hadoop/fully/hadoop-2.8.1/logs
 ```
+
+### Create secondary namenode & data nodes
+
 * Create archive out of runtime  
 ```
 cd /usr/local/hadoop/fully/
-tar -czvf ~/downloads/hadoop/hadoop-2.8.1-fully.tar.gz hadoop-2.8.1/*
+tar -czvf ~/downloads/hadoop/hadoop-2.8.1-fully.tar.gz hadoop-2.8.1/* hdfs
 
 ```
 * Copy archives to target hosts  
@@ -121,5 +121,13 @@ scp /home/hadoopdu//downloads/hadoop/hadoop-2.8.1-fully.tar.gz  hadoopdu@server4
 ssh hadoopdu@server2.exp.com 'tar -xzvf /tmp/hadoop-2.8.1-fully.tar.gz -C /usr/local/hadoop/fully/'
 ssh hadoopdu@server3.exp.com 'tar -xzvf /tmp/hadoop-2.8.1-fully.tar.gz -C /usr/local/hadoop/fully/'
 ssh hadoopdu@server4.exp.com 'tar -xzvf /tmp/hadoop-2.8.1-fully.tar.gz -C /usr/local/hadoop/fully/'
+
+```
+
+
+#### Start the cluster
+* Format the dfs
+```
+sudo -H -u hdfs bash -c "/usr/local/hadoop/fully/hadoop-2.8.1/bin/hdfs namenode -format"
 
 ```
