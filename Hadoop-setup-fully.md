@@ -87,7 +87,7 @@ sed -i 's/\t/    /g' /usr/local/hadoop/fully/hadoop-2.8.1/etc/hadoop/ssl-server.
 
 * Update slaves file
 ```
-sh -c 'echo "server3.exp.com\nserver3.exp.com\n" > /usr/local/hadoop/fully/hadoop-2.8.1/etc/hadoop/slaves'
+sh -c 'echo "server3.exp.com\nserver4.exp.com" > /usr/local/hadoop/fully/hadoop-2.8.1/etc/hadoop/slaves'
 ```
 * Format the dfs
 ```
