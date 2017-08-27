@@ -92,7 +92,7 @@ sh -c 'echo "server3.exp.com\nserver4.exp.com" > /usr/local/hadoop/fully/hadoop-
 * Format the dfs
 ```
 mkdir /usr/local/hadoop/fully/hdfs
-chown hdfs:hadoop /usr/local/hadoop/fully/hdfs
+sudo chown hdfs:hadoop /usr/local/hadoop/fully/hdfs
 sudo -H -u hdfs bash -c "/usr/local/hadoop/fully/hadoop-2.8.1/bin/hdfs namenode -format"
 
 ```
