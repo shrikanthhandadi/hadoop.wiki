@@ -123,7 +123,12 @@ ssh hadoopdu@server3.exp.com 'tar -xzpvf /tmp/hadoop-2.8.1-fully.tar.gz -C /usr/
 ssh hadoopdu@server4.exp.com 'tar -xzpvf /tmp/hadoop-2.8.1-fully.tar.gz -C /usr/local/hadoop/fully/'
 
 ```
+* Create data node data directory (dfs.datanode.data.dir)
+```
+ssh hdfs@server3.exp.com 'mkdir /usr/local/hadoop/fully/hdfs/data'
+ssh hdfs@server4.exp.com 'mkdir /usr/local/hadoop/fully/hdfs/data'
 
+```
 
 #### Start the cluster
 * Format the dfs
