@@ -106,7 +106,7 @@ chmod 775 /usr/local/hadoop/fully/hadoop-2.8.1/logs
 * Create archive out of runtime  
 ```
 cd /usr/local/hadoop/fully/
-sudo tar -czvf ~/downloads/hadoop/hadoop-2.8.1-fully.tar.gz hadoop-2.8.1/* hdfs
+sudo tar -czvf ~/downloads/hadoop/hadoop-2.8.1-fully.tar.gz hadoop-2.8.1
 
 ```
 * Copy archives to target hosts  
@@ -125,8 +125,13 @@ ssh hadoopdu@server4.exp.com 'tar -xzpvf /tmp/hadoop-2.8.1-fully.tar.gz -C /usr/
 ```
 * Create data node data directory (dfs.datanode.data.dir)
 ```
-ssh hdfs@server3.exp.com 'mkdir /usr/local/hadoop/fully/hdfs/data'
-ssh hdfs@server4.exp.com 'mkdir /usr/local/hadoop/fully/hdfs/data'
+ssh hadoopdu@server3.exp.com 
+mkdir /usr/local/hadoop/fully/hdfs/data
+chown -R hdfs:hadoop /usr/local/hadoop/fully/hdfs
+
+ssh hadoopdu@server4.exp.com 
+mkdir /usr/local/hadoop/fully/hdfs/data
+chown -R hdfs:hadoop /usr/local/hadoop/fully/hdfs
 
 ```
 
