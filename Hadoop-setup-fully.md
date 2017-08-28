@@ -106,7 +106,7 @@ chmod 775 /usr/local/hadoop/fully/hadoop-2.8.1/logs
 * Create archive out of runtime  
 ```
 cd /usr/local/hadoop/fully/
-tar -czvf ~/downloads/hadoop/hadoop-2.8.1-fully.tar.gz hadoop-2.8.1/* hdfs
+sudo tar -czvf ~/downloads/hadoop/hadoop-2.8.1-fully.tar.gz hadoop-2.8.1/* hdfs
 
 ```
 * Copy archives to target hosts  
