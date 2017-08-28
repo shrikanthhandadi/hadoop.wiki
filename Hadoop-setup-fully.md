@@ -98,7 +98,7 @@ sudo chown hdfs:hadoop /usr/local/hadoop/fully/hdfs
 * Create logs target directory with full permission
 ```
 mkdir /usr/local/hadoop/fully/hadoop-2.8.1/logs
-chmod 774 /usr/local/hadoop/fully/hadoop-2.8.1/logs
+chmod 775 /usr/local/hadoop/fully/hadoop-2.8.1/logs
 ```
 
 ### Create secondary namenode & data nodes
@@ -118,9 +118,9 @@ scp /home/hadoopdu//downloads/hadoop/hadoop-2.8.1-fully.tar.gz  hadoopdu@server4
 ```
 * Extract in all the targets
 ```
-ssh hadoopdu@server2.exp.com 'tar -xzvf /tmp/hadoop-2.8.1-fully.tar.gz -C /usr/local/hadoop/fully/'
-ssh hadoopdu@server3.exp.com 'tar -xzvf /tmp/hadoop-2.8.1-fully.tar.gz -C /usr/local/hadoop/fully/'
-ssh hadoopdu@server4.exp.com 'tar -xzvf /tmp/hadoop-2.8.1-fully.tar.gz -C /usr/local/hadoop/fully/'
+ssh hadoopdu@server2.exp.com 'tar -xzpvf /tmp/hadoop-2.8.1-fully.tar.gz -C /usr/local/hadoop/fully/'
+ssh hadoopdu@server3.exp.com 'tar -xzpvf /tmp/hadoop-2.8.1-fully.tar.gz -C /usr/local/hadoop/fully/'
+ssh hadoopdu@server4.exp.com 'tar -xzpvf /tmp/hadoop-2.8.1-fully.tar.gz -C /usr/local/hadoop/fully/'
 
 ```
 
