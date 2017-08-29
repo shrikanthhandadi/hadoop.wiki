@@ -111,11 +111,11 @@ sudo scp -r -p /usr/local/hadoop/fully/hadoop-2.8.1 hadoopdu@server4.exp.com:/us
 ```
 ssh hadoopdu@server3.exp.com 
 mkdir -p /usr/local/hadoop/fully/hdfs/data
-chown -R hdfs:hadoop /usr/local/hadoop/fully/hdfs
+sudo chown -R hdfs:hadoop /usr/local/hadoop/fully/hdfs
 
 ssh hadoopdu@server4.exp.com 
 mkdir -p /usr/local/hadoop/fully/hdfs/data
-chown -R hdfs:hadoop /usr/local/hadoop/fully/hdfs
+sudo chown -R hdfs:hadoop /usr/local/hadoop/fully/hdfs
 
 ```
 
