@@ -89,11 +89,6 @@ sed -i 's/\t/    /g' /usr/local/hadoop/fully/hadoop-2.8.1/etc/hadoop/ssl-server.
 ```
 sh -c 'echo "server3.exp.com\nserver4.exp.com" > /usr/local/hadoop/fully/hadoop-2.8.1/etc/hadoop/slaves'
 ```
-* Create the hdfs target directory
-```
-mkdir /usr/local/hadoop/fully/hdfs
-sudo chown hdfs:hadoop /usr/local/hadoop/fully/hdfs
-```
 
 * Create logs target directory with full permission
 ```
@@ -103,26 +98,15 @@ chmod 775 /usr/local/hadoop/fully/hadoop-2.8.1/logs
 
 ### Create secondary namenode & data nodes
 
-* Create archive out of runtime  
+
+* Copy hadoop directories  
 ```
-cd /usr/local/hadoop/fully/
-sudo tar -czvf ~/downloads/hadoop/hadoop-2.8.1-fully.tar.gz hadoop-2.8.1
+sudo scp -r -p /usr/local/hadoop/fully/hadoop-2.8.1 hadoopdu@server2.exp.com:/usr/local/hadoop/fully/
+sudo scp -r -p /usr/local/hadoop/fully/hadoop-2.8.1 hadoopdu@server3.exp.com:/usr/local/hadoop/fully/
+sudo scp -r -p /usr/local/hadoop/fully/hadoop-2.8.1 hadoopdu@server4.exp.com:/usr/local/hadoop/fully/
 
 ```
-* Copy archives to target hosts  
-```
-scp /home/hadoopdu//downloads/hadoop/hadoop-2.8.1-fully.tar.gz  hadoopdu@server2.exp.com:/tmp/
-scp /home/hadoopdu//downloads/hadoop/hadoop-2.8.1-fully.tar.gz  hadoopdu@server3.exp.com:/tmp/
-scp /home/hadoopdu//downloads/hadoop/hadoop-2.8.1-fully.tar.gz  hadoopdu@server4.exp.com:/tmp/
 
-```
-* Extract in all the targets
-```
-ssh hadoopdu@server2.exp.com 'tar -xzpvf /tmp/hadoop-2.8.1-fully.tar.gz -C /usr/local/hadoop/fully/'
-ssh hadoopdu@server3.exp.com 'tar -xzpvf /tmp/hadoop-2.8.1-fully.tar.gz -C /usr/local/hadoop/fully/'
-ssh hadoopdu@server4.exp.com 'tar -xzpvf /tmp/hadoop-2.8.1-fully.tar.gz -C /usr/local/hadoop/fully/'
-
-```
 * Create data node data directory (dfs.datanode.data.dir)
 ```
 ssh hadoopdu@server3.exp.com 
@@ -135,9 +119,14 @@ chown -R hdfs:hadoop /usr/local/hadoop/fully/hdfs
 
 ```
 
-#### Start the cluster
 * Format the dfs
 ```
+ssh hadoopdu@server1.exp.com 
 sudo -H -u hdfs bash -c "/usr/local/hadoop/fully/hadoop-2.8.1/bin/hdfs namenode -format"
 
+```
+
+* Start the cluster
+```
+/usr/local/hadoop/bin/start-fully
 ```
