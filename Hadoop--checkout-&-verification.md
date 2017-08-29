@@ -15,4 +15,20 @@ or
 
 ```
 
-* Create the root 
+* Create the root hdfs directory & hduser directory with owner assignment
+```
+ssh hdfs@server1.exp.com
+kinit -k -t /usr/local/hadoop/secure/keytabs/hdfs.keytab hdfs/server1.exp.com
+/usr/local/hadoop/current/bin/hadoop fs -mkdir -p /user/hduser
+/usr/local/hadoop/current/bin/hadoop fs -chown hduser:hadoop /user/hduser
+
+```
+
+* Now create a sample text & copy under hduser
+```
+kinit hduser
+sh -c 'echo "1 \n2 \n3 \n">/tmp/sample.txt'
+/usr/local/hadoop/current/bin/hadoop fs -copyFromLocal /tmp/sample.txt
+/usr/local/hadoop/current/bin/hadoop fs -cat sample.txt
+
+```
