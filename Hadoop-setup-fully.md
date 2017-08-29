@@ -110,11 +110,11 @@ sudo scp -r -p /usr/local/hadoop/fully/hadoop-2.8.1 hadoopdu@server4.exp.com:/us
 * Create data node data directory (dfs.datanode.data.dir)
 ```
 ssh hadoopdu@server3.exp.com 
-mkdir /usr/local/hadoop/fully/hdfs/data
+mkdir -p /usr/local/hadoop/fully/hdfs/data
 chown -R hdfs:hadoop /usr/local/hadoop/fully/hdfs
 
 ssh hadoopdu@server4.exp.com 
-mkdir /usr/local/hadoop/fully/hdfs/data
+mkdir -p /usr/local/hadoop/fully/hdfs/data
 chown -R hdfs:hadoop /usr/local/hadoop/fully/hdfs
 
 ```
@@ -128,5 +128,7 @@ sudo -H -u hdfs bash -c "/usr/local/hadoop/fully/hadoop-2.8.1/bin/hdfs namenode 
 
 * Start the cluster
 ```
+ssh hadoopdu@server1.exp.com 
 /usr/local/hadoop/bin/start-fully
+
 ```
