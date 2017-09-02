@@ -60,26 +60,26 @@ keytool -import -noprompt -alias $hostname -file $SERVER_KEY_LOCATION/$CERTIFICA
 ```
 * Now generate server & client keys for pseudo ***only in server1.exp.com***
 ```
-/home/hadoopdu/downloads/hadoop/gen-server-key.sh /usr/local/hadoop/pseudo/ssl
-/home/hadoopdu/downloads/hadoop/gen-client-key.sh /usr/local/hadoop/pseudo/ssl
+/home/hadoopdu/downloads/hadoop/gen-server-key.sh /usr/local/hadoop/pseudo/secure/ssl
+/home/hadoopdu/downloads/hadoop/gen-client-key.sh /usr/local/hadoop/pseudo/secure/ssl
 ```
 
 * Generate client & server keys for fully on each host in order of servers ```server1.exp.com server2.exp.com server3.exp.com server4.exp.com server1.exp.com```. The host that you need to input is previous host say for server2 server1 like that server1 server4 at  the end. Basically idea is to have all.jks to contain all the client keys at the end -that you can verify using command below.
 
 ```
-/home/hadoopdu/downloads/hadoop/gen-server-key.sh /usr/local/hadoop/fully/ssl
-/home/hadoopdu/downloads/hadoop/gen-client-key.sh /usr/local/hadoop/fully/ssl server1.exp.com
+/home/hadoopdu/downloads/hadoop/gen-server-key.sh /usr/local/hadoop/fully/secure/ssl
+/home/hadoopdu/downloads/hadoop/gen-client-key.sh /usr/local/hadoop/fully/secure/ssl server1.exp.com
 ```
 
 * Validate the common truststore file on all hosts.
 ```
-keytool -list -v -keystore /usr/local/hadoop/fully/ssl/CLIENT_KEY_LOCATION/all.jks -storepass passw0rd
-keytool -list -v -keystore /usr/local/hadoop/pseudo/ssl/CLIENT_KEY_LOCATION/all.jks -storepass passw0rd
- keytool -list -v -keystore /usr/local/hadoop/fully/ssl/CLIENT_KEY_LOCATION/all.jks -storepass passw0rd | grep Alias
+keytool -list -v -keystore /usr/local/hadoop/fully/secure/ssl/CLIENT_KEY_LOCATION/all.jks -storepass passw0rd
+keytool -list -v -keystore /usr/local/hadoop/pseudo/secure/ssl/CLIENT_KEY_LOCATION/all.jks -storepass passw0rd
+ keytool -list -v -keystore /usr/local/hadoop/fully/secure/ssl/CLIENT_KEY_LOCATION/all.jks -storepass passw0rd | grep Alias
 ```
 * Copy all.jks from server4 to all the servers under CLIENT_KEY_LOCATION
 ```
-scp hadoopdu@server4.exp.com:/usr/local/hadoop/fully/ssl/CLIENT_KEY_LOCATION/all.jks /usr/local/hadoop/fully/ssl/CLIENT_KEY_LOCATION/all.jks
+scp hadoopdu@server4.exp.com:/usr/local/hadoop/fully/secure/ssl/CLIENT_KEY_LOCATION/all.jks /usr/local/hadoop/fully/secure/ssl/CLIENT_KEY_LOCATION/all.jks
 ```
 
 
