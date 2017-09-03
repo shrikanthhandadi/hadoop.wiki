@@ -23,19 +23,6 @@ which java
 java -version
 ls -ltr /usr/bin/java /etc/alternatives/java
 ```
-### Install JCE policy file to support AES 256 encryption
-
-```
-wget --continue --no-check-certificate -P /tmp/ --header "Cookie: oraclelicense=accept-securebackup-cookie"  http://download.oracle.com/otn-pub/java/jce/8/jce_policy-8.zip
-
-sudo apt install unzip
-
-unzip /tmp/jce_policy-8.zip -d /tmp
-
-sudo cp /tmp/UnlimitedJCEPolicyJDK8/local_policy.jar  /usr/lib/jvm/java-8-oracle/jre/lib/security/local_policy.jar
-sudo cp /tmp/UnlimitedJCEPolicyJDK8/US_export_policy.jar  /usr/lib/jvm/java-8-oracle/jre/lib/security/US_export_policy.jar
-
-```
 
 ### Downloads
 Download Hadoop & Hive which we will set up to directory of your choice, say ~/downloads/hadoop
