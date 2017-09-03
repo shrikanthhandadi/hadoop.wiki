@@ -21,6 +21,7 @@ ssh hdfs@server1.exp.com
 kinit -k -t /usr/local/hadoop/secure/keytabs/hdfs.keytab hdfs/server1.exp.com
 /usr/local/hadoop/current/bin/hadoop fs -mkdir -p /user/hduser
 /usr/local/hadoop/current/bin/hadoop fs -chown hduser:hadoop /user/hduser
+/usr/local/hadoop/current/bin/hadoop fs -chmod -R 777 /tmp/
 
 ```
 
