@@ -164,7 +164,19 @@ sudo usermod -p '*K*' kuser1
 kinit kuser1
 ssh kuser1@server2.exp.com 
 ```
+### Install JCE policy file to support AES 256 encryption
 
+```
+wget --continue --no-check-certificate -P /tmp/ --header "Cookie: oraclelicense=accept-securebackup-cookie"  http://download.oracle.com/otn-pub/java/jce/8/jce_policy-8.zip
+
+sudo apt install unzip
+
+unzip /tmp/jce_policy-8.zip -d /tmp
+
+sudo cp /tmp/UnlimitedJCEPolicyJDK8/local_policy.jar  /usr/lib/jvm/java-8-oracle/jre/lib/security/local_policy.jar
+sudo cp /tmp/UnlimitedJCEPolicyJDK8/US_export_policy.jar  /usr/lib/jvm/java-8-oracle/jre/lib/security/US_export_policy.jar
+
+```
 ### Windows as kerberos client 
 If you need support on windows to run the Kerberos client, say in case you are using Hadoop which runs on Linux with full secure mode & you need to access it via Windows, below are the steps
 Here we use Java provided kinit & klist for generating tickets.
