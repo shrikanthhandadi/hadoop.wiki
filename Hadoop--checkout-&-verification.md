@@ -27,7 +27,7 @@ kinit -k -t /usr/local/hadoop/secure/keytabs/hdfs.keytab hdfs/server1.exp.com
 * Now create a sample text & copy under hduser
 ```
 kinit hduser
-sh -c 'echo "1 \n2 \n3 \n">/tmp/sample.txt'
+sh -c 'echo "1 \n2 \n3">/tmp/sample.txt'
 /usr/local/hadoop/current/bin/hadoop fs -copyFromLocal /tmp/sample.txt
 /usr/local/hadoop/current/bin/hadoop fs -cat sample.txt
 
