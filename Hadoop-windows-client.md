@@ -6,9 +6,11 @@ We can use Hadoop client from windows to run certain commands say copy huge file
 * Add environment variable HADOOP_HOME pointing to Hadoop directory & %HADOOP_HOME%/bin in path
 
 * We would update few essential binaries with windows version. Here we are not building any binaries by own, rather will download from below Git repositories as advised in https://wiki.apache.org/hadoop/WindowsProblems. Thanks for steveloughran
+Assuming git is already installed in your system if not follow this guide -https://www.atlassian.com/git/tutorials/install-git#windows
 ```
 git clone https://github.com/steveloughran/winutils.git /tmp/winutils
 cp /tmp/winutils/
+cp \tmp\winutils\hadoop-2.8.1\* %HADOOP_HOME%\bin
 ```
 
 ## Verification
