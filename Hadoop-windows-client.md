@@ -22,7 +22,7 @@ cp \tmp\winutils\hadoop-2.8.1\* %HADOOP_HOME%\bin
 ```
 * Copy a sample file to cluster
 ```
-echo "1 \n2 \n3" > \tmp\sample_win.txt
+echo "4 \n5 \n6" > \tmp\sample_win.txt
 hadoop fs -copyFromLocal \tmp\sample_win.txt
 
 ```
