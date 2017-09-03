@@ -165,9 +165,18 @@ kinit kuser1
 ssh kuser1@server2.exp.com 
 ```
 
+### Windows as kerberos client 
+If you need support on windows to run the Kerberos client, say in case you are using Hadoop which runs on Linux with full secure mode & you need to access it via Windows, below are the steps
+Here we use Java provided kinit & klist for generating tickets.
 
-
-
+* Add entry kerberos server host entry to file C:\Windows\System32\drivers\etc\hosts
+* Copy the file /etc/krb5.conf from server1.exp.com to your windows machine under the folder %JAVA_HOME%/jre/lib/security/
+  You can use winscp to do this https://winscp.net/eng/index.php 
+* Now install JCE policy file to add support to AES 256 encryption
+  Download the policy file depending on your Java version from http://www.oracle.com/technetwork/java/javase/downloads/index.html
+  Extract the files local_policy.jar & US_export_policy.jar under folder %JAVA_HOME%/jre/lib/security
+* Now generate the kerberos ticket by executing %JAVA_HOME%/bin/kinit kuser1
+* Verify the generated ticket by executing %JAVA_HOME%/bin/klist
 
 
 
