@@ -18,21 +18,36 @@ Here you will be able to update password for root & few security related setting
 ```
 mysql_secure_installation
 ```
+##### Allow remote connections
+Open below file & comment out line `bind-address           = 127.0.0.1`
+
+```
+sudo vi /etc/mysql/mysql.conf.d/mysqld.cnf
+```
 ##### Check server status/stop/start commands
 ```
 sudo service mysql status
 sudo service mysql stop
 sudo service mysql start
+sudo service mysql restart
 sudo /etc/init.d/mysql restart
 ```
 ##### Connect to server locally (no client needed)
 ```
 mysql --user root -p
 ```
+##### Create a DBA user
+This version of MySQL server will not allow remote connection on root user. Below command creates a sample user
+```
+mysql> CREATE USER 'dbauser'@'%' IDENTIFIED BY 'dbauser';
+mysql> GRANT ALL PRIVILEGES ON *.* TO 'dbauser'@'%' WITH GRANT OPTION;
+```
 ##### Install MySQL client
 ```
 sudo apt-get install mysql-client
 ```
 ##### Connect remotely
-
+```
+mysql -u dbauser-p -h server1.exp.com
+```
 
