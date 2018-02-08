@@ -7,13 +7,32 @@ This guide assumes you have working installation of Hadoop.
 
 #### Install MySQL
 
-##### Install MySQL
+##### Install MySQL server
+This will cover setting up password for root
 ```
 sudo apt-get update
 sudo apt-get install mysql-server
 ```
-
 ##### Configure for user
+Here you will be able to update password for root & few security related settings. 
 ```
 mysql_secure_installation
 ```
+##### Check server status/stop/start commands
+```
+sudo service mysql status
+sudo service mysql stop
+sudo service mysql start
+sudo /etc/init.d/mysql restart
+```
+##### Connect to server locally (no client needed)
+```
+mysql --user root -p
+```
+##### Install MySQL client
+```
+sudo apt-get install mysql-client
+```
+##### Connect remotely
+
+
