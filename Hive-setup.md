@@ -43,6 +43,12 @@ kadmin -p kadmin1/admin
    addprinc -policy service -randkey hive/server1.exp.com
    ktadd -k /usr/local/hive/secure/keytabs/hive.keytab -randkey hive/server1.exp.com
 ```
+Verify the keytab
+```
+sudo klist -k -t /usr/local/hive/secure/keytabs/hive.keytab
+sudo kinit -k -t /usr/local/hive/secure/keytabs/hive.keytab hive/server1.exp.com
+sudo klist
+```
 
 ### Update the hive-site.xml 
 Update for metastore database details. Kerberos details
