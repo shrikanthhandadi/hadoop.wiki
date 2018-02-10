@@ -36,11 +36,11 @@ tar -xzvf ~/downloads/hive/apache-hive-2.3.2-bin.tar.gz -C /usr/local/hive/
 ```
 
 ### User principle & Keytab setup
-Hive server would be secured via kerberos authentication. 
+Hive server would be secured via kerberos authentication. Below commands for creating service user hive & with keytab file. You should have kadmin credentials. 
 ```
-sudo mkdir -p /usr/local/hive/secure/keytabs
-sudo kadmin -p kadmin1/admin
-   addprinc -policy service -randkey hdfs/server1.exp.com
+mkdir -p /usr/local/hive/secure/keytabs
+kadmin -p kadmin1/admin
+   addprinc -policy service -randkey hive/server1.exp.com
    ktadd -k /usr/local/hive/secure/keytabs/hive.keytab -randkey hive/server1.exp.com
 ```
 
