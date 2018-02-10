@@ -54,7 +54,7 @@ sudo klist
 Update for metastore database details. Kerberos details
 
 ```
-sh -c 'echo "<configuration>\n\t<property>\n\t\t<name>javax.jdo.option.ConnectionURL</name>\n\t\t<value>jdbc:mysql://server1.exp.com:3306/hivemetastore?createDatabaseIfNotExist=true</value>\n\t\t<description>metadata is stored in a MySQL server</description>\n\t</property>\n\t<property>\n\t\t<name>javax.jdo.option.ConnectionDriverName</name>\n\t\t<value>com.mysql.jdbc.Driver</value>\n\t\t<description>MySQL JDBC driver class</description>\n\t</property>\n\t<property>\n\t\t<name>javax.jdo.option.ConnectionUserName</name>\n\t\t<value>dbauser</value>\n\t\t<description>user name for connecting to mysql server</description>\n\t</property>\n\t<property>\n\t\t<name>javax.jdo.option.ConnectionPassword</name>\n\t\t<value>dbauser</value>\n\t\t<description>password for connecting to mysql server</description>\n\t</property>\n\n<!-- Hive Execution Parameters -->\n  <property>\n\t  <name>mapred.reduce.tasks</name>\n\t  <value>-1</value>\n\t  <description>The default number of reduce tasks per job.</description>\n  </property>\n  <property>\n\t  <name>hive.exec.scratchdir</name>\n\t  <value>/tmp/hive</value>\n\t  <description>Scratch space for Hive jobs</description>\n  </property>\n  <property>\n\t  <name>hive.metastore.warehouse.dir</name>\n\t  <value>/user/hive/hivewarehouse</value>\n\t  <description>location of default database for the warehouse</description>\n  </property>\n  <property>\n\t  <name>hive.enforce.bucketing</name>\n\t  <value>true</value>\n\t  <description>Whether bucketing is enforced. If true, while inserting into the table, bucketing is enforced. </description>\n  </property>\n\t<property>\n\t\t<name>hive.server2.authentication</name>\n\t\t<value>KERBEROS</value>\n\t</property>\n\t<property>\n\t\t<name>hive.server2.authentication.kerberos.principal</name>\n\t\t<value>hive/_HOST@EXP.COM</value>\n\t</property>\n\t<property>\n\t\t<name>hive.server2.authentication.kerberos.keytab</name>\n\t\t<value>/usr/local/hive/secure/keytabs/hive.keytab</value>\n\t</property>\n\t<property>\n\t\t<name>hive.server2.enable.impersonation</name>\n\t\t<value>true</value>\n\t</property>\n</configuration>\n" >  /usr/local/hive/hive-2.3.2/conf/hive-site.xml'
+sh -c 'echo "<configuration>\n\t<property>\n\t\t<name>javax.jdo.option.ConnectionURL</name>\n\t\t<value>jdbc:mysql://server1.exp.com:3306/hivemetastore</value>\n\t\t<description>metadata is stored in a MySQL server</description>\n\t</property>\n\t<property>\n\t\t<name>javax.jdo.option.ConnectionDriverName</name>\n\t\t<value>com.mysql.jdbc.Driver</value>\n\t\t<description>MySQL JDBC driver class</description>\n\t</property>\n\t<property>\n\t\t<name>javax.jdo.option.ConnectionUserName</name>\n\t\t<value>rwuser</value>\n\t\t<description>user name for connecting to mysql server</description>\n\t</property>\n\t<property>\n\t\t<name>javax.jdo.option.ConnectionPassword</name>\n\t\t<value>rwuser</value>\n\t\t<description>password for connecting to mysql server</description>\n\t</property>\n\n<!-- Hive Execution Parameters -->\n  <property>\n\t  <name>mapred.reduce.tasks</name>\n\t  <value>-1</value>\n\t  <description>The default number of reduce tasks per job.</description>\n  </property>\n  <property>\n\t  <name>hive.exec.scratchdir</name>\n\t  <value>/tmp/hive</value>\n\t  <description>Scratch space for Hive jobs</description>\n  </property>\n  <property>\n\t  <name>hive.metastore.warehouse.dir</name>\n\t  <value>/user/hive/hivewarehouse</value>\n\t  <description>location of default database for the warehouse</description>\n  </property>\n  <property>\n\t  <name>hive.enforce.bucketing</name>\n\t  <value>true</value>\n\t  <description>Whether bucketing is enforced. If true, while inserting into the table, bucketing is enforced. </description>\n  </property>\n\t<property>\n\t\t<name>hive.server2.authentication</name>\n\t\t<value>KERBEROS</value>\n\t</property>\n\t<property>\n\t\t<name>hive.server2.authentication.kerberos.principal</name>\n\t\t<value>hive/_HOST@EXP.COM</value>\n\t</property>\n\t<property>\n\t\t<name>hive.server2.authentication.kerberos.keytab</name>\n\t\t<value>/usr/local/hive/secure/keytabs/hive.keytab</value>\n\t</property>\n\t<property>\n\t\t<name>hive.server2.enable.impersonation</name>\n\t\t<value>true</value>\n\t</property>\n</configuration>\n" >  /usr/local/hive/hive-2.3.2/conf/hive-site.xml'
 
 sed -i 's/\t/    /g' /usr/local/hive/hive-2.3.2/conf/hive-site.xml
 ```
@@ -71,6 +71,18 @@ chmod 755 /usr/local/hive/bin/*
 ### Include my sql jar
 ```
 wget -P /usr/local/hive/hive-2.3.2/lib https://repo.maven.apache.org/maven2/mysql/mysql-connector-java/5.1.45/mysql-connector-java-5.1.45.jar
+```
+### Create metastore database & table
+```
+cd /usr/local/hive/hive-2.3.2/scripts/metastore/upgrade/mysql
+```
+login to mysql & execute the SQL script
+```
+mysql -u rwuser -p
+drop database IF EXISTS hivemetastore;
+create database hivemetastore;
+use hivemetastore;
+source hive-schema-2.3.0.mysql.sql;
 ```
 ### Start & verify the server
 You can login using any sudo-er login & then execute below command and check logs.
