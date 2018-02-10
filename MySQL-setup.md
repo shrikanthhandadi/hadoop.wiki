@@ -30,6 +30,9 @@ This version of MySQL server will not allow remote connection on root user. Belo
 ```
 mysql> CREATE USER 'dbauser'@'%' IDENTIFIED BY 'dbauser';
 mysql> GRANT ALL PRIVILEGES ON *.* TO 'dbauser'@'%' WITH GRANT OPTION;
+
+mysql> CREATE USER 'rwuser'@'%' IDENTIFIED BY 'rwuser';
+mysql> GRANT CREATE, INSERT, DELETE, UPDATE, DROP ON *.* TO 'rwuser'@'%' WITH GRANT OPTION;
 ```
 ## Install MySQL client
 ```
@@ -38,5 +41,6 @@ sudo apt-get install mysql-client
 ### Connect remotely
 ```
 mysql -u dbauser-p -h server1.exp.com
+mysql -u rwuser -p -h server1.exp.com
 ```
 
