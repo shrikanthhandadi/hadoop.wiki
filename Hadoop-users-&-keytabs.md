@@ -92,25 +92,25 @@ sudo mkdir -p /usr/local/hadoop/secure/keytabs
 sudo chown -R hadoopdu:hadoop /usr/local/hadoop
 
 sudo kadmin -p kadmin1/admin
-   ktadd -k /usr/local/hadoop/secure/keytabs/hdfs.keytab -randley hdfs/server1.exp.com
-   ktadd -k /usr/local/hadoop/secure/keytabs/yarn.keytab -randley yarn/server1.exp.com
-   ktadd -k /usr/local/hadoop/secure/keytabs/mapred.keytab -randley mapred/server1.exp.com
-   ktadd -k /usr/local/hadoop/secure/keytabs/http.keytab -randley HTTP/server1.exp.com
+   ktadd -k /usr/local/hadoop/secure/keytabs/hdfs.keytab -randkey hdfs/server1.exp.com
+   ktadd -k /usr/local/hadoop/secure/keytabs/yarn.keytab -randkey yarn/server1.exp.com
+   ktadd -k /usr/local/hadoop/secure/keytabs/mapred.keytab -randkey mapred/server1.exp.com
+   ktadd -k /usr/local/hadoop/secure/keytabs/http.keytab -randkey HTTP/server1.exp.com
 
 sudo kadmin -p kadmin1/admin
-   ktadd -k /usr/local/hadoop/secure/keytabs/hdfs.keytab -randley hdfs/server2.exp.com
-   ktadd -k /usr/local/hadoop/secure/keytabs/http.keytab -randley HTTP/server2.exp.com
-   ktadd -k /usr/local/hadoop/secure/keytabs/yarn.keytab -randley yarn/server2.exp.com
+   ktadd -k /usr/local/hadoop/secure/keytabs/hdfs.keytab -randkey hdfs/server2.exp.com
+   ktadd -k /usr/local/hadoop/secure/keytabs/http.keytab -randkey HTTP/server2.exp.com
+   ktadd -k /usr/local/hadoop/secure/keytabs/yarn.keytab -randkey yarn/server2.exp.com
 
 sudo kadmin -p kadmin1/admin
-   ktadd -k /usr/local/hadoop/secure/keytabs/hdfs.keytab -randley hdfs/server3.exp.com
-   ktadd -k /usr/local/hadoop/secure/keytabs/http.keytab -randley HTTP/server3.exp.com
-   ktadd -k /usr/local/hadoop/secure/keytabs/yarn.keytab -randley yarn/server3.exp.com
+   ktadd -k /usr/local/hadoop/secure/keytabs/hdfs.keytab -randkey hdfs/server3.exp.com
+   ktadd -k /usr/local/hadoop/secure/keytabs/http.keytab -randkey HTTP/server3.exp.com
+   ktadd -k /usr/local/hadoop/secure/keytabs/yarn.keytab -randkey yarn/server3.exp.com
 
 sudo kadmin -p kadmin1/admin
-   ktadd -k /usr/local/hadoop/secure/keytabs/hdfs.keytab -randley hdfs/server4.exp.com
-   ktadd -k /usr/local/hadoop/secure/keytabs/http.keytab -randley HTTP/server4.exp.com
-   ktadd -k /usr/local/hadoop/secure/keytabs/yarn.keytab -randley yarn/server4.exp.com
+   ktadd -k /usr/local/hadoop/secure/keytabs/hdfs.keytab -randkey hdfs/server4.exp.com
+   ktadd -k /usr/local/hadoop/secure/keytabs/http.keytab -randkey HTTP/server4.exp.com
+   ktadd -k /usr/local/hadoop/secure/keytabs/yarn.keytab -randkey yarn/server4.exp.com
 ```
 * Now update the ownerships of each of keytabs created
 ```
