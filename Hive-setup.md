@@ -55,10 +55,25 @@ sed -i 's/\t/    /g' /usr/local/hive/hive-2.3.2/conf/hive-site.xml
 
 ### Setup start & stop script
 ```
+echo "export HADOOP_HOME=/usr/local/hadoop/current" >> ~/.bash_profile
 mkdir /usr/local/hive/bin
-echo "sudo -H -u hive bash -c '/usr/local/hive/hive-2.3.2/bin/hiveserver2'" > /usr/local/hive/bin/start-hiveserver
-echo "ps aux | grep -i hiveser | awk {'print \$2'} | xargs kill -15" > /usr/local/hive/bin/stop-script
-echo "sudo -H -u hive bash -c '/usr/local/hive/bin/stop-script'" > /usr/local/hive/bin/stop-hiveserver
+echo "sudo -H -u hive bash -c 'export HADOOP_HOME=/usr/local/hadoop/current;/usr/local/hive/hive-2.3.2/bin/hiveserver2 &'" > /usr/local/hive/bin/start-hiveserver
+echo "ps aux | grep -i hiveserver | awk {'print \$2'} | xargs kill -15" > /usr/local/hive/bin/stop-script
+echo "sudo -H -u hive bash -c 'export HADOOP_HOME=/usr/local/hadoop/current;/usr/local/hive/bin/stop-script'" > /usr/local/hive/bin/stop-hiveserver
 chmod 755 /usr/local/hive/bin/*
+```
+
+### Start & verify the server
+You can login using any sudo-er login & then execute below command and check logs.
+```
+/usr/local/hive/bin/start-hiveserver
+```
+Check the logs
+```
+less /tmp/hive/hive.log
+```
+Stop the server
+```
+/usr/local/hive/bin/stop-hiveserver
 ```
 
