@@ -99,7 +99,7 @@ sudo kadmin.local
 ```
 
 ### Client side setups 
-Considering server1.exp.com server2.exp.com server3.exp.com server4.exp.com as list of clients, execute below steps in all servers 
+Considering server1.exp.com server2.exp.com server3.exp.com server4.exp.com as list of clients, execute below steps in all servers.
 Important: It is essential the timezone are same as server
 ```
 sudo timedatectl set-timezone Asia/Kolkata
