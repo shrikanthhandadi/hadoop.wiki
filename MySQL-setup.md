@@ -13,10 +13,8 @@ Here you will be able to update password for root & few security related setting
 mysql_secure_installation
 ```
 ### Allow remote connection to the servers
-Comment out below line in below file
-```
-bind-address           = 127.0.0.1
-```
+Comment out the line `bind-address           = 127.0.0.1` in below file & then restart the server.
+
 ```
 sudo vi /etc/mysql/mysql.conf.d/mysqld.cnf
 sudo service mysql restart
