@@ -11,8 +11,8 @@ or
 
 * Make sure hadoop is in your path
 ```
-sh -c 'echo "#hadoop related entries\nexport HADOOP_HOME=/usr/local/hadoop/current\nPATH=$HADOOP_HOME/bin:\$PATH\n"' >> .bash_profile
-source .bash_profile
+sh -c 'echo "#hadoop related entries\nexport HADOOP_HOME=/usr/local/hadoop/current\nPATH=\$HADOOP_HOME/bin:\$PATH\n"' >> ~/.bash_profile
+source ~/.bash_profile
 ```
 
 * Create the root hdfs directory & hduser directory with owner assignment
@@ -28,13 +28,23 @@ hadoop fs -chmod -R 777 /tmp/
 
 * Make sure hadoop is in your path
 ```
-sh -c 'echo "#hadoop related entries\nexport HADOOP_HOME=/usr/local/hadoop/current\nPATH=$HADOOP_HOME/bin:\$PATH\n"' >> .bash_profile
-source .bash_profile
+sh -c 'echo "#hadoop related entries\nexport HADOOP_HOME=/usr/local/hadoop/current\nPATH=\$HADOOP_HOME/bin:\$PATH\n"' >> ~/.bash_profile
+source ~/.bash_profile
 ```
+
+* Create the hduser keytab if not exists
+```
+mkdir ~/secure/keytabs
+cd ~/secure/keytabs
+kadmin -p kadmin1/admin
+  addprinc -policy user -randkey hduser
+  ktadd -k hduser.keytab hduser
+```
+
 
 * Now create a sample text & copy under hduser
 ```
-kinit hduser
+kinit ~/secure/keytabs/hduser.keytab hduser
 sh -c 'echo "Sample file for word count \nword count sample \ncount">/tmp/sample.txt'
 hadoop fs -mkdir input
 hadoop fs -copyFromLocal /tmp/sample.txt input
