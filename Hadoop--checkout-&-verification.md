@@ -1,4 +1,9 @@
-### Checkout
+#### Start the hadoop server
+
+* Keep logged in as hdrtuser
+```
+ssh hdrtuser@localhost
+```
 
 * Start the fully or pseudo server depending on your preference. Not that you should have sudo access.
 
@@ -6,7 +11,11 @@
 /usr/local/hadoop/bin/start-pseudo
 or
 /usr/local/hadoop/bin/start-fully
-
+```
+#### Setup initial folders
+* Login as hdfs
+```
+ssh hdfs@localhost
 ```
 
 * Make sure hadoop is in your path
@@ -24,7 +33,12 @@ hadoop fs -chown hduser:hdapp /user/hduser
 hadoop fs -chmod -R 777 /tmp/
 ```
 
-### Client side checkouts
+#### Client side checkouts
+
+* Login as hduser
+```
+ssh hduser@localhost
+```
 
 * Make sure hadoop is in your path
 ```
@@ -41,7 +55,6 @@ kadmin -p kadmin1/admin
   ktadd -k hduser.keytab hduser
 ```
 
-
 * Now create a sample text & copy under hduser
 ```
 kinit ~/secure/keytabs/hduser.keytab hduser
@@ -51,7 +64,7 @@ hadoop fs -copyFromLocal /tmp/sample.txt input
 hadoop fs -cat input/sample.txt
 ```
 
-### Run wordcount map reduce program
+#### Run wordcount map reduce program
 Map reduce program is included in hadoop package
 ```
 hadoop fs -mkdir -p out/1
