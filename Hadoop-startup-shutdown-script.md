@@ -7,7 +7,8 @@ export hdversion=3.0.0
 * Refresh bin directory
 ```
 sudo rm -rf /usr/local/hadoop/bin
-mkdir /usr/local/hadoop/bin
+sudo mkdir /usr/local/hadoop/bin
+sudo chown hdrtuser:hdrt /usr/local/hadoop/bin
 ```
 
 * Create the start scripts
