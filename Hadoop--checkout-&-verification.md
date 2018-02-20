@@ -48,19 +48,19 @@ source ~/.bash_profile
 
 * Create the hduser keytab if not exists
 ```
-mkdir ~/secure/keytabs
+mkdir -p ~/secure/keytabs
 cd ~/secure/keytabs
 kadmin -p kadmin1/admin
   addprinc -policy user -randkey hduser
-  ktadd -k hduser.keytab hduser
+  ktadd -k /home/hduser/secure/keytabs/hduser.keytab hduser
 ```
 
 * Now create a sample text & copy under hduser
 ```
-kinit ~/secure/keytabs/hduser.keytab hduser
+kinit -kt ~/secure/keytabs/hduser.keytab hduser
 sh -c 'echo "Sample file for word count \nword count sample \ncount">/tmp/sample.txt'
 hadoop fs -mkdir input
-hadoop fs -copyFromLocal /tmp/sample.txt input
+hadoop fs -copyFromLocal /tmp/sample.txt input/
 hadoop fs -cat input/sample.txt
 ```
 
@@ -68,6 +68,6 @@ hadoop fs -cat input/sample.txt
 Map reduce program is included in hadoop package
 ```
 hadoop fs -mkdir -p out/1
-hadoop jar $HADOOP_HOME/
+hadoop jar /usr/local/hadoop/current/share/hadoop/mapreduce/hadoop-mapreduce-examples-3.0.0.jar wordcount input output/1
 ```
 
