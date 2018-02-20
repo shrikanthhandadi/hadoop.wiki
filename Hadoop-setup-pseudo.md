@@ -96,6 +96,8 @@ sh -c 'echo "server1.exp.com" > /usr/local/hadoop/pseudo/hadoop-$hdversion/etc/h
 ```
 mkdir /usr/local/hadoop/pseudo/hdfs
 chown hdfs:hadoop /usr/local/hadoop/pseudo/hdfs
+mkdir /usr/local/hadoop/pseudo/hadoop-$hdversion/logs
+chmod 777 /usr/local/hadoop/pseudo/hadoop-$hdversion/logs
 export JAVA_HOME=/usr/lib/jvm/java-8-oracle
 sudo -H -u hdfs bash -c "/usr/local/hadoop/pseudo/hadoop-$hdversion/bin/hdfs namenode -format"
 
