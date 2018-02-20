@@ -53,7 +53,7 @@ sed -i 's/\t/    /g' /usr/local/hadoop/pseudo/hadoop-$hdversion/etc/hadoop/mapre
 
 * Update file container-executor.cfg
 ```
-sh -c 'echo "yarn.nodemanager.linux-container-executor.group=hadoop\nbanned.users=hdfs,yarn,mapred,bin\nallowed.system.users=hduser1\nmin.user.id=1000" > /usr/local/hadoop/pseudo/hadoop-$hdversion/etc/hadoop/container-executor.cfg'
+sh -c -e 'echo "yarn.nodemanager.linux-container-executor.group=hdapp\nbanned.users=hdfs,yarn,mapred,bin\nallowed.system.users=hduser\nmin.user.id=1000" > /usr/local/hadoop/pseudo/hadoop-$hdversion/etc/hadoop/container-executor.cfg'
 
 chmod 50 /usr/local/hadoop/pseudo/hadoop-$hdversion/etc/hadoop/container-executor.cfg
 
