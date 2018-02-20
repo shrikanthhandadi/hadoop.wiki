@@ -61,7 +61,7 @@ chmod 50 /usr/local/hadoop/pseudo/hadoop-$hdversion/etc/hadoop/container-executo
 
 * Update hadoop-env.sh 
 ```
-sed -i 's/${JAVA_HOME}/\/usr\/lib\/jvm\/java-8-oracle/' /usr/local/hadoop/pseudo/hadoop-$hdversion/etc/hadoop/hadoop-env.sh
+sed -i 's/# export JAVA_HOME=/export JAVA_HOME=\/usr\/lib\/jvm\/java-8-oracle/' /usr/local/hadoop/pseudo/hadoop-$hdversion/etc/hadoop/hadoop-env.sh
 ```
 
 * Update hadoop-policy.xml
@@ -96,6 +96,7 @@ sh -c 'echo "server1.exp.com" > /usr/local/hadoop/pseudo/hadoop-$hdversion/etc/h
 ```
 mkdir /usr/local/hadoop/pseudo/hdfs
 chown hdfs:hadoop /usr/local/hadoop/pseudo/hdfs
+export JAVA_HOME=/usr/lib/jvm/java-8-oracle
 sudo -H -u hdfs bash -c "/usr/local/hadoop/pseudo/hadoop-$hdversion/bin/hdfs namenode -format"
 
 ```
