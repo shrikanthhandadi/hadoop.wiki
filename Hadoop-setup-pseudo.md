@@ -93,17 +93,17 @@ sh -c 'echo "server1.exp.com" > $hdroot/$mode/hadoop-$hdversion/etc/hadoop/slave
 ```
 * Set file & folder permissions
 ```
+sudo mkdir $hdroot/$mode/hadoop-$hdversion/logs
 sudo chown -R root:hadoop $hdroot/$mode/hadoop-$hdversion
 sudo chmod 6050 $hdroot/$mode/hadoop-$hdversion/bin/container-executor
 sudo chmod 050 $hdroot/$mode/hadoop-$hdversion/etc/hadoop/container-executor.cfg
-mkdir $hdroot/$mode/hadoop-$hdversion/logs
-chmod 777 $hdroot/$mode/hadoop-$hdversion/logs
+sudo chmod 770 $hdroot/$mode/hadoop-$hdversion/logs
 ```
 
 * Format the dfs
 ```
-mkdir $hdroot/$mode/hdfs
-chown hdfs:hadoop $hdroot/$mode/hdfs
+sudo mkdir $hdroot/$mode/hdfs
+sudo chown hdfs:hadoop $hdroot/$mode/hdfs
 
 export JAVA_HOME=/usr/lib/jvm/java-8-oracle
 sudo -H -u hdfs bash -c "$hdroot/$mode/hadoop-$hdversion/bin/hdfs namenode -format"
