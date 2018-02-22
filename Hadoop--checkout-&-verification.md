@@ -1,10 +1,5 @@
 #### Start the hadoop server
 
-* Keep logged in as hdrtuser
-```
-ssh hdrtuser@localhost
-```
-
 * Start the fully or pseudo server depending on your preference. Not that you should have sudo access.
 
 ```
@@ -26,10 +21,9 @@ source ~/.bash_profile
 
 * Create the root hdfs directory & hduser directory with owner assignment
 ```
-ssh hdfs@server1.exp.com
 kinit -k -t /usr/local/hadoop/secure/keytabs/hdfs.keytab hdfs/server1.exp.com
 hadoop fs -mkdir -p /user/hduser
-hadoop fs -chown hduser:hdapp /user/hduser
+hadoop fs -chown hduser:hadoop /user/hduser
 hadoop fs -chmod -R 777 /tmp/
 ```
 
