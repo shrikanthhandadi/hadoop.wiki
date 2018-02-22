@@ -68,7 +68,7 @@ sed -i 's|# export JAVA_HOME=|export JAVA_HOME=/usr/lib/jvm/java-8-oracle|' $hdr
 
 * Update hadoop-policy.xml
 ```
-sed -i 's|<configuration>/<configuration>\n\t<property>\n\t\t<name>security.inter.tracker.protocol.acl</name>\n\t\t<value>*</value>\n\t\t<description>ACL for InterTrackerProtocol, which is used by tasktrackers to communicate with the jobtracker.</description>\n\t</property>|' $hdroot/$mode/hadoop-$hdversion/etc/hadoop/hadoop-policy.xml
+sed -i 's|<configuration>|<configuration>\n\t<property>\n\t\t<name>security.inter.tracker.protocol.acl</name>\n\t\t<value>*</value>\n\t\t<description>ACL for InterTrackerProtocol, which is used by tasktrackers to communicate with the jobtracker.</description>\n\t</property>|' $hdroot/$mode/hadoop-$hdversion/etc/hadoop/hadoop-policy.xml
 
 sed -i 's|\t|    |g' $hdroot/$mode/hadoop-$hdversion/etc/hadoop/hadoop-policy.xml
 
