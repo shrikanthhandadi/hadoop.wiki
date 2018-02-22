@@ -15,7 +15,10 @@ export mode=pseudo
 wget -P ~/downloads/hadoop http://www-us.apache.org/dist/hadoop/common/hadoop-$hdversion/hadoop-$hdversion.tar.gz
 ```
 * Create the deployment
+Here we set full access to folder, at the end these file permissions will be optimized. 
 ```
+sudo mkdir -p $hdroot/$mode/
+sudo chmod 777 $hdroot/$mode/
 tar -xzvf ~/downloads/hadoop/hadoop-$hdversion.tar.gz -C $hdroot/$mode/
 ```
 
