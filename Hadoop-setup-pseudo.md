@@ -55,7 +55,7 @@ sed -i 's|\t|    |g' $hdroot/$mode/hadoop-$hdversion/etc/hadoop/mapred-site.xml
 
 * Update file container-executor.cfg
 ```
-sh -c -e 'echo "yarn.nodemanager.linux-container-executor.group=hdapp\nbanned.users=hdfs,yarn,mapred,bin\nallowed.system.users=hduser\nmin.user.id=1000" > $hdroot/$mode/hadoop-$hdversion/etc/hadoop/container-executor.cfg'
+sh -c -e 'echo "yarn.nodemanager.linux-container-executor.group=hadoop\nbanned.users=hdfs,yarn,mapred,bin\nallowed.system.users=hduser\nmin.user.id=1000" > $hdroot/$mode/hadoop-$hdversion/etc/hadoop/container-executor.cfg'
 
 chmod 50 $hdroot/$mode/hadoop-$hdversion/etc/hadoop/container-executor.cfg
 
