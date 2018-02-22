@@ -85,20 +85,26 @@ sed -i 's|\t|    |g' $hdroot/$mode/hadoop-$hdversion/etc/hadoop/ssl-client.xml
 sh -c 'echo "<?xml version=\"1.0\"?>\n<?xml-stylesheet type=\"text/xsl\" href=\"configuration.xsl\"?>\n<!--\n\t Licensed to the Apache Software Foundation (ASF) under one or more\n\t contributor license agreements.\tSee the NOTICE file distributed with\n\t this work for additional information regarding copyright ownership.\n\t The ASF licenses this file to You under the Apache License, Version 2.0\n\t (the \"License\"); you may not use this file except in compliance with\n\t the License.\tYou may obtain a copy of the License at\n\n\t\t\t http://www.apache.org/licenses/LICENSE-2.0\n\n\t Unless required by applicable law or agreed to in writing, software\n\t distributed under the License is distributed on an \"AS IS\" BASIS,\n\t WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n\t See the License for the specific language governing permissions and\n\t limitations under the License.\n-->\n<configuration>\n<property>\n\t<name>ssl.server.truststore.location</name>\n\t<value>$hdroot/$mode/secure/ssl/SERVER_KEY_LOCATION/truststore.jks</value>\n</property>\n<property>\n\t<name>ssl.server.truststore.password</name>\n\t<value>s3cret</value>\n</property>\n<property>\n\t<name>ssl.server.truststore.type</name>\n\t<value>jks</value>\n</property>\n<property>\n\t<name>ssl.server.truststore.reload.interval</name>\n\t<value>10000</value>\n</property>\n<property>\n\t<name>ssl.server.keystore.location</name>\n\t<value>$hdroot/$mode/secure/ssl/SERVER_KEY_LOCATION/keystore.jks</value>\n</property>\n<property>\n\t<name>ssl.server.keystore.password</name>\n\t<value>SERVER_STOREPASS_PASSWORD</value>\n</property>\n<property>\n\t<name>ssl.server.keystore.keypassword</name>\n\t<value>SERVER_KEYPASS_PASSWORD</value>\n</property>\n<property>\n\t<name>ssl.server.keystore.type</name>\n\t<value>jks</value>\n</property>\n<property>\n\t<name>ssl.server.exclude.cipher.list</name>\n\t<value>TLS_ECDHE_RSA_WITH_RC4_128_SHA,SSL_DHE_RSA_EXPORT_WITH_DES40_CBC_SHA,\n\tSSL_RSA_WITH_DES_CBC_SHA,SSL_DHE_RSA_WITH_DES_CBC_SHA,\n\tSSL_RSA_EXPORT_WITH_RC4_40_MD5,SSL_RSA_EXPORT_WITH_DES40_CBC_SHA,\n\tSSL_RSA_WITH_RC4_128_MD5</value>\n\t<description>Optional. The weak security cipher suites that you want excluded\n\tfrom SSL communication.</description>\n</property>\n</configuration>\n"  > $hdroot/$mode/hadoop-$hdversion/etc/hadoop/ssl-server.xml'
 
 sed -i 's|\t|    |g' $hdroot/$mode/hadoop-$hdversion/etc/hadoop/ssl-server.xml
-
 ```
 
 * Update slaves file
 ```
 sh -c 'echo "server1.exp.com" > $hdroot/$mode/hadoop-$hdversion/etc/hadoop/slaves'
 ```
+* Set file & folder permissions
+```
+sudo chown -R root:hadoop $hdroot/$mode/hadoop-$hdversion
+sudo chmod 6050 $hdroot/$mode/hadoop-$hdversion/bin/container-executor
+sudo chmod 050 $hdroot/$mode/hadoop-$hdversion/etc/hadoop/container-executor.cfg
+mkdir $hdroot/$mode/hadoop-$hdversion/logs
+chmod 777 $hdroot/$mode/hadoop-$hdversion/logs
+```
+
 * Format the dfs
 ```
 mkdir $hdroot/$mode/hdfs
 chown hdfs:hadoop $hdroot/$mode/hdfs
-mkdir $hdroot/$mode/hadoop-$hdversion/logs
-chmod 777 $hdroot/$mode/hadoop-$hdversion/logs
+
 export JAVA_HOME=/usr/lib/jvm/java-8-oracle
 sudo -H -u hdfs bash -c "$hdroot/$mode/hadoop-$hdversion/bin/hdfs namenode -format"
-
 ```
