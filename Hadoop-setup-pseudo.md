@@ -3,9 +3,6 @@
 * Set Hadoop version, root dir, mode (pseudo/fully) you want to continue with
 ```
 export hdhost=server1.exp.com
-export hdversion=3.0.0
-export hdroot=/usr/local/hadoop
-export mode=pseudo
 ```
 
 * Login to server using any user who is sudo'er 
@@ -13,6 +10,13 @@ export mode=pseudo
 ssh shrikanth@$hdhost
 ```
 
+* Set Hadoop version, root dir, mode (pseudo/fully) you want to continue with
+```
+export hdhost=server1.exp.com
+export hdversion=3.0.0
+export hdroot=/usr/local/hadoop
+export mode=pseudo
+```
 * Download hadoop if not exists 
 ```
 wget -P ~/downloads/hadoop http://www-us.apache.org/dist/hadoop/common/hadoop-$hdversion/hadoop-$hdversion.tar.gz
