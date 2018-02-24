@@ -54,8 +54,6 @@ sed -i 's|\t|    |g' $hdroot/$mode/hadoop-$hdversion/etc/hadoop/yarn-site.xml
 
 * Update mapred-site.xml
 ```
-cp $hdroot/$mode/hadoop-$hdversion/etc/hadoop/mapred-site.xml.template $hdroot/$mode/hadoop-$hdversion/etc/hadoop/mapred-site.xml
-
 sed -i 's|<configuration>|<configuration>\n\t<property>\n\t\t<name>mapreduce.framework.name</name>\n\t\t<value>yarn</value>\n\t</property>\n\t<property>\n\t\t<name>mapreduce.app-submission.cross-platform</name>\n\t\t<value>true</value>\n\t</property>\n\t<property>\n\t\t<name>mapred.map.child.java.opts</name>\n\t\t<value>-Xdebug -Xrunjdwp:transport=dt_socket,address=5001,server=y,suspend=n</value>\n\t</property>\n\n\t<property>\n\t\t<name>mapreduce.jobhistory.address</name>\n\t\t<value>0.0.0.0:10020</value>\n\t</property>\n\t<property>\n\t\t<name>mapreduce.jobhistory.keytab</name>\n\t\t<value>'"$hdroot"'/'"$mode"'/secure/keytabs/mapred.keytab</value>\n\t</property>\n\t<property>\n\t\t<name>mapreduce.jobhistory.principal</name>\n\t\t<value>mapred/$hdhost@EXP.COM</value>\n\t</property>\n\n\t<!-- To enable SSL -->\t\n\t<property>\n\t\t<name>mapreduce.jobhistory.http.policy</name>\n\t\t<value>HTTPS_ONLY</value>\n\t</property>\n\t\t<property>\n\t<name>yarn.app.mapreduce.am.env</name>\n\t<value>HADOOP_MAPRED_HOME='"$hdroot"'/current</value>\n</property>\n<property>\n\t<name>mapreduce.map.env</name>\n\t<value>HADOOP_MAPRED_HOME='"$hdroot"'/current</value>\n</property>\n<property>\n\t<name>mapreduce.reduce.env</name>\n\t<value>HADOOP_MAPRED_HOME='"$hdroot"'/current</value>\n</property>\n|' $hdroot/$mode/hadoop-$hdversion/etc/hadoop/mapred-site.xml
 
 sed -i 's|\t|    |g' $hdroot/$mode/hadoop-$hdversion/etc/hadoop/mapred-site.xml
