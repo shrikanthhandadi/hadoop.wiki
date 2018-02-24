@@ -17,7 +17,7 @@ export mode=pseudo
 
 ```
 sudo rm -rf $hdroot/$mode/hadoop-$hdversion/logs/*
-$hdroot/bin/start-$mode
+$hdroot/$mode/sbin/start-all
 
 ```
 * Now verify all the processes are up from below list using `sudo jps`. Any one down you should check $HADOOP_HOME/logs directory.
