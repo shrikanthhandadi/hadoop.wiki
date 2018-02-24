@@ -8,13 +8,13 @@ Welcome to the hadoop wiki!
  
 2. [Kerberos setup](https://github.com/shrikanthhandadi/hadoop/wiki/Kerberos-setup)
 3. Hadoop pseudo setup
-   1. [Setup user,group,ssh-key](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_pseudo-users,-groups-&-ssh-keys-setup)
-   2. [Setup keytabs](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_pseudo-keytabs-setup)
-   3. [Setup SSL certificate](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_pseudo-SSL-certificate)
-   4. [Hadoop setup](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_pseudo-setup)
-   5. [Hadoop startup/shutdown script](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_pseudo-startup-shutdown-script
+   * [Setup user,group,ssh-key](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_pseudo-users,-groups-&-ssh-keys-setup)
+   * [Setup keytabs](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_pseudo-keytabs-setup)
+   * [Setup SSL certificate](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_pseudo-SSL-certificate)
+   * [Hadoop setup](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_pseudo-setup)
+   * [Hadoop startup/shutdown script](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_pseudo-startup-shutdown-script
 )
-   6. [Hadoop checkout & verification](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_pseudo--checkout-&-verification)
+   * [Hadoop checkout & verification](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_pseudo--checkout-&-verification)
 
 
 
