@@ -1,5 +1,5 @@
 
-#### Start the hadoop server
+## Start the hadoop server
 * Login as a sudoer & part of hadoop group
 ```
 ssh shrikanth@localhost
@@ -32,8 +32,15 @@ shrikanth@server1:~$ sudo jps
 34890 NodeManager
 35246 JobHistoryServer
 ```
+* Check the list of web pages which gives details about, node manager, data node, job details.
+Note: You should have server1.exp.com mapped in /etc/hosts in Linux or C:\Windows\System32\drivers\etc\hosts in Windows  
+Namenode: https://server1.exp.com:50470  
+Datanode: https://server1.exp.com:50570  
+RM/cluster page: https://server1.exp.com:8090  
+Job history: https://server1.exp.com:19890  
 
-#### Setup initial folders
+## Setup initial HDFS folders using hdfs login.
+
 * Login as hdfs
 ```
 ssh hdfs@localhost
@@ -58,14 +65,7 @@ hadoop fs -ls /user/hduser
 
 ```
 
-#### Check the list of web pages which gives details about, node manager, data node, 
-Namenode: https://server1.exp.com:50470  
-Datanode: https://server1.exp.com:50570  
-RM/cluster page: https://server1.exp.com:8090  
-Job history: https://server1.exp.com:19890  
-
-
-#### Client side checkouts
+## Client side checkouts using hduser & running map-reduce example
 
 * Login as hduser
 ```
@@ -93,7 +93,6 @@ hadoop fs -cat input/sample.txt
 
 ```
 
-#### Run wordcount map reduce program
 * Run the out of the box provided map reduce program
 ```
 hadoop fs -rm -r output/1
