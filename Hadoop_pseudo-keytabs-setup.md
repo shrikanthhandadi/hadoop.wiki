@@ -23,10 +23,10 @@ echo $kpass | kadmin -p kadmin1/admin -q "addpol -minlength 1 -minclasses 1 serv
 ```
 * Add principals for all services & HTTP service against hosts under service policy. There wont be any password & set to randkey
 ```
-echo $kpass | kadmin -p kadmin1/admin -q "addprinc -policy service -randkey hdfs/server1.exp.com"
-echo $kpass | kadmin -p kadmin1/admin -q "addprinc -policy service -randkey HTTP/server1.exp.com"
-echo $kpass | kadmin -p kadmin1/admin -q "addprinc -policy service -randkey yarn/server1.exp.com"
-echo $kpass | kadmin -p kadmin1/admin -q "addprinc -policy service -randkey mapred/server1.exp.com"
+echo $kpass | kadmin -p kadmin1/admin -q "addprinc -policy service -randkey hdfs/$hdhost"
+echo $kpass | kadmin -p kadmin1/admin -q "addprinc -policy service -randkey HTTP/$hdhost"
+echo $kpass | kadmin -p kadmin1/admin -q "addprinc -policy service -randkey yarn/$hdhost"
+echo $kpass | kadmin -p kadmin1/admin -q "addprinc -policy service -randkey mapred/$hdhost"
 
 ```
 * Now go to every host add base directory & generate keytabs on these principals in target location
