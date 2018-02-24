@@ -2,45 +2,46 @@
 * Set Hadoop version
 ```
 export hdversion=3.0.0
+export hdroot=/usr/local/hadoop
+export mode=pseudo
+export hdhome=$hdroot/$mode/hadoop-$hdversion
+
 ```
 
-* Refresh bin directory
+* Make bin directory
 ```
-sudo rm -rf /usr/local/hadoop/bin
-sudo mkdir /usr/local/hadoop/bin
-sudo chown hdrtuser:hdrt /usr/local/hadoop/bin
+sudo mkdir $hdroot/$mode/sbin
+sudo chown shrikanth:hadoop $hdroot/$mode/sbin
 ```
 
 * Create the start scripts
 ```
-echo "sudo -H -u hdfs bash -c '/usr/local/hadoop/current/sbin/start-dfs.sh'" > /usr/local/hadoop/bin/start-dfs
+echo "sudo -H -u hdfs bash -c '$hdhome/sbin/start-dfs.sh'" > $hdroot/$mode/sbin/start-all
 
-echo "sudo -H -u yarn bash -c '/usr/local/hadoop/current/sbin/start-yarn.sh'" > /usr/local/hadoop/bin/start-yarn
+echo "sudo -H -u yarn bash -c '$hdhome/sbin/start-yarn.sh'" >> $hdroot/$mode/sbin/start-all
 
-echo "sudo -H -u mapred bash -c '/usr/local/hadoop/current/sbin/mr-jobhistory-daemon.sh start historyserver'" > /usr/local/hadoop/bin/start-mapred-hist
+echo "sudo -H -u mapred bash -c '$hdhome/bin/mapred --daemon start historyserver'" >> $hdroot/$mode/sbin/start-all
 
-sh -c 'echo "PWD=/usr/local/hadoop\n$PWD/start-dfs\n$PWD/start-yarn\n$PWD/start-mapred-hist" > /usr/local/hadoop/bin/start-all'
+echo "sudo -H -u root rm $hdroot/current" >> $hdroot/$mode/sbin/start-all
 
-sh -c -e 'echo "sudo -H -u root rm /usr/local/hadoop/current\nsudo -H -u root ln -s /usr/local/hadoop/pseudo/hadoop-$hdversion /usr/local/hadoop/current\n/usr/local/hadoop/bin/start-all" > /usr/local/hadoop/bin/start-pseudo'
-
-sh -c -e 'echo "sudo -H -u root rm /usr/local/hadoop/current\nsudo -H -u root ln -s /usr/local/hadoop/fully/hadoop-$hdversion /usr/local/hadoop/current\n/usr/local/hadoop/bin/start-all" > /usr/local/hadoop/bin/start-fully'
+echo "sudo -H -u root ln -s $hdhome $hdroot/current" >> $hdroot/$mode/sbin/start-all
 
 ```
+
 * Create the stop scripts
 ```
+echo "sudo -H -u hdfs bash -c '$hdhome/sbin/stop-dfs.sh'" > $hdroot/$mode/sbin/stop-all
 
-echo "sudo -H -u hdfs bash -c '/usr/local/hadoop/current/sbin/stop-dfs.sh'" > /usr/local/hadoop/bin/stop-dfs
+echo "sudo -H -u yarn bash -c '$hdhome/sbin/stop-yarn.sh'" >> $hdroot/$mode/sbin/stop-all
 
-echo "sudo -H -u yarn bash -c '/usr/local/hadoop/current/sbin/stop-yarn.sh'" > /usr/local/hadoop/bin/stop-yarn
+echo "sudo -H -u mapred bash -c '$hdhome/bin/mapred --daemon stop historyserver'" >> $hdroot/$mode/sbin/stop-all
 
-echo "sudo -H -u mapred bash -c '/usr/local/hadoop/current/sbin/mr-jobhistory-daemon.sh stop historyserver'" > /usr/local/hadoop/bin/stop-mapred-hist
+echo "sudo -H -u root rm $hdroot/current" >> $hdroot/$mode/sbin/stop-all
 
-sh -c 'echo "PWD=/usr/local/hadoop/bin\n$PWD/stop-dfs\n$PWD/stop-yarn\n$PWD/stop-mapred-hist" > /usr/local/hadoop/bin/stop-all'
+```
 
-sh -c -e 'echo "sudo -H -u root rm /usr/local/hadoop/current\nsudo -H -u root ln -s /usr/local/hadoop/pseudo/hadoop-$hdversion /usr/local/hadoop/current\n/usr/local/hadoop/bin/stop-all" > /usr/local/hadoop/bin/stop-pseudo'
-
-sh -c -e 'echo "sudo -H -u root rm /usr/local/hadoop/current\nsudo -H -u root ln -s /usr/local/hadoop/fully/hadoop-$hdversion /usr/local/hadoop/current\n/usr/local/hadoop/bin/stop-all" > /usr/local/hadoop/bin/stop-fully'
-
-chmod 774 /usr/local/hadoop/bin/*
-
+* Set the folder/file permissions
+```
+sudo chown -R root:hadoop $hdroot/$mode/sbin
+sudo chmod -R 754 $hdroot/$mode/sbin
 ```
