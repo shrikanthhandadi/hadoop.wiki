@@ -21,7 +21,8 @@ $hdroot/bin/start-$mode
 
 ```
 * Now verify all the processes are up from below list using `sudo jps`. Any one down you should check $HADOOP_HOME/logs directory.
-``` output:
+output:
+``` 
 shrikanth@server1:~$ sudo jps
 [sudo] password for shrikanth:
 34225 DataNode
@@ -103,13 +104,14 @@ hadoop fs -ls output/1
 ```
 * Verify the program output using command `hadoop fs -cat output/1/part-r-00000`
 
-``
+output:
+```
 Sample  1
 count   3
 file    1
 for     1
 sample  1
 word    2
-``
+```
 
 
