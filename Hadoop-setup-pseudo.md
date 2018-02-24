@@ -24,7 +24,8 @@ wget -P ~/downloads/hadoop http://www-us.apache.org/dist/hadoop/common/hadoop-$h
 
 * Create the deployment
 ```
-tar -xzvf ~/downloads/hadoop/hadoop-$hdversion.tar.gz -C $hdroot/$mode/
+sudo tar -xzvf ~/downloads/hadoop/hadoop-$hdversion.tar.gz -C $hdroot/$mode/
+sudo chown shrikanth:hadoop $hdroot/$mode/hadoop-$hdversion
 ```
 
 * Update core-site.xml
