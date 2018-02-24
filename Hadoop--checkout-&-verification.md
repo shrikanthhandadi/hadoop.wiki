@@ -7,13 +7,17 @@ ssh shrikanth@localhost
 
 * Set the mode
 ```
+export hdversion=3.0.0
+export hdroot=/usr/local/hadoop
 export mode=pseudo
+
 ```
 
 * Start the fully or pseudo server depending on your preference. Not that you should have sudo access.
 
 ```
-/usr/local/hadoop/bin/start-$mode
+sudo rm -rf $hdroot/$mode/hadoop-$hdversion/logs/*
+$hdroot/bin/start-$mode
 
 ```
 * Now verify all the processes are up from below list using `sudo jps`. Any one down you should check $HADOOP_HOME/logs directory.
@@ -33,10 +37,17 @@ shrikanth@server1:~$ sudo jps
 ```
 ssh hdfs@localhost
 ```
+* Now set the env
+```
+export hdversion=3.0.0
+export hdroot=/usr/local/hadoop
+export mode=pseudo
+
+```
 
 * Create the root hdfs directory & hduser directory with owner assignment
 ```
-export HADOOP_HOME=/usr/local/hadoop/current
+export HADOOP_HOME=$hdroot/$mode/hadoop-$hdversion
 PATH=$HADOOP_HOME/bin:$PATH
 kinit -k -t /usr/local/hadoop/secure/keytabs/hdfs.keytab hdfs/server1.exp.com
 hadoop fs -mkdir -p /user/hduser
@@ -45,6 +56,11 @@ hadoop fs -chmod -R 777 /tmp/
 hadoop fs -ls /user/hduser
 
 ```
+
+#### Check the list of web pages which gives details about, node manager, data node, 
+Namenode: https://server1.exp.com:50470
+
+
 
 #### Client side checkouts
 
@@ -58,7 +74,7 @@ ssh hduser@localhost
 mkdir -p ~/secure/keytabs
 cd ~/secure/keytabs
 kadmin -p kadmin1/admin -q "addprinc -policy user -randkey hduser"
-kadmin -p kadmin1/admin -q "ktadd -k /home/hduser/secure/keytabs/hduser.keytab hduser"
+kadmin -p kadmin1/admin -q "ktadd -k hduser.keytab hduser"
 
 ```
 
@@ -75,11 +91,22 @@ hadoop fs -cat input/sample.txt
 ```
 
 #### Run wordcount map reduce program
-Map reduce program is included in hadoop package
+* Run the out of the box provided map reduce program
 ```
-hadoop fs -rm -rf out/1
+hadoop fs -rm -r output/1
 hadoop fs -mkdir -p out/1
-hadoop jar /usr/local/hadoop/current/share/hadoop/mapreduce/hadoop-mapreduce-examples-3.0.0.jar wordcount input output/1
+hadoop jar $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-3.0.0.jar wordcount input output/1
 hadoop fs -ls output/1
 
 ```
+* Verify the program output using command `hadoop fs -cat output/1/part-r-00000`
+``
+Sample  1
+count   3
+file    1
+for     1
+sample  1
+word    2
+``
+
+
