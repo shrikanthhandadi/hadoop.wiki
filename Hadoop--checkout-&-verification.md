@@ -59,7 +59,9 @@ hadoop fs -ls /user/hduser
 
 #### Check the list of web pages which gives details about, node manager, data node, 
 Namenode: https://server1.exp.com:50470
-
+Datanode: https://server1.exp.com:50570
+RM/cluster page: https://192.168.1.151:8090
+Job history: https://server1.exp.com:19890
 
 
 #### Client side checkouts
