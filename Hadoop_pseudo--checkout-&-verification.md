@@ -57,6 +57,7 @@ ssh hdfs@$hdhost
 export hdversion=3.0.0
 export hdroot=/usr/local/hadoop
 export mode=pseudo
+export hdhost=server1.exp.com
 
 ```
 
