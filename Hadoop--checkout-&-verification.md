@@ -1,6 +1,6 @@
 
 ## Start the hadoop server
-* Login as a sudoer & part of hadoop group
+* Login using a sudo'er & with group access hadoop group
 ```
 ssh shrikanth@localhost
 ```
@@ -13,7 +13,7 @@ export mode=pseudo
 
 ```
 
-* Start the fully or pseudo server depending on your preference. Not that you should have sudo access.
+* Start the fully or pseudo server depending on your preference.
 
 ```
 sudo rm -rf $hdroot/$mode/hadoop-$hdversion/logs/*
@@ -38,6 +38,12 @@ Namenode: https://server1.exp.com:50470
 Datanode: https://server1.exp.com:50570  
 RM/cluster page: https://server1.exp.com:8090  
 Job history: https://server1.exp.com:19890  
+
+Note: For stopping hadoop you can use below command & you can verify the clean stop executing `sudo jps`.
+```
+$hdroot/$mode/sbin/stop-all
+
+```
 
 ## Setup initial HDFS folders using hdfs login.
 
@@ -112,5 +118,4 @@ for     1
 sample  1
 word    2
 ```
-
 
