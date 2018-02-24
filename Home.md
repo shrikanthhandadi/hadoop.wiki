@@ -2,9 +2,9 @@ Welcome to the hadoop wiki!
 
 
 1. VM Setup 
-   *. [Setup new image](https://github.com/shrikanthhandadi/hadoop/wiki/VMs-setup--new-image)
-   *. [Setup ip and hostname](https://github.com/shrikanthhandadi/hadoop/wiki/VMs-setup-ip-and-hostname)   
-   *. [Setup vmtools](https://github.com/shrikanthhandadi/hadoop/wiki/VMs-setup-vmtools-setup)    
+   * [Setup new image](https://github.com/shrikanthhandadi/hadoop/wiki/VMs-setup--new-image)
+   * [Setup ip and hostname](https://github.com/shrikanthhandadi/hadoop/wiki/VMs-setup-ip-and-hostname)   
+   * [Setup vmtools](https://github.com/shrikanthhandadi/hadoop/wiki/VMs-setup-vmtools-setup)    
  
 2. [Kerberos setup](https://github.com/shrikanthhandadi/hadoop/wiki/Kerberos-setup)
 3. Hadoop pseudo setup
