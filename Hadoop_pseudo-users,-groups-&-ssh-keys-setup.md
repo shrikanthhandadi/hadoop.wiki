@@ -42,12 +42,23 @@ sudo passwd hduser
 
 ## Enable password less logins using ssh-keys
 
-* Enable for hdfs by login using `ssh hdfs@$hdhost hdhost=$hdhost`
+* Enable for hdfs by login using `ssh hdfs@$hdhost`
 Execute below commands:
 ```
+export  hdhost=server1.exp.com
 ssh-keygen -t rsa
 ssh-copy-id -i hdfs@$hdhost
-
 ```
-* Verify the same by logging-in again using `ssh hdfs@$hdhost`. This time it should not ask password.
+* Enable for hdfs by login using `ssh yarn@$hdhost`
+Execute below commands:
+```
+export  hdhost=server1.exp.com
+ssh-keygen -t rsa
+ssh-copy-id -i yarn@$hdhost
+```
 
+* Verify the same by logging-in again using ssh. This time it should not ask password.
+```
+export  hdhost=server1.exp.com
+ssh hdfs@$hdhost
+```
