@@ -38,3 +38,9 @@ export SERVER_KEY_LOCATION=$hdroot/$mode/secure/ssl/SERVER_KEY_LOCATION && expor
 keytool -list -v -keystore $hdroot/$mode/secure/ssl/CLIENT_KEY_LOCATION/all.jks -storepass passw0rd
 
 ```
+
+* Set the permissions
+```
+sudo chown -R root:hadoop $hdroot/$mode/secure/ssl
+sudo chmod -R 755 $hdroot/$mode/secure/ssl
+```
