@@ -10,6 +10,7 @@ ssh shrikanth@localhost
 export hdversion=3.0.0
 export hdroot=/usr/local/hadoop
 export mode=pseudo
+export hdhost=server1.exp.com
 
 ```
 
@@ -49,7 +50,7 @@ $hdroot/$mode/sbin/stop-all
 
 * Login as hdfs
 ```
-ssh hdfs@localhost
+ssh hdfs@$hdhost
 ```
 * Now set the env
 ```
@@ -63,7 +64,7 @@ export mode=pseudo
 ```
 export HADOOP_HOME=$hdroot/$mode/hadoop-$hdversion
 PATH=$HADOOP_HOME/bin:$PATH
-kinit -k -t /usr/local/hadoop/secure/keytabs/hdfs.keytab hdfs/server1.exp.com
+kinit -k -t /usr/local/hadoop/pseudo/secure/keytabs/hdfs.keytab hdfs/$hdhost
 hadoop fs -mkdir -p /user/hduser
 hadoop fs -chown hduser:hadoop /user/hduser
 hadoop fs -chmod -R 777 /tmp/
@@ -75,15 +76,23 @@ hadoop fs -ls /user/hduser
 
 * Login as hduser
 ```
-ssh hduser@localhost
+ssh hduser@$hdhost
 ```
 
+* Set the mode
+```
+export hdversion=3.0.0
+export hdroot=/usr/local/hadoop
+export mode=pseudo
+export kpass=1
+
+```
 * Create the hduser keytab if not exists
 ```
 mkdir -p ~/secure/keytabs
 cd ~/secure/keytabs
-kadmin -p kadmin1/admin -q "addprinc -policy user -randkey hduser"
-kadmin -p kadmin1/admin -q "ktadd -k hduser.keytab hduser"
+echo $kpass | kadmin -p kadmin1/admin -q "addprinc -policy user -randkey hduser"
+echo $kpass | kadmin -p kadmin1/admin -q "ktadd -k hduser.keytab hduser"
 
 ```
 
@@ -91,7 +100,7 @@ kadmin -p kadmin1/admin -q "ktadd -k hduser.keytab hduser"
 ```
 kinit -kt ~/secure/keytabs/hduser.keytab hduser
 sh -c 'echo "Sample file for word count \nword count sample \ncount">/tmp/sample.txt'
-export HADOOP_HOME=/usr/local/hadoop/current
+export HADOOP_HOME=$hdroot/$mode/hadoop-$hdversion
 PATH=$HADOOP_HOME/bin:$PATH
 hadoop fs -mkdir input
 hadoop fs -copyFromLocal /tmp/sample.txt input/
