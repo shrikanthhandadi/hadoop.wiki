@@ -49,7 +49,7 @@ export  hdhost=server1.exp.com
 ssh-keygen -t rsa
 ssh-copy-id -i hdfs@$hdhost
 ```
-* Enable for hdfs by login using `ssh yarn@$hdhost`
+* Enable for yarn by login using `ssh yarn@$hdhost`
 Execute below commands:
 ```
 export  hdhost=server1.exp.com
