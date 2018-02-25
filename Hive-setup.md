@@ -3,87 +3,113 @@ Hive is DBMS style of interface for Hive developed by Facebook that you can lear
 This guide assumes you have working installation of Hadoop.
 
 ## Prerequisites 
-### Set up Java as described in another page
-### Set up MySQL as described in another page
+* Hadoop either in pseudo/fully mode installed 
+* A server or VM to be available
+* Setup Java 
+* Setup MySQL
 
 ## Install Hive
-
-### Download Hive
-You can download the latest available. Below is the once should suffice the goal of this guide.
+* Login using sudo'er to one of hadoop host where hadoop installed.
 ```
-wget -P ~/downloads/hive/ http://www-eu.apache.org/dist/hive/hive-2.3.2/apache-hive-2.3.2-bin.tar.gz
+ssh shrikanth@server1.exp.com
 ```
-### Create user hive 
+* Create user hive 
 Hive is the user which will be used for all setup & run
 ```
-sudo useradd -r -s /bin/bash -m -G hadoop hive
+sudo useradd -s /bin/bash -m -G hadoop hive
 sudo passwd hive
 ```
-### Create parent folder
+
+* Create parent folder & set permission
 Create folder hive under /usr/local -with owner as hive. You should be logged in as user with sudo access
 ```
 sudo mkdir /usr/local/hive
 sudo chown hadoop:hive /usr/local/hive
 ```
-### Switch to the hive user. 
-We are going to use user `hive` to install the server & same will be used for running to keep it simple.
-ssh hive@localhost
 
-### Extract to the target directory
+
+
+* Switch to the hive user. 
+We are going to use user `hive` to install the server & same will be used for running to keep it simple. 
+```ssh hive@localhost```
+* Set the mode
+```
+export hivehost=server1.exp.com
+export mysqlhost=server1.exp.com
+export hdhome=/usr/local/hadoop/current
+export hiveroot=/usr/local/hive
+export hiveversion=2.3.2
+
+```
+
+* Download Hive
+You can download the latest available. Below is the once should suffice the goal of this guide.
+```
+wget -P ~/downloads/hive/ http://www-eu.apache.org/dist/hive/hive-$hiveversion/apache-hive-$hiveversion-bin.tar.gz
+```
+
+* Extract to the target directory
 ```
 tar -xzvf ~/downloads/hive/apache-hive-2.3.2-bin.tar.gz -C /usr/local/hive/
-
 ```
 
-### User principle & Keytab setup
+* User principle & Keytab setup
 Hive server would be secured via kerberos authentication. Below commands for creating service user hive & with keytab file. You should have kadmin credentials. 
 ```
 mkdir -p /usr/local/hive/secure/keytabs
-kadmin -p kadmin1/admin
-   addprinc -policy service -randkey hive/server1.exp.com
-   ktadd -k /usr/local/hive/secure/keytabs/hive.keytab -randkey hive/server1.exp.com
+echo $kpass | kadmin -p kadmin1/admin -q "addprinc -policy service -randkey hive/$hivehost" 
+echo $kpass | kadmin -p kadmin1/admin -q "ktadd -k /usr/local/hive/secure/keytabs/hive.keytab -randkey hive/$hivehost"
 ```
 Verify the keytab
 ```
-sudo klist -k -t /usr/local/hive/secure/keytabs/hive.keytab
-sudo kinit -k -t /usr/local/hive/secure/keytabs/hive.keytab hive/server1.exp.com
-sudo klist
+klist -k -t /usr/local/hive/secure/keytabs/hive.keytab
+kinit -k -t /usr/local/hive/secure/keytabs/hive.keytab hive/$hivehost
+klist
 ```
 
-### Update the hive-site.xml 
+* Update the hive-site.xml 
 Update for metastore database details. Kerberos details
 
 ```
-sh -c 'echo "<configuration>\n\t<property>\n\t\t<name>javax.jdo.option.ConnectionURL</name>\n\t\t<value>jdbc:mysql://server1.exp.com:3306/hivemetastore</value>\n\t\t<description>metadata is stored in a MySQL server</description>\n\t</property>\n\t<property>\n\t\t<name>javax.jdo.option.ConnectionDriverName</name>\n\t\t<value>com.mysql.jdbc.Driver</value>\n\t\t<description>MySQL JDBC driver class</description>\n\t</property>\n\t<property>\n\t\t<name>javax.jdo.option.ConnectionUserName</name>\n\t\t<value>rwuser</value>\n\t\t<description>user name for connecting to mysql server</description>\n\t</property>\n\t<property>\n\t\t<name>javax.jdo.option.ConnectionPassword</name>\n\t\t<value>rwuser</value>\n\t\t<description>password for connecting to mysql server</description>\n\t</property>\n\n<!-- Hive Execution Parameters -->\n  <property>\n\t  <name>mapred.reduce.tasks</name>\n\t  <value>-1</value>\n\t  <description>The default number of reduce tasks per job.</description>\n  </property>\n  <property>\n\t  <name>hive.exec.scratchdir</name>\n\t  <value>/tmp/hive</value>\n\t  <description>Scratch space for Hive jobs</description>\n  </property>\n  <property>\n\t  <name>hive.metastore.warehouse.dir</name>\n\t  <value>/user/hive/hivewarehouse</value>\n\t  <description>location of default database for the warehouse</description>\n  </property>\n  <property>\n\t  <name>hive.enforce.bucketing</name>\n\t  <value>true</value>\n\t  <description>Whether bucketing is enforced. If true, while inserting into the table, bucketing is enforced. </description>\n  </property>\n\t<property>\n\t\t<name>hive.server2.authentication</name>\n\t\t<value>KERBEROS</value>\n\t</property>\n\t<property>\n\t\t<name>hive.server2.authentication.kerberos.principal</name>\n\t\t<value>hive/_HOST@EXP.COM</value>\n\t</property>\n\t<property>\n\t\t<name>hive.server2.authentication.kerberos.keytab</name>\n\t\t<value>/usr/local/hive/secure/keytabs/hive.keytab</value>\n\t</property>\n\t<property>\n\t\t<name>hive.server2.enable.impersonation</name>\n\t\t<value>true</value>\n\t</property>\n</configuration>\n" >  /usr/local/hive/hive-2.3.2/conf/hive-site.xml'
+sh -c 'echo "<configuration>\n\t<property>\n\t\t<name>javax.jdo.option.ConnectionURL</name>\n\t\t<value>jdbc:mysql://$mysqlhost:3306/hivemetastore</value>\n\t\t<description>metadata is stored in a MySQL server</description>\n\t</property>\n\t<property>\n\t\t<name>javax.jdo.option.ConnectionDriverName</name>\n\t\t<value>com.mysql.jdbc.Driver</value>\n\t\t<description>MySQL JDBC driver class</description>\n\t</property>\n\t<property>\n\t\t<name>javax.jdo.option.ConnectionUserName</name>\n\t\t<value>rwuser</value>\n\t\t<description>user name for connecting to mysql server</description>\n\t</property>\n\t<property>\n\t\t<name>javax.jdo.option.ConnectionPassword</name>\n\t\t<value>rwuser</value>\n\t\t<description>password for connecting to mysql server</description>\n\t</property>\n\n<!-- Hive Execution Parameters -->\n  <property>\n\t  <name>mapred.reduce.tasks</name>\n\t  <value>-1</value>\n\t  <description>The default number of reduce tasks per job.</description>\n  </property>\n  <property>\n\t  <name>hive.exec.scratchdir</name>\n\t  <value>/tmp/hive</value>\n\t  <description>Scratch space for Hive jobs</description>\n  </property>\n  <property>\n\t  <name>hive.metastore.warehouse.dir</name>\n\t  <value>/user/hive/hivewarehouse</value>\n\t  <description>location of default database for the warehouse</description>\n  </property>\n  <property>\n\t  <name>hive.enforce.bucketing</name>\n\t  <value>true</value>\n\t  <description>Whether bucketing is enforced. If true, while inserting into the table, bucketing is enforced. </description>\n  </property>\n\t<property>\n\t\t<name>hive.server2.authentication</name>\n\t\t<value>KERBEROS</value>\n\t</property>\n\t<property>\n\t\t<name>hive.server2.authentication.kerberos.principal</name>\n\t\t<value>hive/_HOST@EXP.COM</value>\n\t</property>\n\t<property>\n\t\t<name>hive.server2.authentication.kerberos.keytab</name>\n\t\t<value>/usr/local/hive/secure/keytabs/hive.keytab</value>\n\t</property>\n\t<property>\n\t\t<name>hive.server2.enable.impersonation</name>\n\t\t<value>true</value>\n\t</property>\n</configuration>\n" >  $hiveroot/hive-$hiveversion/conf/hive-site.xml'
 
-sed -i 's/\t/    /g' /usr/local/hive/hive-2.3.2/conf/hive-site.xml
+sed -i 's/\t/    /g' $hiveroot/hive-$hiveversion/conf/hive-site.xml
 ```
 
-### Setup start & stop script
+* Include my sql jar
 ```
-echo "export HADOOP_HOME=/usr/local/hadoop/current" >> ~/.bash_profile
-mkdir /usr/local/hive/bin
-echo "sudo -H -u hive bash -c 'export HADOOP_HOME=/usr/local/hadoop/current;/usr/local/hive/hive-2.3.2/bin/hiveserver2 &'" > /usr/local/hive/bin/start-hiveserver
-echo "ps aux | grep -i hiveserver | awk {'print \$2'} | xargs kill -15" > /usr/local/hive/bin/stop-script
-echo "sudo -H -u hive bash -c 'export HADOOP_HOME=/usr/local/hadoop/current;/usr/local/hive/bin/stop-script'" > /usr/local/hive/bin/stop-hiveserver
-chmod 755 /usr/local/hive/bin/*
+wget -P $hiveroot/hive-$hiveversion/lib https://repo.maven.apache.org/maven2/mysql/mysql-connector-java/5.1.45/mysql-connector-java-5.1.45.jar
 ```
-### Include my sql jar
+
+* Create meta store database & table in MySQL DB manually
 ```
-wget -P /usr/local/hive/hive-2.3.2/lib https://repo.maven.apache.org/maven2/mysql/mysql-connector-java/5.1.45/mysql-connector-java-5.1.45.jar
+cd $hiveroot/hive-$hiveversion/scripts/metastore/upgrade/mysql
 ```
-### Create metastore database & table
+login to mysql `mysql -u rwuser -p -h $mysqlhost` & execute below SQL script
 ```
-cd /usr/local/hive/hive-2.3.2/scripts/metastore/upgrade/mysql
-```
-login to mysql & execute the SQL script
-```
-mysql -u rwuser -p
 drop database IF EXISTS hivemetastore;
 create database hivemetastore;
 use hivemetastore;
 source hive-schema-2.3.0.mysql.sql;
 ```
+* Setup start & stop script
+Create bin folder
+```
+mkdir $hiveroot/sbin
+```
+Create start script
+```
+echo "sudo -H -u hive bash -c 'export HADOOP_HOME=$hdhome\n$hiveroot/hive-$hiveversion/bin/hiveserver2 &'" > $hiveroot/sbin/start-hiveserver
+```
+```
+echo "ps aux | grep -i hiveserver | awk {'print \$2'} | xargs kill -15" > $hiveroot/sbin/stop-script
+echo "sudo -H -u hive bash -c 'export HADOOP_HOME=$hdhome\n$hiveroot/sbin/stop-script'" > $hiveroot/sbin/stop-hiveserver
+```
+set permission
+```
+chmod 755 $hiveroot/sbin/*
+```
+
 ### Start & verify the server
 You can login using any sudo-er login & then execute below command and check logs.
 ```
