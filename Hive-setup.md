@@ -155,3 +155,9 @@ PATH=$HIVE_HOME/bin:$PATH
 alias hive2='beeline -u "jdbc:hive2://server1.exp.com:10000/default;principal=hive/server1.exp.com@EXP.COM" --hiveconf hive.resultset.use.unique.column.names=false'
 
 ```
+```
+create tab(name string, value integer);
+insert into tab values ("name1", 123);
+insert into tab values ("name2", 456);
+select sum(value) from tab;
+```
