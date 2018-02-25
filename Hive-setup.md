@@ -3,9 +3,9 @@ Hive is DBMS style of interface for Hive developed by Facebook that you can lear
 This guide assumes you have working installation of Hadoop.
 
 ## Prerequisites 
-* Hadoop either in pseudo/fully mode installed  -hive to be installed on same host.
-* [Setup Java] (https://github.com/shrikanthhandadi/hadoop/wiki/Java-setup)
-* [Setup MySQL] (https://github.com/shrikanthhandadi/hadoop/wiki/MySQL-setup)
+* Hadoop either in pseudo/fully mode installed  -hive to be installed on same host
+* [Setup Java](https://github.com/shrikanthhandadi/hadoop/wiki/Java-setup)
+* [Setup MySQL](https://github.com/shrikanthhandadi/hadoop/wiki/MySQL-setup)
 
 ## Install Hive
 * Set the base host & folder
