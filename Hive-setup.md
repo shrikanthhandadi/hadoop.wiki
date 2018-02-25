@@ -117,14 +117,15 @@ chmod 755 $hiveroot/sbin/*
 ## Start & verify the server
 You can login using any sudo-er + hadoop group login & then execute below command and check logs.
 
-* Start stop server  
+* Start stop server   
+
 Start server `/usr/local/hive/sbin/start-hiveserver` 
 
 Check the logs `less /tmp/hive/hive.log`  
 
 Stop the server `/usr/local/hive/sbin/stop-hiveserver`  
 
-* Check web access on below port/context 
+* Check web access on below port/context  
 http://server1.exp.com:10002/
 
 ## Client with test table
