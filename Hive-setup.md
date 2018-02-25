@@ -102,13 +102,13 @@ Create bin folder `mkdir $hiveroot/sbin`
 
 Create start script
 ```
-echo "sudo -H -u hive bash -c 'export HADOOP_HOME=$hdhome\n$hivehome/bin/hiveserver2 &'" > $hiveroot/sbin/start-hiveserver
+echo "sudo -H -u hive bash -c 'export HADOOP_HOME=$hdhome;$hivehome/bin/hiveserver2 &'" > $hiveroot/sbin/start-hiveserver
 ```
 
 Create stop script
 ```
 echo "ps aux | grep -i hiveserver | awk {'print \$2'} | xargs kill -15" > $hiveroot/sbin/stop-script
-echo "sudo -H -u hive bash -c 'export HADOOP_HOME=$hdhome\n$hiveroot/sbin/stop-script'" > $hiveroot/sbin/stop-hiveserver
+echo "sudo -H -u hive bash -c 'export HADOOP_HOME=$hdhome;$hiveroot/sbin/stop-script'" > $hiveroot/sbin/stop-hiveserver
 ```
 
 * set file & folder permissions
