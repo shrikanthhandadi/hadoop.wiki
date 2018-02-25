@@ -96,7 +96,7 @@ use hivemetastore;
 source hive-schema-2.3.0.mysql.sql;
 ```
 
-* Setup start & stop script
+* Setup start & stop script  
 Create bin folder
 ```
 mkdir $hiveroot/sbin
@@ -117,7 +117,7 @@ chmod 755 $hiveroot/sbin/*
 ## Start & verify the server
 You can login using any sudo-er + hadoop group login & then execute below command and check logs.
 
-* Start stop server
+* Start stop server  
 Start server `/usr/local/hive/sbin/start-hiveserver` 
 
 Check the logs `less /tmp/hive/hive.log`  
