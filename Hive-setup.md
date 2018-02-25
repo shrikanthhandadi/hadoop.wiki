@@ -3,16 +3,22 @@ Hive is DBMS style of interface for Hive developed by Facebook that you can lear
 This guide assumes you have working installation of Hadoop.
 
 ## Prerequisites 
-* Hadoop either in pseudo/fully mode installed 
-* A server or VM to be available
-* Setup Java 
-* Setup MySQL
+* Hadoop either in pseudo/fully mode installed  -hive to be installed on same host.
+* [Setup Java] (https://github.com/shrikanthhandadi/hadoop/wiki/Java-setup)
+* [Setup MySQL] (https://github.com/shrikanthhandadi/hadoop/wiki/MySQL-setup)
 
 ## Install Hive
+* Set the base host & folder
+```
+export hivehost=server1.exp.com
+export hiveroot=/usr/local/hive
+```
+
 * Login using sudo'er to one of hadoop host where hadoop installed.
 ```
-ssh shrikanth@server1.exp.com
+ssh shrikanth@$hivehost
 ```
+
 * Create user hive 
 Hive is the user which will be used for all setup & run
 ```
@@ -27,19 +33,17 @@ sudo mkdir /usr/local/hive
 sudo chown hadoop:hive /usr/local/hive
 ```
 
-
-
 * Switch to the hive user. 
 We are going to use user `hive` to install the server & same will be used for running to keep it simple. 
 ```ssh hive@localhost```
-* Set the mode
+
+* Set the environment variables
 ```
 export hivehost=server1.exp.com
 export mysqlhost=server1.exp.com
 export hdhome=/usr/local/hadoop/current
 export hiveroot=/usr/local/hive
 export hiveversion=2.3.2
-
 ```
 
 * Download Hive
@@ -69,7 +73,6 @@ klist
 
 * Update the hive-site.xml 
 Update for metastore database details. Kerberos details
-
 ```
 sh -c 'echo "<configuration>\n\t<property>\n\t\t<name>javax.jdo.option.ConnectionURL</name>\n\t\t<value>jdbc:mysql://$mysqlhost:3306/hivemetastore</value>\n\t\t<description>metadata is stored in a MySQL server</description>\n\t</property>\n\t<property>\n\t\t<name>javax.jdo.option.ConnectionDriverName</name>\n\t\t<value>com.mysql.jdbc.Driver</value>\n\t\t<description>MySQL JDBC driver class</description>\n\t</property>\n\t<property>\n\t\t<name>javax.jdo.option.ConnectionUserName</name>\n\t\t<value>rwuser</value>\n\t\t<description>user name for connecting to mysql server</description>\n\t</property>\n\t<property>\n\t\t<name>javax.jdo.option.ConnectionPassword</name>\n\t\t<value>rwuser</value>\n\t\t<description>password for connecting to mysql server</description>\n\t</property>\n\n<!-- Hive Execution Parameters -->\n  <property>\n\t  <name>mapred.reduce.tasks</name>\n\t  <value>-1</value>\n\t  <description>The default number of reduce tasks per job.</description>\n  </property>\n  <property>\n\t  <name>hive.exec.scratchdir</name>\n\t  <value>/tmp/hive</value>\n\t  <description>Scratch space for Hive jobs</description>\n  </property>\n  <property>\n\t  <name>hive.metastore.warehouse.dir</name>\n\t  <value>/user/hive/hivewarehouse</value>\n\t  <description>location of default database for the warehouse</description>\n  </property>\n  <property>\n\t  <name>hive.enforce.bucketing</name>\n\t  <value>true</value>\n\t  <description>Whether bucketing is enforced. If true, while inserting into the table, bucketing is enforced. </description>\n  </property>\n\t<property>\n\t\t<name>hive.server2.authentication</name>\n\t\t<value>KERBEROS</value>\n\t</property>\n\t<property>\n\t\t<name>hive.server2.authentication.kerberos.principal</name>\n\t\t<value>hive/_HOST@EXP.COM</value>\n\t</property>\n\t<property>\n\t\t<name>hive.server2.authentication.kerberos.keytab</name>\n\t\t<value>/usr/local/hive/secure/keytabs/hive.keytab</value>\n\t</property>\n\t<property>\n\t\t<name>hive.server2.enable.impersonation</name>\n\t\t<value>true</value>\n\t</property>\n</configuration>\n" >  $hiveroot/hive-$hiveversion/conf/hive-site.xml'
 
@@ -92,6 +95,7 @@ create database hivemetastore;
 use hivemetastore;
 source hive-schema-2.3.0.mysql.sql;
 ```
+
 * Setup start & stop script
 Create bin folder
 ```
@@ -110,8 +114,10 @@ set permission
 chmod 755 $hiveroot/sbin/*
 ```
 
-### Start & verify the server
-You can login using any sudo-er login & then execute below command and check logs.
+## Start & verify the server
+You can login using any sudo-er + hadoop group login & then execute below command and check logs.
+
+* Start stop server
 ```
 /usr/local/hive/bin/start-hiveserver
 ```
@@ -123,4 +129,28 @@ Stop the server
 ```
 /usr/local/hive/bin/stop-hiveserver
 ```
+* Check web access on below port/context
 
+## Client with test table
+* Create the hive user with key tabs
+```
+sudo useradd -m -s /bin/bash -G hadoop hiveuser
+sudo passwd hiveuser
+```
+* Login & create keytabs
+```
+ssh hiveuser@server1.exp.com
+
+kadmin -p kadmin1/admin -q "addprnc -policy user -randkey hiveuser"
+mkdir -p ~/secure/keytabs
+kadmin -p kadmin1/admin -q "ktadd -k /home/hiveuser/secure/keytabs/hiveuser.keytab hiveuser"
+```
+
+* Create the test table & insert values
+```
+kinit -kt ~/secure/keytabs/hiveuser.keytab hiveuser
+export  HIVE_HOME=/usr/local/hive/hive-2.3.2
+PATH=$HIVE_HOME/bin:$PATH
+alias hive2='beeline -u "jdbc:hive2://server1.exp.com:10000/default;principal=hive/server1.exp.com@EXP.COM" --hiveconf hive.resultset.use.unique.column.names=false'
+
+```
