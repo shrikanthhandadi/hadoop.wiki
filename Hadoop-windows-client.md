@@ -56,7 +56,6 @@ hadoop fs -cat sample_win.txt
 * Run the sample included in Hadoop distribution.
 ```
 hadoop fs -rm -r output/1
-hadoop fs -mkdir -p output/1
 hadoop jar $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-3.0.0.jar wordcount input output/1
 hadoop fs -ls output/1
 ```
