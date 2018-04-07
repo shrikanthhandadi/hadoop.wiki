@@ -12,7 +12,8 @@ Welcome to the hadoop wiki!
 )
    * [Checkout & verification](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_pseudo--checkout-&-verification)
 2. Hadoop fully setup
-3. [Hive setup](https://github.com/shrikanthhandadi/hadoop/wiki/Hive-setup)
+3. [Windows client setup](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop-windows-client)
+4. [Hive setup](https://github.com/shrikanthhandadi/hadoop/wiki/Hive-setup)
    
 
 
