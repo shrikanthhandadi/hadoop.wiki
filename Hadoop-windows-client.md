@@ -37,15 +37,15 @@ scp hduser@server1.exp.com:~/secure/keytabs/hduser.keytab F:\hadoop\runtime\secu
 ```
 ## Verification
 
-### Copy & cat file
+### Copy & verify sample file
 * Generate Kerberos ticket for hduser
-Note: you should be copied krb5.conf file under java %JAVA_HOME%/jre/lib/security/ for this to work. Refer kerberos setup for more details.
+Note: you should setup kerberos windows set up before you do this. Refer kerberos setup section.
 ```
-%JAVA_HOME%/bin/kinit -f F:\hadoop\runtime\secure\hduser
+%JAVA_HOME%/bin/kinit -f -k -t F:\hadoop\runtime\secure\hduser.keytab hduser
 ```
 * Copy a generated sample file to cluster
 ```
-echo "4 \n5 \n6" > \tmp\sample_win.txt
+echo "Sample file for word count \nword count sample \ncount" > \tmp\sample_win.txt
 hadoop fs -copyFromLocal /tmp/sample_win.txt
 ```
 * Verify just copied file content
@@ -53,5 +53,12 @@ hadoop fs -copyFromLocal /tmp/sample_win.txt
 hadoop fs -cat sample_win.txt
 ```
 ### Run a mapreduce program
-Below job is one of samples included in Hadoop distribution.
+* Run the sample included in Hadoop distribution.
+```
+hadoop fs -rm -r output/1
+hadoop fs -mkdir -p output/1
+hadoop jar $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-3.0.0.jar wordcount input output/1
+hadoop fs -ls output/1
+```
+* Verify the program output using command `hadoop fs -cat output/1/part-r-00000`
 
