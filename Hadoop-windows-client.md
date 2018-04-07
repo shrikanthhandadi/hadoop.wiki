@@ -1,7 +1,7 @@
 We can use Hadoop windows client to run certain commands say copy huge file, submit mapreduce program from windows etc. This needs client specific Hadoop binaries built for Windows platform.
 
 ## Setup
-* Check /etc/hosts file
+* Check /etc/hosts file.  
 Note: If multiple entries assigned to namenode/resouce manager IP address, the name used in yarn-site.xml should apprear first 
 ```
 f:\hadoop\runtime\client\hadoop-3.0.0\etc\hadoop>cat c:\Windows\system32\drivers\etc\hosts
@@ -10,7 +10,8 @@ f:\hadoop\runtime\client\hadoop-3.0.0\etc\hadoop>cat c:\Windows\system32\drivers
   192.168.1.152 server2.exp.com         server2
 ```
 
-* Copy your hadoop installation directory to windows from namenode or any of datanodes with help of [WinSCP](https://winscp.net/eng/download.php). The directory you can copy to any with around 1 GB space. 
+* Copy your hadoop installation directory to windows from namenode or any of datanodes.   
+The directory you can copy to any with around 1 GB space. 
 Windows shell script
 ```
 mkdir -p f:\hadoop\runtime\client\hadoop-3.0.0\share
@@ -21,7 +22,7 @@ scp -r shrikanth@server1.exp.com:/usr/local/hadoop/pseudo/hadoop-3.0.0/etc .
 scp -r shrikanth@server1.exp.com:/usr/local/hadoop/pseudo/hadoop-3.0.0/libexec .
 scp -r shrikanth@server1.exp.com:/usr/local/hadoop/pseudo/hadoop-3.0.0/share/hadoop share\
 ```
-* Update %HADOOP_HOME%/etc/hadoop/yarn-site.xml with host details
+* Update `%HADOOP_HOME%/etc/hadoop/yarn-site.xml` with host details  
 ```
 	<property>
 		<name>yarn.resourcemanager.address</name>
