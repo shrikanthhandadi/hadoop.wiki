@@ -21,8 +21,8 @@ Assuming git is already installed in your system if not follow this guide -[inst
 
 ```
 git clone https://github.com/steveloughran/winutils.git /tmp/winutils
-# Assuming version 2.8.1
-cp \tmp\winutils\hadoop-3.0.0\* %HADOOP_HOME%\bin
+# Assuming version 3.0.0
+cp \tmp\winutils\hadoop-3.0.0\bin\* %HADOOP_HOME%\bin
 ```
 * Now get a kerberos keytab from testuser hduser.
 Note: sharing keytab is security concern, this is for demo only.
