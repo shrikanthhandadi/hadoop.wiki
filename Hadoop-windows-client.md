@@ -10,6 +10,10 @@ f:
 cd f:\hadoop\runtime\client\hadoop-3.0.0
 scp -r shrikanth@server1.exp.com:/usr/local/hadoop/pseudo/hadoop-3.0.0/bin .
 scp -r shrikanth@server1.exp.com:/usr/local/hadoop/pseudo/hadoop-3.0.0/etc .
+scp -r shrikanth@server1.exp.com:/usr/local/hadoop/pseudo/hadoop-3.0.0/etc .
+
+scp -r shrikanth@server1.exp.com:/usr/local/hadoop/pseudo/hadoop-3.0.0/etc .
+
 ```
 * Add environment variable HADOOP_HOME pointing to above Hadoop directory & %HADOOP_HOME%/bin in path
 ```
@@ -21,19 +25,21 @@ setx PATH "%HADOOP_HOME%/bin;%PATH%"
 Assuming git is already installed in your system if not follow this guide -[install-git](https://www.atlassian.com/git/tutorials/install-git#windows)
 
 ```
-git clone https://github.com/steveloughran/winutils.git /tmp/winutils
+git clone https://github.com/steveloughran/winutils.git f:/tmp/winutils
 # Assuming version 3.0.0
-cp \tmp\winutils\hadoop-3.0.0\bin\* %HADOOP_HOME%\bin
+cp f:\tmp\winutils\hadoop-3.0.0\bin\* %HADOOP_HOME%\bin
 ```
 * Now get a kerberos keytab from testuser hduser.
 Note: sharing keytab is security concern, this is for demo only.
 ```
+mkdir F:\hadoop\runtime\secure\
 scp hduser@server1.exp.com:~/secure/keytabs/hduser.keytab F:\hadoop\runtime\secure\
 ```
 ## Verification
 
 ### Copy & cat file
 * Generate Kerberos ticket for hduser
+Note: you should be copied krb5.conf file under java %JAVA_HOME%/jre/lib/security/ for this to work. Refer kerberos setup for more details.
 ```
 %JAVA_HOME%/bin/kinit -f F:\hadoop\runtime\secure\hduser
 ```
