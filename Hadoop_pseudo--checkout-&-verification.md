@@ -112,7 +112,6 @@ hadoop fs -cat input/sample.txt
 * Run the out of the box provided map reduce program
 ```
 hadoop fs -rm -r output/1
-hadoop fs -mkdir -p out/1
 hadoop jar $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-3.0.0.jar wordcount input output/1
 hadoop fs -ls output/1
 
