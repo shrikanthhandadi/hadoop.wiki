@@ -14,6 +14,7 @@ scp -r shrikanth@server1.exp.com:/usr/local/hadoop/pseudo/hadoop-3.0.0/etc .
 * Add environment variable HADOOP_HOME pointing to above Hadoop directory & %HADOOP_HOME%/bin in path
 ```
 setx HADOOP_HOME "F:\hadoop\runtime\client\hadoop-3.0.0"
+setx HADOOP_HOME="F:\hadoop\runtime\client\hadoop-3.0.0"
 setx PATH "%HADOOP_HOME%/bin;%PATH%"
 ```
 * We would update few essential binaries with windows version. Here we are not building any binaries by own, rather will download from below Git repositories as advised in [WindowsProblems](https://wiki.apache.org/hadoop/WindowsProblems). Thanks to steveloughran for [winutils.git](https://github.com/steveloughran/winutils.git). 
