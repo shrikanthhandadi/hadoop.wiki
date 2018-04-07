@@ -5,20 +5,18 @@ We can use Hadoop windows client to run certain commands say copy huge file, sub
 * Copy your hadoop installation directory to windows from namenode or any of datanodes with help of [WinSCP](https://winscp.net/eng/download.php). The directory you can copy to any with around 1 GB space. 
 Windows shell script
 ```
-mkdir -p f:\hadoop\runtime\client\hadoop-3.0.0
+mkdir -p f:\hadoop\runtime\client\hadoop-3.0.0\share
 f:
 cd f:\hadoop\runtime\client\hadoop-3.0.0
 scp -r shrikanth@server1.exp.com:/usr/local/hadoop/pseudo/hadoop-3.0.0/bin .
 scp -r shrikanth@server1.exp.com:/usr/local/hadoop/pseudo/hadoop-3.0.0/etc .
-scp -r shrikanth@server1.exp.com:/usr/local/hadoop/pseudo/hadoop-3.0.0/etc .
-
-scp -r shrikanth@server1.exp.com:/usr/local/hadoop/pseudo/hadoop-3.0.0/etc .
-
+scp -r shrikanth@server1.exp.com:/usr/local/hadoop/pseudo/hadoop-3.0.0/libexec .
+scp -r shrikanth@server1.exp.com:/usr/local/hadoop/pseudo/hadoop-3.0.0/share/hadoop share\
 ```
-* Add environment variable HADOOP_HOME pointing to above Hadoop directory & %HADOOP_HOME%/bin in path
+* Add environment variable HADOOP_HOME pointing to above Hadoop directory & `%HADOOP_HOME%/bin` in path
 ```
 setx HADOOP_HOME "F:\hadoop\runtime\client\hadoop-3.0.0"
-setx HADOOP_HOME="F:\hadoop\runtime\client\hadoop-3.0.0"
+set HADOOP_HOME="F:\hadoop\runtime\client\hadoop-3.0.0"
 setx PATH "%HADOOP_HOME%/bin;%PATH%"
 ```
 * We would update few essential binaries with windows version. Here we are not building any binaries by own, rather will download from below Git repositories as advised in [WindowsProblems](https://wiki.apache.org/hadoop/WindowsProblems). Thanks to steveloughran for [winutils.git](https://github.com/steveloughran/winutils.git). 
