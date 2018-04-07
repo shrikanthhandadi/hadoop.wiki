@@ -188,7 +188,7 @@ Here we use Java provided kinit & klist for generating tickets.
 * Add kerberos server host entry to file ```C:\Windows\System32\drivers\etc\hosts``` which maps to IP
   Ex: 
   ```192.168.1.151 krbserver.exp.com```
-* Copy the file `/etc/krb5.conf` from krbserver.exp.com to your windows machine under the folder `%JAVA_HOME%/lib/security/` for Java 8 & below; for Java 9 `%JAVA_HOME%/lib/security/`.
+* Copy the file `/etc/krb5.conf` from krbserver.exp.com to your windows machine under the folder `%JAVA_HOME%/lib/security/` for Java 8 & below; for Java 9 `%JAVA_HOME%/conf/security/`.
 ```
 scp shrikanth@krbserver.exp.com:/etc/krb5.conf %JAVA_HOME%/conf/security/
 ```
