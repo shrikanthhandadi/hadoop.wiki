@@ -1,4 +1,4 @@
-We can use Hadoop client from windows to run certain commands say copy huge file. This needs Hadoop binaries built for Windows platform.
+We can use Hadoop windows client to run certain commands say copy huge file, submit mapreduce program from windows etc. This needs client specific Hadoop binaries built for Windows platform.
 
 ## Setup
 
@@ -29,4 +29,6 @@ hadoop fs -copyFromLocal /tmp/sample_win.txt
 ```
 hadoop fs -cat sample_win.txt
 ```
+### Run a mapreduce program
+Below job is one of samples included in Hadoop distribution.
 
