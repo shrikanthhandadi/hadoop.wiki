@@ -15,21 +15,18 @@ cp \tmp\winutils\hadoop-2.8.1\* %HADOOP_HOME%\bin
 
 ## Verification
 
-### Copy file
-* Generate ticket for hduser
+### Copy & cat file
+* Generate Kerberos ticket for hduser
 ```
 %JAVA_HOME%/bin/kinit -f hduser
 ```
-* Copy a sample file to cluster
+* Copy a generated sample file to cluster
 ```
 echo "4 \n5 \n6" > \tmp\sample_win.txt
 hadoop fs -copyFromLocal /tmp/sample_win.txt
-hadoop fs -cat sample_win.txt
-
 ```
 * Verify just copied file content
 ```
 hadoop fs -cat sample_win.txt
-
 ```
 
