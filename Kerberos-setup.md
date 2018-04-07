@@ -188,9 +188,11 @@ Here we use Java provided kinit & klist for generating tickets.
 * Add kerberos server host entry to file ```C:\Windows\System32\drivers\etc\hosts``` which maps to IP
   Ex: 
   ```192.168.1.151 krbserver.exp.com```
-* Copy the file ```/etc/krb5.conf``` from server1.exp.com to your windows machine under the folder ```%JAVA_HOME%/jre/lib/security/```
-  You can use winscp to do this https://winscp.net/eng/index.php 
-* Now install JCE policy file to add support to AES 256 encryption
+* Copy the file `/etc/krb5.conf` from krbserver.exp.com to your windows machine under the folder `%JAVA_HOME%/lib/security/` for Java 8 & below; for Java 9 `%JAVA_HOME%/lib/security/`.
+```
+scp shrikanth@krbserver.exp.com:/etc/krb5.conf %JAVA_HOME%/conf/security/
+```
+* Now install JCE policy file to add support to AES 256 encryption if you chose so in Kerberos server list of supported encryption.
   Download the policy file depending on your Java version from http://www.oracle.com/technetwork/java/javase/downloads/index.html
   Extract the files local_policy.jar & US_export_policy.jar under folder ```%JAVA_HOME%/jre/lib/security```
 * Now generate the kerberos ticket by executing ```%JAVA_HOME%/bin/kinit kuser1```
