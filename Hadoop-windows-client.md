@@ -73,5 +73,6 @@ hadoop fs -rm -r output/1
 hadoop jar %HADOOP_HOME%/share/hadoop/mapreduce/hadoop-mapreduce-examples-3.0.0.jar wordcount input output/1
 hadoop fs -ls output/1
 ```
-* Verify the program output using command `hadoop fs -cat output/1/part-r-00000`
+* Verify the program output using command  
+```hadoop fs -cat output/1/part-r-00000```
 
