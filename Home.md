@@ -1,6 +1,6 @@
 Welcome to the hadoop wiki!
 
-1. [Hadoop pseudo setup] (https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_pseudo-introduction)
+1. [Hadoop pseudo setup](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_pseudo-introduction)
    * [Setup VM](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_pseudo-VM-setup)
    * [Setup Java](https://github.com/shrikanthhandadi/hadoop/wiki/Java-setup)
    * [Setup Kerberos](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_pseudo-kerberos-setup)
@@ -11,7 +11,7 @@ Welcome to the hadoop wiki!
    * [Setup startup/shutdown script](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_pseudo-startup-shutdown-script
 )
    * [Checkout & verification](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_pseudo--checkout-&-verification)
-2. [Hadoop fully setup] (https://github.com/shrikanthhandadi/hadoop/wiki/hadoop_fully-introduction)
+2. [Hadoop fully setup](https://github.com/shrikanthhandadi/hadoop/wiki/hadoop_fully-introduction)
  * [Setup VM](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_pseudo-VM-setup)
    * [Setup Java](https://github.com/shrikanthhandadi/hadoop/wiki/Java-setup)
    * [Setup Kerberos](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_pseudo-kerberos-setup)
