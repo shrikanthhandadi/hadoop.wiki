@@ -9,7 +9,7 @@ http://www.vmware.com/products/player/playerpro-evaluation.html
 In case above link is inaccessible you can google for ‘vmware player download’ to get the latest link.
 
 #### Ubuntu
-Download the LTS (long time support) version which will have long time support. You can go with server edition or the desktop edition based on your need. In this case I will use server edition.
+Download the LTS (long time support) version which will have long time support. You can go with server edition or the desktop edition based on your need. In this case I will use server edition since I do not need any desktop features.
 
 #### Installation
 Installing VMware player is intuitive & should be simple. We don’t need to do anything specific. 
@@ -26,4 +26,15 @@ It is essential to choose the network type to be bridged if you are using wirele
 
 ![](https://github.com/shrikanthhandadi/hadoop/blob/master/hadoop-setup/images/vmsetup/vm4.png)
 ![](https://github.com/shrikanthhandadi/hadoop/blob/master/hadoop-setup/images/vmsetup/vm5.png)
+
+#### Setup Super putty on windows & connect 
+If you chose to go with server edition here on wards it would be convenient if you connect via SuperPutty.
+
+* Download & install SuperPutty using .msi from [here](https://github.com/jimradford/superputty/releases)
+* Fire up VM & login.
+* Once there execute command `ifconfig` look for _inet addr:_ which will be your IP address.
+* Now back in your windows open SuperPutty & enter above IP address then connect.
+
+
+
 
