@@ -12,7 +12,7 @@ Welcome to the hadoop wiki!
 )
    * [Checkout & verification](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_pseudo--checkout-&-verification)
 2. [Hadoop fully setup](https://github.com/shrikanthhandadi/hadoop/wiki/hadoop_fully-introduction)  
-   * [Setup VM](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_pseudo-VM-setup)
+   * [Setup VM](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_fully-VM-setup)
    * [Setup Java](https://github.com/shrikanthhandadi/hadoop/wiki/Java-setup)
    * [Setup Kerberos](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_pseudo-kerberos-setup)
    * [Setup user,group,ssh-key](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_pseudo-users,-groups-&-ssh-keys-setup)
