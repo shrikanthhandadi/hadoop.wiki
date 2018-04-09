@@ -1,9 +1,11 @@
-## Create users
+## Assuming host as hdhost environment variable
 * Set the host name you want to set up Hadoop.
 ```
 export hdhost=server1.exp.com
 
 ```
+## Create users
+
 
 * Login using sudo'er account `ssh shrikanth@$hdhost`
 
