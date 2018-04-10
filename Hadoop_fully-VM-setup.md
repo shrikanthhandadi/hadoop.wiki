@@ -13,5 +13,5 @@ server4.exp.com
      192.168.1.153 server1.exp.com
      192.168.1.154 server1.exp.com
 ```
-     [Setup ip and hostname](https://github.com/shrikanthhandadi/hadoop/wiki/VMs-setup-ip-and-hostname)   
+[Setup ip and hostname](https://github.com/shrikanthhandadi/hadoop/wiki/VMs-setup-ip-and-hostname)   
    * [Setup vmtools](https://github.com/shrikanthhandadi/hadoop/wiki/VMs-setup-vmtools-setup) (optional)
