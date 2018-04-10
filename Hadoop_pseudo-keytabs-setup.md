@@ -1,6 +1,6 @@
 Document assumes below variable as reference, you need to change this as per need. 
 ```
- mode=pseudo
+ mode=pseudo  #for pseudo distributed setup vs fully for fully distributed
  hdhost=server1.exp.com
 ```
 
