@@ -1,4 +1,8 @@
-Document uses `server1.exp.com` as the target host, you need to change this as per need. 
+Document assumes below variable as reference, you need to change this as per need. 
+```
+ mode=pseudo
+ hdhost=server1.exp.com
+```
 
 ## Keytab files
 * Login to the machine where kerseros client or server is set up using any sudo'er
