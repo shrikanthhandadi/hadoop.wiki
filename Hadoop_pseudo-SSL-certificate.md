@@ -7,6 +7,7 @@ Ref: https://www.ibm.com/support/knowledgecenter/SSPT3X_4.1.0/com.ibm.swg.im.inf
 export hdroot=/usr/local/hadoop
 export mode=pseudo
 export hdhost=server1.exp.com
+export srchost= #the host from which you want to copy all.jks, you can leave it blank if not applicable
 ```
 
 * Login to the host using a sudo'er
@@ -32,11 +33,11 @@ $hdroot/$hdmode/secure/ssl/gen-server-key.sh
 
 * Create script & execute to generate client certificate.
 ```
-sh -c 'echo "export SERVER_KEY_LOCATION=\$hdroot/\$mode/secure/ssl/SERVER_KEY_LOCATION \nexport CLIENT_KEY_LOCATION=\$hdroot/\$mode/secure/ssl/CLIENT_KEY_LOCATION \nexport hostname=`hostname` \nexport CERTIFICATE_NAME=ceritficate.jks \nexport ALL_JKS=all.jks \nexport CLIENT_TRUSTSTORE_PASSWORD=passw0rd \n\nmkdir -p \$CLIENT_KEY_LOCATION \ncd \$CLIENT_KEY_LOCATION \n\nif [ -n \"\$2\" ]\nthen\nscp hadoopdu@\$2:\$CLIENT_KEY_LOCATION/\$ALL_JKS \$CLIENT_KEY_LOCATION\nfi\nkeytool -import -noprompt -alias \$hostname -file \$SERVER_KEY_LOCATION/\$CERTIFICATE_NAME -keystore \$CLIENT_KEY_LOCATION/\$ALL_JKS -storepass \$CLIENT_TRUSTSTORE_PASSWORD\n" > $hdroot/$hdmode/secure/ssl/gen-client-key.sh'
+sh -c 'echo "export SERVER_KEY_LOCATION=\$hdroot/\$mode/secure/ssl/SERVER_KEY_LOCATION \nexport CLIENT_KEY_LOCATION=\$hdroot/\$mode/secure/ssl/CLIENT_KEY_LOCATION \nexport hostname=`hostname` \nexport CERTIFICATE_NAME=ceritficate.jks \nexport ALL_JKS=all.jks \nexport CLIENT_TRUSTSTORE_PASSWORD=passw0rd \n\nmkdir -p \$CLIENT_KEY_LOCATION \ncd \$CLIENT_KEY_LOCATION \n\nif [ -n \"\$1\" ]\nthen\nscp hadoopdu@\$1:\$CLIENT_KEY_LOCATION/\$ALL_JKS \$CLIENT_KEY_LOCATION\nfi\nkeytool -import -noprompt -alias \$hostname -file \$SERVER_KEY_LOCATION/\$CERTIFICATE_NAME -keystore \$CLIENT_KEY_LOCATION/\$ALL_JKS -storepass \$CLIENT_TRUSTSTORE_PASSWORD\n" > $hdroot/$hdmode/secure/ssl/gen-client-key.sh'
 
 chmod 755 $hdroot/$hdmode/secure/ssl/gen-client-key.sh
 
-$hdroot/$hdmode/secure/ssl/gen-client-key.sh
+$hdroot/$hdmode/secure/ssl/gen-client-key.sh $srchost
 ```
 
 * Validate the common truststore file.
