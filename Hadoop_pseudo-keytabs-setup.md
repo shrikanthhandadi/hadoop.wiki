@@ -1,3 +1,5 @@
+Document uses `server1.exp.com` as the target host, you need to change this as per need. 
+
 ## Keytab files
 * Login to the machine where kerseros client or server is set up using any sudo'er
 ```
