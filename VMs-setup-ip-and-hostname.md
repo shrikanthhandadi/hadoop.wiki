@@ -2,7 +2,7 @@
 
 Document guides to setup a fixed IP for VMs & few other things we need to take care while we have connect to each other hosts seamlessly say via SSH connections. Here we do not use any DNS lookup or anything, rather hosts file will be manually added with entries.
 
-This guide assumes set of IP : hostname pair : `192.168.1.151 server1.exp.com `   
+This guide assumes set of IP to hostname pair : `192.168.1.151 server1.exp.com `   
 You can change this to have your own values.
 
 #### Steps
