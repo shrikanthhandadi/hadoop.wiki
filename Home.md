@@ -18,10 +18,9 @@ Welcome to the hadoop wiki!
    * [Setup user,group,ssh-key](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_pseudo-users,-groups-&-ssh-keys-setup)
    * [Setup keytabs](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_fully-keytabs-setup)
    * [Setup SSL certificate](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_pseudo-SSL-certificate)
-   * [Setup Hadoop](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_pseudo-setup)
-   * [Setup startup/shutdown script](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_pseudo-startup-shutdown-script
-)
-   * [Checkout & verification](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_pseudo--checkout-&-verification)
+   * [Setup Hadoop](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_fully-setup)
+   * [Setup startup/shutdown script](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_fully-startup-shutdown-script)
+   * [Checkout & verification](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_fully-checkout-&-verification)
 3. [Windows client setup](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop-windows-client)
 4. [Hive setup](https://github.com/shrikanthhandadi/hadoop/wiki/Hive-setup)
    
