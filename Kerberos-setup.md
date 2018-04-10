@@ -98,6 +98,8 @@ sudo kadmin.local
     addprinc -policy admin kadmin1/admin
 ```
 
+***
+
 ### Client side setups 
 Considering server1.exp.com server2.exp.com server3.exp.com server4.exp.com as list of clients, execute below steps in all servers.   
 Important: It is essential the timezone are same as server
@@ -139,6 +141,8 @@ sudo sed -i 's/    GSSAPIDelegateCredentials no/    GSSAPIDelegateCredentials ye
 sudo invoke-rc.d ssh restart
 ```
 
+***
+
 ### Demo of user authentication using kerberos
 Lets say user called kuser1 who is local user of server server2.exp.com & he will be logging in from node server3.exp.com. Per kerberos model kuser1 & host server2.exp.com will be addded to kerberos principals & underneath ssh will delegate the login.
 
@@ -168,6 +172,9 @@ sudo usermod -p '*K*' kuser1
 kinit kuser1
 ssh kuser1@server2.exp.com 
 ```
+
+***
+
 ### Install JCE policy file to support AES 256 encryption
 
 ```
@@ -181,6 +188,9 @@ sudo cp /tmp/UnlimitedJCEPolicyJDK8/local_policy.jar  /usr/lib/jvm/java-8-oracle
 sudo cp /tmp/UnlimitedJCEPolicyJDK8/US_export_policy.jar  /usr/lib/jvm/java-8-oracle/jre/lib/security/US_export_policy.jar
 
 ```
+
+***
+
 ### Windows as kerberos client 
 If you need support on windows to run the Kerberos client, say in case you are using Hadoop which runs on Linux with full secure mode & you need to access it via Windows, below are the steps
 Here we use Java provided kinit & klist for generating tickets.
