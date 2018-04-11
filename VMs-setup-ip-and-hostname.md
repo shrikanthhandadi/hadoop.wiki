@@ -12,6 +12,7 @@ You can change this to have your own values.
 ```
 export hdhost=server1.exp.com
 export ipaddr=192.168.1.151
+# \n separated pairs of peer hosts
 export peerhosts="192.168.1.152 server2.exp.com \n192.168.1.153 server3.exp.com\n192.168.1.154 server4.exp.com\n"
 ```
 
@@ -20,7 +21,7 @@ export peerhosts="192.168.1.152 server2.exp.com \n192.168.1.153 server3.exp.com\
 #take a backup for safety
 cp /etc/network/interfaces /tmp/network-interfaces 
 
-sudo sed -i 's|iface ens33 inet dhcp|iface ens33 inet static \naddress $ipaddr \ngateway 192.168.1.1 \nnetmask 255.255.255.0 \ndns-nameservers 8.8.4.4 8.8.8.8|' /etc/network/interfaces 
+sudo sed -i 's|iface ens33 inet dhcp|iface ens33 inet static \naddress '"$ipaddr"' \ngateway 192.168.1.1 \nnetmask 255.255.255.0 \ndns-nameservers 8.8.4.4 8.8.8.8|' /etc/network/interfaces 
 
 ```
 
@@ -32,12 +33,15 @@ sudo sh -c 'echo "$hdhost" > /etc/hostname'
 * Update the `/etc/hosts` file with all the server name. This will be first place looked for hostname to ip resolution.  
 Appends the value in 3rd line.
 ```
-sudo sed -i '3i $ipaddr $hdhost\n' /etc/hosts
+sudo sed -i '3i '"$ipaddr"' '"$hdhost"'\n' /etc/hosts
 ```
 
 **_Miscellaneous_**: If you are using multiple hosts you can append the same here, make sure you do not have any duplicate entries.
 ```
-sudo sed -i '4i 192.168.1.151 server1.exp.com krbserver.exp.com \n192.168.1.152 server2.exp.com \n192.168.1.153 server3.exp.com\n192.168.1.154 server4.exp.com\n' /etc/hosts
+if [ -n "$peerhosts" ]
+then
+sudo sed -i '4i '"$peerhosts"' ' /etc/hosts
+fi
 ```
 
 * Now if you are using windows update hosts file located at `C:\Windows\System32\drivers\etc\hosts` with above content
