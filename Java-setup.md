@@ -16,11 +16,16 @@ sudo apt-get update
 ```
 * Install Java
 ```
-sudo apt-get install oracle-java8-installer
+sudo apt-get install oracle-java9-installer
 ```
 * Verify the Java setup by using below commands
 ```
 which java
 java -version
 ls -ltr /usr/bin/java /etc/alternatives/java
+```
+* Add JAVA_HOME
+```
+echo "export JAVA_HOME=/usr/lib/jvm/java-9-oracle" > ~/.bash_profile
+sh -c 'echo "PATH=\$JAVA_HOME/bin:\$PATH" >> ~/.bash_profile'
 ```
