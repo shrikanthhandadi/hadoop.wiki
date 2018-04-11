@@ -12,7 +12,7 @@ You can change this to have your own values.
 ```
 export hdhost=server1.exp.com
 export ipaddr=192.168.1.151
-# \n separated pairs of peer hosts
+# \n separated ip-address hostname pairs of peer hosts
 export peerhosts="192.168.1.152 server2.exp.com \n192.168.1.153 server3.exp.com\n192.168.1.154 server4.exp.com\n"
 ```
 
