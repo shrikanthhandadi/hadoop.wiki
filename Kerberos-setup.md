@@ -17,57 +17,10 @@ Administrative server for your Kerberos realm: krb1.exp.com
 Create the Kerberos KDC configuration automatically? Yes  
 //you may get some dialogue here press OK  
 Run the Kerberos V5 administration daemon (kadmind)? Yes*  
-
-* Replace /etc/krb5.conf content with below entry
-```
-sudo sh -c 'echo "[logging]
-	default = FILE:/var/log/krb5lib.log
-	kdc = FILE:/var/log/krb5kdc.log
-	admin_server = FILE:/var/log/kadmin.log
-
-[libdefaults]
-	default_realm = EXP.COM
-	dns_lookup_realm = false
-	dns_lookup_kdc = false
-	ticket_lifetime = 240h
-	renew_lifetime = 7d
-	forwardable = true
-	kdc_timesync = 0
-
-[realms]
-	EXP.COM = {
-		kdc = krbserver.exp.com
-		admin_server = krbserver.exp.com
-	}" > /etc/krb5.conf'
-```
-
 	
 * Add below content to /etc/krb5kdc/kdc.conf
 ```
-sudo sh -c 'echo "[kdcdefaults]
-	kdc_ports = 750,88
-	default_realm = EXP.COM
-
-[realms]
-	EXP.COM = {
-		database_name = /var/lib/krb5kdc/principal
-		admin_keytab = FILE:/etc/krb5kdc/kadm5.keytab
-		acl_file = /etc/krb5kdc/kadm5.acl
-		key_stash_file = /etc/krb5kdc/stash
-		kadmind_port = 749
-		kdc_ports = 750,88
-		max_life = 10h 0m 0s
-		max_renewable_life = 7d 0h 0m 0s
-		master_key_type = aes256-cts-hmac-sha1-96
-		supported_enctypes = aes256-cts-hmac-sha1-96:normal
-		default_principal_flags = +preauth
-	}
-
-[logging]
-	kdc = FILE:/var/log/krb5kdc.log
-	admin_server = FILE:/var/log/kadmin.log
-	default = FILE:/var/log/krb5lib.log
-" > /etc/krb5kdc/kdc.conf'
+sudo sh -c 'echo "[kdcdefaults]\n	kdc_ports = 750,88\n	default_realm = EXP.COM\n\n[realms]\n	EXP.COM = {\n		database_name = /var/lib/krb5kdc/principal\n		admin_keytab = FILE:/etc/krb5kdc/kadm5.keytab\n		acl_file = /etc/krb5kdc/kadm5.acl\n		key_stash_file = /etc/krb5kdc/stash\n		kadmind_port = 749\n		kdc_ports = 750,88\n		max_life = 10h 0m 0s\n		max_renewable_life = 7d 0h 0m 0s\n		master_key_type = aes256-cts-hmac-sha1-96\n		supported_enctypes = aes256-cts-hmac-sha1-96:normal\n		default_principal_flags = +preauth\n	}\n\n[logging]\n	kdc = FILE:/var/log/krb5kdc.log\n	admin_server = FILE:/var/log/kadmin.log\n	default = FILE:/var/log/krb5lib.log\n" > /etc/krb5kdc/kdc.conf'
 ```
 * Setup new kerberos realm
 ``` 
@@ -86,18 +39,20 @@ sudo invoke-rc.d krb5-admin-server restart
 sudo invoke-rc.d krb5-kdc restart 
 ```
 
-* Below is the optional step to tail the kerberos related logs
+* Below is the optional step to tail the kerberos related logs for debugging purpose. Execute in separate session.
 ``` 
 cd /var/log; sudo tail -F auth.log kern.log syslog dmesg {krb5kdc,kadmin,krb5lib}.log  
 ```
 
 * Add admin login which will enable you to login from remote host
 ```
-sudo kadmin.local
-    addpol -minlength 1 -minclasses 1 admin
-    addprinc -policy admin kadmin1/admin
+sudo kadmin.local -q "addprinc -policy admin kadmin1/admin"
+sudo kadmin.local -q "addpol -minlength 1 -minclasses 1 admin"	
 ```
-
+* Replace /etc/krb5.conf content with below entry. The host will act as client too.
+```
+sudo sh -c 'echo "[logging]\n	default = FILE:/var/log/krb5lib.log\n	kdc = FILE:/var/log/krb5kdc.log\n	admin_server = FILE:/var/log/kadmin.log\n\n[libdefaults]\n	default_realm = EXP.COM\n	dns_lookup_realm = false\n	dns_lookup_kdc = false\n	ticket_lifetime = 240h\n	renew_lifetime = 7d\n	forwardable = true\n	kdc_timesync = 0\n\n[realms]\n	EXP.COM = {\n		kdc = krbserver.exp.com\n		admin_server = krbserver.exp.com\n	}" > /etc/krb5.conf'
+```
 ***
 
 ### Client side setups 
@@ -144,38 +99,39 @@ sudo invoke-rc.d ssh restart
 ***
 
 ### Demo of user authentication using kerberos
-Lets say user called kuser1 who is local user of server server2.exp.com & he will be logging in from node server3.exp.com. Per kerberos model kuser1 & host server2.exp.com will be addded to kerberos principals & underneath ssh will delegate the login.
+Lets say user called krbuser who is local user of server server2.exp.com & he will be logging in from node server3.exp.com. Per kerberos model krbuser & host server2.exp.com will be addded to kerberos principals & underneath ssh will delegate the login.
 
 **@server2.exp.com**
 * Add host into kerberos database & generate keytab file. Note that this keytab is equivalent of password & will be used by ssh to communicate to kerberos server to validate the tickets users passed as part of ssh login. 
 ```
-sudo kadmin -p kadmin1/admin 
-	addpol -minlength 1 -minclasses 1 host
-	addprinc -policy host -randkey host/server2.exp.com
-	ktadd -k /etc/krb5.keytab -randkey host/server2.exp.com
+export kpass=1 #kerberos admin password
+echo $kpass | kadmin -p kadmin1/admin -q "addpol -minlength 1 -minclasses 1 host"	
+echo $kpass | kadmin -p kadmin1/admin -q "addprinc -policy host -randkey host/server2.exp.com"
+echo $kpass | kadmin -p kadmin1/admin -q "ktadd -k /etc/krb5.keytab -randkey host/server2.exp.com"
 ```
+
 * Add user also into kerberos database & remember the password
 ```
-sudo kadmin -p kadmin1/admin 
-	addpol -minlength 1 -minclasses 1 user
-	addprinc -policy user kuser1
+echo $kpass | kadmin -p kadmin1/admin -q "addpol -minlength 1 -minclasses 1 user"	
+echo $kpass | kadmin -p kadmin1/admin -q "addprinc -policy user krbuser"
 ```
-* Now add test user kuser1 with special password as '*K*' -this is the indicator that will suggest ssh server to use kerberos for user logins
+
+* Now add test user krbuser with special password as '*K*' -this is the indicator that will suggest ssh server to use kerberos for user logins
 ```
-sudo adduser kuser1
-sudo usermod -p '*K*' kuser1
+sudo adduser krbuser
+sudo usermod -p '*K*' krbuser
 ```
 
 **@server3.exp.com**
 * do a kinit to generate kerberos token & login to server2.exp.com. For any troubleshooting look at the log tail which is described in above steps.
 ``` 
-kinit kuser1
-ssh kuser1@server2.exp.com 
+kinit krbuser
+ssh krbuser@server2.exp.com 
 ```
 
 ***
 
-### Install JCE policy file to support AES 256 encryption
+### Install JCE policy on each server to support AES 256 encryption
 
 ```
 wget --continue --no-check-certificate -P /tmp/ --header "Cookie: oraclelicense=accept-securebackup-cookie"  http://download.oracle.com/otn-pub/java/jce/8/jce_policy-8.zip
@@ -205,7 +161,7 @@ scp shrikanth@krbserver.exp.com:/etc/krb5.conf %JAVA_HOME%/conf/security/
 * Now install JCE policy file to add support to AES 256 encryption if you chose so in Kerberos server list of supported encryption.
   Download the policy file depending on your Java version from http://www.oracle.com/technetwork/java/javase/downloads/index.html
   Extract the files local_policy.jar & US_export_policy.jar under folder ```%JAVA_HOME%/jre/lib/security```
-* Now generate the kerberos ticket by executing ```%JAVA_HOME%/bin/kinit kuser1```
+* Now generate the kerberos ticket by executing ```%JAVA_HOME%/bin/kinit krbuser```
 * Verify the generated ticket by executing ```%JAVA_HOME%/bin/klist```
 
 
