@@ -23,6 +23,10 @@ Run the Kerberos V5 administration daemon (kadmind)? Yes*
 ```
 sudo sh -c 'echo "[kdcdefaults]\n	kdc_ports = 750,88\n	default_realm = EXP.COM\n\n[realms]\n	EXP.COM = {\n		database_name = /var/lib/krb5kdc/principal\n		admin_keytab = FILE:/etc/krb5kdc/kadm5.keytab\n		acl_file = /etc/krb5kdc/kadm5.acl\n		key_stash_file = /etc/krb5kdc/stash\n		kadmind_port = 749\n		kdc_ports = 750,88\n		max_life = 10h 0m 0s\n		max_renewable_life = 7d 0h 0m 0s\n		master_key_type = aes256-cts-hmac-sha1-96\n		supported_enctypes = aes256-cts-hmac-sha1-96:normal\n		default_principal_flags = +preauth\n	}\n\n[logging]\n	kdc = FILE:/var/log/krb5kdc.log\n	admin_server = FILE:/var/log/kadmin.log\n	default = FILE:/var/log/krb5lib.log\n" > /etc/krb5kdc/kdc.conf'
 ```
+* Replace /etc/krb5.conf content with below entry. The host will act as client too.
+```
+sudo sh -c 'echo "[logging]\n	default = FILE:/var/log/krb5lib.log\n	kdc = FILE:/var/log/krb5kdc.log\n	admin_server = FILE:/var/log/kadmin.log\n\n[libdefaults]\n	default_realm = EXP.COM\n	dns_lookup_realm = false\n	dns_lookup_kdc = false\n	ticket_lifetime = 240h\n	renew_lifetime = 7d\n	forwardable = true\n	kdc_timesync = 0\n\n[realms]\n	EXP.COM = {\n		kdc = krbserver.exp.com\n		admin_server = krbserver.exp.com\n	}" > /etc/krb5.conf'
+```
 * Setup new kerberos realm
 ``` 
 sudo krb5_newrealm 
@@ -36,6 +40,7 @@ sudo sed -i 's/\# \*\/admin \*/\*\/admin \*/g' /etc/krb5kdc/kadm5.acl
 
 * Restart both admin and kdc servers to set above changes effective
 ``` 
+# restart admin server may take few mins some time
 sudo invoke-rc.d krb5-admin-server restart 
 sudo invoke-rc.d krb5-kdc restart 
 ```
@@ -47,14 +52,19 @@ cd /var/log; sudo tail -F auth.log kern.log syslog dmesg {krb5kdc,kadmin,krb5lib
 
 * Add admin login which will enable you to login from remote host
 ```
-sudo kadmin.local -q "addprinc -policy admin kadmin1/admin"
 sudo kadmin.local -q "addpol -minlength 1 -minclasses 1 admin"	
+sudo kadmin.local -q "addprinc -policy admin kadmin1/admin"
 ```
-* Replace /etc/krb5.conf content with below entry. The host will act as client too.
-```
-sudo sh -c 'echo "[logging]\n	default = FILE:/var/log/krb5lib.log\n	kdc = FILE:/var/log/krb5kdc.log\n	admin_server = FILE:/var/log/kadmin.log\n\n[libdefaults]\n	default_realm = EXP.COM\n	dns_lookup_realm = false\n	dns_lookup_kdc = false\n	ticket_lifetime = 240h\n	renew_lifetime = 7d\n	forwardable = true\n	kdc_timesync = 0\n\n[realms]\n	EXP.COM = {\n		kdc = krbserver.exp.com\n		admin_server = krbserver.exp.com\n	}" > /etc/krb5.conf'
-```
+
 ***
+
+#### Purging Kerberos 
+Please execute below commands to completely remove Kerberos.
+
+```
+sudo apt purge -y krb5-kdc krb5-admin-server krb5-config krb5-locales krb5-user krb5.conf
+sudo rm -rf /var/lib/krb5kdc
+```
 
 ### Client side setups 
 Considering server1.exp.com server2.exp.com server3.exp.com server4.exp.com as list of clients, execute below steps in all servers.   
@@ -114,7 +124,7 @@ echo $kpass | kadmin -p kadmin1/admin -q "ktadd -k /etc/krb5.keytab -randkey hos
 * Add user also into kerberos database & remember the password
 ```
 echo $kpass | kadmin -p kadmin1/admin -q "addpol -minlength 1 -minclasses 1 user"	
-echo $kpass | kadmin -p kadmin1/admin -q "addprinc -policy user krbuser"
+kadmin -p kadmin1/admin -q "addprinc -policy user krbuser"
 ```
 
 * Now add test user krbuser with special password as '*K*' -this is the indicator that will suggest ssh server to use kerberos for user logins
@@ -164,10 +174,4 @@ scp shrikanth@krbserver.exp.com:/etc/krb5.conf %JAVA_HOME%/conf/security/
   Extract the files local_policy.jar & US_export_policy.jar under folder ```%JAVA_HOME%/jre/lib/security```
 * Now generate the kerberos ticket by executing ```%JAVA_HOME%/bin/kinit krbuser```
 * Verify the generated ticket by executing ```%JAVA_HOME%/bin/klist```
-
-
-
-
-
-
 
