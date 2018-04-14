@@ -112,6 +112,6 @@ sudo chmod 770 $hdroot/$mode/hadoop-$hdversion/logs
 sudo mkdir $hdroot/$mode/hdfs
 sudo chown hdfs:hadoop $hdroot/$mode/hdfs
 
-export JAVA_HOME=/usr/lib/jvm/java-8-oracle
+export JAVA_HOME=/usr/lib/jvm/java-9-oracle
 sudo -H -u hdfs bash -c "$hdroot/$mode/hadoop-$hdversion/bin/hdfs namenode -format"
 ```
