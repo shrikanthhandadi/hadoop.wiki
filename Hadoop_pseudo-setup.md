@@ -68,7 +68,7 @@ sh -e -c 'echo "yarn.nodemanager.linux-container-executor.group=hadoop\nbanned.u
 
 * Update hadoop-env.sh 
 ```
-sed -i 's|# export JAVA_HOME=|export JAVA_HOME=/usr/lib/jvm/java-8-oracle|' $hdroot/$mode/hadoop-$hdversion/etc/hadoop/hadoop-env.sh
+sed -i 's|# export JAVA_HOME=|export JAVA_HOME=/usr/lib/jvm/java-9-oracle|' $hdroot/$mode/hadoop-$hdversion/etc/hadoop/hadoop-env.sh
 ```
 
 * Update hadoop-policy.xml
