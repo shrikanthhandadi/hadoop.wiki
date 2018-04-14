@@ -28,4 +28,6 @@ ls -ltr /usr/bin/java /etc/alternatives/java
 ```
 echo "export JAVA_HOME=/usr/lib/jvm/java-9-oracle" > ~/.bash_profile
 sh -c 'echo "PATH=\$JAVA_HOME/bin:\$PATH" >> ~/.bash_profile'
+source ~/.bash_profile
+which java
 ```
