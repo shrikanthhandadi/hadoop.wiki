@@ -70,6 +70,7 @@ sudo rm -rf /var/lib/krb5kdc
 Considering server1.exp.com server2.exp.com server3.exp.com server4.exp.com as list of clients, execute below steps in all servers.   
 Important: It is essential the timezone are same as server
 ```
+timedatectl | grep "Time zone
 sudo timedatectl set-timezone Asia/Kolkata
 ```
 To get list of supported timezones you can use command `sudo timedatectl list-timezones `
@@ -109,8 +110,82 @@ sudo invoke-rc.d ssh restart
 
 ***
 
-### Demo of user authentication using kerberos
-Lets say user called krbuser who is local user of server server2.exp.com & he will be logging in from node server3.exp.com. Per kerberos model krbuser & host server2.exp.com will be addded to kerberos principals & underneath ssh will delegate the login.
+### Demo of user SSH authentication using kerberos
+
+#### Single server
+* Set the mode
+```
+export krbuser=krbuser
+export krbhost=server1.exp.com
+export kpass=1                    #kerberos admin password
+```
+
+* Create principle krbhost with policy host at Kerberos service   
+```
+echo $kpass | kadmin -p kadmin1/admin -q "addpol -minlength 1 -minclasses 1 host"
+echo $kpass | kadmin -p kadmin1/admin -q "addprinc -policy host -randkey host/$krbhost"
+```
+
+* Create the keytab for krbhost  @krbhost 
+This will be used for contacting with kerberos service by the service like SSH.
+```
+echo $kpass | kadmin -p kadmin1/admin -q "ktadd -k /etc/krb5.keytab -randkey host/$krbhost"
+sudo klist -k -t /etc/krb5.keytab
+```
+
+* Create the user krbuser@krbhost  
+The special password '*K*' will suggest ssh server to use kerberos for user logins.
+```
+sudo adduser $krbuser
+sudo usermod -p '*K*' $krbuser
+```
+
+* Add the user krbuser into kerberos service  
+There will be password set, that you should remember for login. Note that policy for the password is most simple for demo purpose. You can use password as simple as number 1.
+```
+echo $kpass | kadmin -p kadmin1/admin -q "addpol -minlength 1 -minclasses 1 user"	
+kadmin -p kadmin1/admin -q "addprinc -policy user krbuser"
+```
+
+* Generate & verify keytab for krbuser  
+```
+echo $kpass | kadmin -p kadmin1/admin -q "ktadd -k /tmp/${krbuser}.keytab -randkey $krbuser"
+klist -k -t /tmp/${krbuser}.keytab
+``` 
+
+* Login using kerberos with password
+```
+ssh $krbuser@$krbhost
+```
+
+* Login using kerberos with tickets 
+```
+kinit -k -t /tmp/$krbuser.keytab krbuser
+klist
+ssh $krbuser@$krbhost
+```
+
+
+* Update SSH service configs.
+Edit SSH daemon (ssh server side) config /etc/ssh/sshd_config and update following lines. This will suggest to enable GSSAPI & clean the credental cache once logged out
+``` 
+sudo sed -i 's/#GSSAPIAuthentication no/GSSAPIAuthentication yes/g' /etc/ssh/sshd_config 
+sudo sed -i 's/#GSSAPICleanupCredentials yes/GSSAPICleanupCredentials yes/g' /etc/ssh/sshd_config 
+```
+* Restart SSH service  
+```
+sudo invoke-rc.d ssh restart
+```
+* Update SSH client config to use kerbseros service.  
+Edit SSH client config /etc/ssh/ssh_config and enable the following lines. This will suggest to enable delegation to kerberos server & host authentication should be enabled as described below.
+``` 
+sudo sed -i 's/#   GSSAPIAuthentication no/GSSAPIAuthentication yes/g' /etc/ssh/ssh_config 
+sudo sed -i 's/    GSSAPIDelegateCredentials no/    GSSAPIDelegateCredentials yes/g' /etc/ssh/ssh_config 
+```
+
+
+
+Lets say user called krbuser who is local user of server server2.exp.com & he will be logging in from node server3.exp.com. Per kerberos model krbuser & host server2.exp.com will be added to kerberos principals & underneath ssh will delegate the login.
 
 **@server2.exp.com**
 * Add host into kerberos database & generate keytab file. Note that this keytab is equivalent of password & will be used by ssh to communicate to kerberos server to validate the tickets users passed as part of ssh login. 
