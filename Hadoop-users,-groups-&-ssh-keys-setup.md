@@ -44,16 +44,18 @@ sudo passwd hduser
 
 ## Enable password less logins using ssh-keys
 
-* Enable for hdfs by login using `ssh hdfs@$hdhost`
+* Enable for hdfs
 Execute below commands:
 ```
+ssh hdfs@$hdhost
 export  hdhost=server1.exp.com
 ssh-keygen -t rsa
 ssh-copy-id -i hdfs@$hdhost
 ```
-* Enable for yarn by login using `ssh yarn@$hdhost`
+* Enable for yarn
 Execute below commands:
 ```
+ssh yarn@$hdhost
 export  hdhost=server1.exp.com
 ssh-keygen -t rsa
 ssh-copy-id -i yarn@$hdhost
