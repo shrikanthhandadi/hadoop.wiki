@@ -104,7 +104,7 @@ sudo mkdir $hdroot/$mode/hadoop-$hdversion/logs
 sudo chown -R root:hadoop $hdroot/$mode/hadoop-$hdversion
 sudo chmod 6050 $hdroot/$mode/hadoop-$hdversion/bin/container-executor
 sudo chmod 050 $hdroot/$mode/hadoop-$hdversion/etc/hadoop/container-executor.cfg
-sudo chmod 770 $hdroot/$mode/hadoop-$hdversion/logs
+sudo chmod 775 $hdroot/$mode/hadoop-$hdversion/logs
 ```
 
 * Format the dfs
