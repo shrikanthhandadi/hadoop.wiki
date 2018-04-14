@@ -2,17 +2,17 @@
 ## SSL setup -self signed certifcate 
 Ref: https://www.ibm.com/support/knowledgecenter/SSPT3X_4.1.0/com.ibm.swg.im.infosphere.biginsights.admin.doc/doc/admin_ssl_hbase_mr_yarn_hdfs_web.html
 
+* Login to the host using a sudo'er
+```
+ssh shrikanth@$hdhost
+```
+
 * Set the mode
 ```
 export hdroot=/usr/local/hadoop
 export mode=pseudo
 export hdhost=server1.exp.com
 export srchost= #the host from which you want to copy all.jks, you can leave it blank if not applicable
-```
-
-* Login to the host using a sudo'er
-```
-ssh shrikanth@$hdhost
 ```
 
 * Create the SSL folder
