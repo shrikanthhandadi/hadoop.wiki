@@ -73,7 +73,7 @@ sudo rm -rf /var/lib/krb5kdc
 * Add kerberos server as entry for /etc/hosts. Assuming your IP is 192.168.1.151 execute below line.
 ```
 export ipaddr=192.168.1.151
-sudo sed -i '3i '"$ipaddr"' krbserver.exp.com' /etc/hosts 
+sudo sed -i '5i '"$ipaddr"' krbserver.exp.com' /etc/hosts 
 ```
 
 * Check the timezone if it is as expected.
