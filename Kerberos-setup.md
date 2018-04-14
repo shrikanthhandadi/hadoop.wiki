@@ -4,7 +4,7 @@ Domain we use is EXP.COM, kerberos KDC & Admin server is krbserver.exp.com
 * Add kerberos server as entry for /etc/hosts. Assuming your IP is 192.168.1.151 execute below line.
 ```
 export ipaddr=192.168.1.151
-sudo sed -i '3i '"$ipaddr"' krbserver.exp.com' /etc/hosts 
+sudo sed -i '5i '"$ipaddr"' krbserver.exp.com' /etc/hosts 
 ```
 
 * Install kerberos admin server & key distribution center.
