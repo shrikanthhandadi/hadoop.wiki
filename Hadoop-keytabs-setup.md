@@ -1,6 +1,6 @@
 Document assumes below variable as reference, you need to change this as per need. 
 ```
- mode=pseudo  #for pseudo distributed setup vs fully for fully distributed
+ mode=<mode>  #for pseudo distributed setup vs fully for fully distributed
  hdhost=server1.exp.com
 ```
 
@@ -40,10 +40,10 @@ echo $kpass | kadmin -p kadmin1/admin -q "addprinc -policy service -randkey mapr
 sudo mkdir -p $hdroot/$mode/secure/keytabs
 cd $hdroot/$mode/secure/keytabs
 sudo chown shrikanth:hadoop $hdroot/$mode/secure/keytabs
-echo $kpass | kadmin -p kadmin1/admin -q "ktadd -k hdfs.keytab -randkey hdfs/$hdhost"
-echo $kpass | kadmin -p kadmin1/admin -q "ktadd -k yarn.keytab -randkey yarn/$hdhost"
-echo $kpass | kadmin -p kadmin1/admin -q "ktadd -k mapred.keytab -randkey mapred/$hdhost"
-echo $kpass | kadmin -p kadmin1/admin -q "ktadd -k http.keytab -randkey HTTP/$hdhost"
+echo $kpass | kadmin -p kadmin1/admin -q "ktadd -k hdfs.keytab hdfs/$hdhost"
+echo $kpass | kadmin -p kadmin1/admin -q "ktadd -k yarn.keytab yarn/$hdhost"
+echo $kpass | kadmin -p kadmin1/admin -q "ktadd -k mapred.keytab mapred/$hdhost"
+echo $kpass | kadmin -p kadmin1/admin -q "ktadd -k http.keytab HTTP/$hdhost"
 
 ```
 
