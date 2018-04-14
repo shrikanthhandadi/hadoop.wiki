@@ -110,7 +110,7 @@ This will be used for authenticating with kerberos service by the services like 
 ```
 echo $kpass | kadmin -p kadmin1/admin -q "addpol -minlength 1 -minclasses 1 host"
 echo $kpass | kadmin -p kadmin1/admin -q "addprinc -policy host -randkey host/$krbhost"
-echo $kpass | kadmin -p kadmin1/admin -q "ktadd -k /etc/krb5.keytab -randkey host/$krbhost"
+echo $kpass | sudo kadmin -p kadmin1/admin -q "ktadd -k /etc/krb5.keytab host/$krbhost"
 sudo klist -k -t /etc/krb5.keytab      #checks the keytab
 ```
 
@@ -126,9 +126,10 @@ sudo invoke-rc.d ssh restart
 ##### Client related
 
 * Create the user krbuser@krbhost  
-The special password '*K*' will suggest ssh server to use kerberos for user logins.
+If you want to disable password based login set it to '*K*'. Or it will have dual login.
 ```
 sudo adduser $krbuser
+# If you want to disable password login use below command
 sudo usermod -p '*K*' $krbuser
 ```
 
@@ -136,10 +137,10 @@ sudo usermod -p '*K*' $krbuser
 There will be password set, that you should remember for login. Note that policy for the password is most simple for demo purpose. You can use password as simple as number 1.
 ```
 echo $kpass | kadmin -p kadmin1/admin -q "addpol -minlength 1 -minclasses 1 user"	
-kadmin -p kadmin1/admin -q "addprinc -policy user $krbuser"
+echo $kpass | kadmin -p kadmin1/admin -q "addprinc -policy user -randkey $krbuser"
 
 echo $kpass | kadmin -p kadmin1/admin -q "ktadd -k /tmp/${krbuser}.keytab -randkey $krbuser"
-klist -k -t /tmp/${krbuser}.keytab           #verify keytab
+klist -k -t /tmp/$krbuser.keytab           #verify keytab
 ```
 * Update SSH client config to use kerbseros service.  
 Edit SSH client config /etc/ssh/ssh_config and enable the following lines. This will suggest to enable delegation to kerberos server & host authentication should be enabled as described below.
@@ -149,7 +150,7 @@ sudo sed -i 's/    GSSAPIDelegateCredentials no/    GSSAPIDelegateCredentials ye
 ```
 
 ##### Demo
-* Login using kerberos with password
+* Login using regular password.
 ```
 ssh $krbuser@$krbhost
 ```
@@ -163,7 +164,7 @@ ssh $krbuser@$krbhost
 
 ***
 
-### Java JCE policy to support AES 256 encryption  
+### Java JCE policy to support AES 256 encryption for Java 8 and lesser.  
 If you happened use Java with Kerberos, you should install JCE policy manually to support AES 256. Below are the steps.
 ```
 wget --continue --no-check-certificate -P /tmp/ --header "Cookie: oraclelicense=accept-securebackup-cookie"  http://download.oracle.com/otn-pub/java/jce/8/jce_policy-8.zip
@@ -178,7 +179,7 @@ sudo cp /tmp/UnlimitedJCEPolicyJDK8/US_export_policy.jar  /usr/lib/jvm/java-8-or
 
 ***
 
-### Windows as kerberos client using Java 
+### Windows as kerberos client using Java
 If you need support on windows to run the Kerberos client, say in case you are using Hadoop which runs on Linux with full secure mode & you need to access it via Windows. 
 Here we use Java provided kinit & klist for generating tickets.
 
@@ -189,9 +190,9 @@ Here we use Java provided kinit & klist for generating tickets.
 ```
 scp shrikanth@krbserver.exp.com:/etc/krb5.conf %JAVA_HOME%/conf/security/
 ```
-* Now install Java JCE policy file to add support to AES 256 encryption if you chose so in Kerberos server list of supported encryption.
-  Download the policy file depending on your Java version from http://www.oracle.com/technetwork/java/javase/downloads/index.html
-  Extract the files local_policy.jar & US_export_policy.jar under folder ```%JAVA_HOME%/jre/lib/security```
+* Now install Java JCE policy file to add support to AES 256 encryption if you chose so in Kerberos server list of supported encryption for Java 8 & lesser.   
+Download the policy file depending on your Java version from http://www.oracle.com/technetwork/java/javase/downloads/index.html
+Extract the files local_policy.jar & US_export_policy.jar under folder ```%JAVA_HOME%/jre/lib/security```
 * Now generate the kerberos ticket by executing ```%JAVA_HOME%/bin/kinit krbuser```
 * Verify the generated ticket by executing ```%JAVA_HOME%/bin/klist```
 
