@@ -1,7 +1,7 @@
 ### Create startup scripts
 * Set Hadoop version
 ```
-export hdversion=3.0.0
+export hdversion=3.1.0
 export hdroot=/usr/local/hadoop
 export mode=pseudo
 export hdhome=$hdroot/$mode/hadoop-$hdversion
