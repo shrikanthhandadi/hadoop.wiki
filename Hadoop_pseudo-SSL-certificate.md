@@ -28,7 +28,7 @@ sh -c 'echo "export SERVER_KEY_LOCATION=\$hdroot/\$mode/secure/ssl/SERVER_KEY_LO
 
 chmod 755 $hdroot/$mode/secure/ssl/gen-server-key.sh
 
-$hdroot/$hdmode/secure/ssl/gen-server-key.sh
+$hdroot/$mode/secure/ssl/gen-server-key.sh
 ```
 
 * Create script & execute to generate client certificate.
