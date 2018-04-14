@@ -59,20 +59,29 @@ sudo kadmin.local -q "addprinc -policy admin kadmin1/admin"
 ***
 
 #### Purging Kerberos 
-Please execute below commands to completely remove Kerberos.
+Execute below commands to completely remove Kerberos.
 
 ```
 sudo apt purge -y krb5-kdc krb5-admin-server krb5-config krb5-locales krb5-user krb5.conf
 sudo rm -rf /var/lib/krb5kdc
 ```
 
-### Client side setups 
-Considering server1.exp.com server2.exp.com server3.exp.com server4.exp.com as list of clients, execute below steps in all servers.   
-Important: It is essential the timezone are same as server
+### Client side setups  
+
+* Login as a sudo'er. 
+
+* Add kerberos server as entry for /etc/hosts. Assuming your IP is 192.168.1.151 execute below line.
+```
+export ipaddr=192.168.1.151
+sudo sed -i '3i '"$ipaddr"' krbserver.exp.com' /etc/hosts 
+```
+
+* Check the timezone if it is as expected.
 ```
 timedatectl | grep "Time zone
 sudo timedatectl set-timezone Asia/Kolkata
 ```
+
 To get list of supported timezones you can use command `sudo timedatectl list-timezones `
 * Install kerberos user package
 ``` 
@@ -82,30 +91,6 @@ sudo apt-get install krb5-user krb5-config
 * Copy kerberos config file /etc/krb5.conf from kerberos server to similcar location in local server
 ``` 
 sudo scp shrikanth@krbserver.exp.com:/etc/krb5.conf /etc/krb5.conf 
-```
-
-**SSH related setups**
-
-* Install ssh server if already not installed. All the servers will use ssh as the means for connectivity.
-``` 
-sudo apt-get install openssh-server 
-```
-
-* Edit SSH daemon (ssh server side) config /etc/ssh/sshd_config and update following lines. This will suggest to enable GSSAPI & clean the credental cache once logged out
-``` 
-sudo sed -i 's/#GSSAPIAuthentication no/GSSAPIAuthentication yes/g' /etc/ssh/sshd_config 
-sudo sed -i 's/#GSSAPICleanupCredentials yes/GSSAPICleanupCredentials yes/g' /etc/ssh/sshd_config 
-```
-
-* Edit SSH client config /etc/ssh/ssh_config and enable the following lines. This will suggest to enable delegation to kerberos server & host authentication should be enabled as described below.
-``` 
-sudo sed -i 's/#   GSSAPIAuthentication no/GSSAPIAuthentication yes/g' /etc/ssh/ssh_config 
-sudo sed -i 's/    GSSAPIDelegateCredentials no/    GSSAPIDelegateCredentials yes/g' /etc/ssh/ssh_config 
-```
-
-* Restart SSH service
-```
-sudo invoke-rc.d ssh restart
 ```
 
 ***
@@ -119,19 +104,26 @@ export krbuser=krbuser
 export krbhost=server1.exp.com
 export kpass=1                    #kerberos admin password
 ```
-
-* Create principle krbhost with policy host at Kerberos service   
+##### Server related
+* Create principle krbhost with policy host & keytab at Kerberos service   
+This will be used for authenticating with kerberos service by the services like SSH.
 ```
 echo $kpass | kadmin -p kadmin1/admin -q "addpol -minlength 1 -minclasses 1 host"
 echo $kpass | kadmin -p kadmin1/admin -q "addprinc -policy host -randkey host/$krbhost"
+echo $kpass | kadmin -p kadmin1/admin -q "ktadd -k /etc/krb5.keytab -randkey host/$krbhost"
+sudo klist -k -t /etc/krb5.keytab      #checks the keytab
 ```
 
-* Create the keytab for krbhost  @krbhost 
-This will be used for contacting with kerberos service by the service like SSH.
+* Update SSH service configs & restart the service.  
+Edit SSH daemon (ssh server side) config /etc/ssh/sshd_config and update following lines. This will suggest to enable GSSAPI & clean the credental cache once logged out
+``` 
+sudo sed -i 's/#GSSAPIAuthentication no/GSSAPIAuthentication yes/g' /etc/ssh/sshd_config 
+sudo sed -i 's/#GSSAPICleanupCredentials yes/GSSAPICleanupCredentials yes/g' /etc/ssh/sshd_config 
+
+sudo invoke-rc.d ssh restart
 ```
-echo $kpass | kadmin -p kadmin1/admin -q "ktadd -k /etc/krb5.keytab -randkey host/$krbhost"
-sudo klist -k -t /etc/krb5.keytab
-```
+
+##### Client related
 
 * Create the user krbuser@krbhost  
 The special password '*K*' will suggest ssh server to use kerberos for user logins.
@@ -144,15 +136,19 @@ sudo usermod -p '*K*' $krbuser
 There will be password set, that you should remember for login. Note that policy for the password is most simple for demo purpose. You can use password as simple as number 1.
 ```
 echo $kpass | kadmin -p kadmin1/admin -q "addpol -minlength 1 -minclasses 1 user"	
-kadmin -p kadmin1/admin -q "addprinc -policy user krbuser"
-```
+kadmin -p kadmin1/admin -q "addprinc -policy user $krbuser"
 
-* Generate & verify keytab for krbuser  
-```
 echo $kpass | kadmin -p kadmin1/admin -q "ktadd -k /tmp/${krbuser}.keytab -randkey $krbuser"
-klist -k -t /tmp/${krbuser}.keytab
+klist -k -t /tmp/${krbuser}.keytab           #verify keytab
+```
+* Update SSH client config to use kerbseros service.  
+Edit SSH client config /etc/ssh/ssh_config and enable the following lines. This will suggest to enable delegation to kerberos server & host authentication should be enabled as described below.
 ``` 
+sudo sed -i 's/#   GSSAPIAuthentication no/GSSAPIAuthentication yes/g' /etc/ssh/ssh_config 
+sudo sed -i 's/    GSSAPIDelegateCredentials no/    GSSAPIDelegateCredentials yes/g' /etc/ssh/ssh_config 
+```
 
+##### Demo
 * Login using kerberos with password
 ```
 ssh $krbuser@$krbhost
@@ -165,60 +161,10 @@ klist
 ssh $krbuser@$krbhost
 ```
 
-
-* Update SSH service configs.
-Edit SSH daemon (ssh server side) config /etc/ssh/sshd_config and update following lines. This will suggest to enable GSSAPI & clean the credental cache once logged out
-``` 
-sudo sed -i 's/#GSSAPIAuthentication no/GSSAPIAuthentication yes/g' /etc/ssh/sshd_config 
-sudo sed -i 's/#GSSAPICleanupCredentials yes/GSSAPICleanupCredentials yes/g' /etc/ssh/sshd_config 
-```
-* Restart SSH service  
-```
-sudo invoke-rc.d ssh restart
-```
-* Update SSH client config to use kerbseros service.  
-Edit SSH client config /etc/ssh/ssh_config and enable the following lines. This will suggest to enable delegation to kerberos server & host authentication should be enabled as described below.
-``` 
-sudo sed -i 's/#   GSSAPIAuthentication no/GSSAPIAuthentication yes/g' /etc/ssh/ssh_config 
-sudo sed -i 's/    GSSAPIDelegateCredentials no/    GSSAPIDelegateCredentials yes/g' /etc/ssh/ssh_config 
-```
-
-
-
-Lets say user called krbuser who is local user of server server2.exp.com & he will be logging in from node server3.exp.com. Per kerberos model krbuser & host server2.exp.com will be added to kerberos principals & underneath ssh will delegate the login.
-
-**@server2.exp.com**
-* Add host into kerberos database & generate keytab file. Note that this keytab is equivalent of password & will be used by ssh to communicate to kerberos server to validate the tickets users passed as part of ssh login. 
-```
-export kpass=1 #kerberos admin password
-echo $kpass | kadmin -p kadmin1/admin -q "addpol -minlength 1 -minclasses 1 host"	
-echo $kpass | kadmin -p kadmin1/admin -q "addprinc -policy host -randkey host/server2.exp.com"
-echo $kpass | kadmin -p kadmin1/admin -q "ktadd -k /etc/krb5.keytab -randkey host/server2.exp.com"
-```
-
-* Add user also into kerberos database & remember the password
-```
-echo $kpass | kadmin -p kadmin1/admin -q "addpol -minlength 1 -minclasses 1 user"	
-kadmin -p kadmin1/admin -q "addprinc -policy user krbuser"
-```
-
-* Now add test user krbuser with special password as '*K*' -this is the indicator that will suggest ssh server to use kerberos for user logins
-```
-sudo adduser krbuser
-sudo usermod -p '*K*' krbuser
-```
-
-**@server3.exp.com**
-* do a kinit to generate kerberos token & login to server2.exp.com. For any troubleshooting look at the log tail which is described in above steps.
-``` 
-kinit krbuser
-ssh krbuser@server2.exp.com 
-```
-
 ***
 
-### Install JCE policy on each server to support AES 256 encryption
-
+### Java JCE policy to support AES 256 encryption  
+If you happened use Java with Kerberos, you should install JCE policy manually to support AES 256. Below are the steps.
 ```
 wget --continue --no-check-certificate -P /tmp/ --header "Cookie: oraclelicense=accept-securebackup-cookie"  http://download.oracle.com/otn-pub/java/jce/8/jce_policy-8.zip
 
@@ -228,13 +174,12 @@ unzip /tmp/jce_policy-8.zip -d /tmp
 
 sudo cp /tmp/UnlimitedJCEPolicyJDK8/local_policy.jar  /usr/lib/jvm/java-8-oracle/jre/lib/security/local_policy.jar
 sudo cp /tmp/UnlimitedJCEPolicyJDK8/US_export_policy.jar  /usr/lib/jvm/java-8-oracle/jre/lib/security/US_export_policy.jar
-
 ```
 
 ***
 
-### Windows as kerberos client 
-If you need support on windows to run the Kerberos client, say in case you are using Hadoop which runs on Linux with full secure mode & you need to access it via Windows, below are the steps
+### Windows as kerberos client using Java 
+If you need support on windows to run the Kerberos client, say in case you are using Hadoop which runs on Linux with full secure mode & you need to access it via Windows. 
 Here we use Java provided kinit & klist for generating tickets.
 
 * Add kerberos server host entry to file ```C:\Windows\System32\drivers\etc\hosts``` which maps to IP
@@ -244,7 +189,7 @@ Here we use Java provided kinit & klist for generating tickets.
 ```
 scp shrikanth@krbserver.exp.com:/etc/krb5.conf %JAVA_HOME%/conf/security/
 ```
-* Now install JCE policy file to add support to AES 256 encryption if you chose so in Kerberos server list of supported encryption.
+* Now install Java JCE policy file to add support to AES 256 encryption if you chose so in Kerberos server list of supported encryption.
   Download the policy file depending on your Java version from http://www.oracle.com/technetwork/java/javase/downloads/index.html
   Extract the files local_policy.jar & US_export_policy.jar under folder ```%JAVA_HOME%/jre/lib/security```
 * Now generate the kerberos ticket by executing ```%JAVA_HOME%/bin/kinit krbuser```
