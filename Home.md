@@ -17,7 +17,7 @@ Welcome to the hadoop wiki!
    * [Setup Kerberos](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_pseudo-kerberos-setup)
    * [Setup user,group,ssh-key](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_pseudo-users,-groups-&-ssh-keys-setup)
    * [Setup keytabs](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_fully-keytabs-setup)
-   * [Setup SSL certificate](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_pseudo-SSL-certificate)
+   * [Setup SSL certificate](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_fully-SSL-certificate)
    * [Setup Hadoop](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_fully-setup)
    * [Setup startup/shutdown script](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_fully-startup-shutdown-script)
    * [Checkout & verification](https://github.com/shrikanthhandadi/hadoop/wiki/Hadoop_fully-checkout-&-verification)
