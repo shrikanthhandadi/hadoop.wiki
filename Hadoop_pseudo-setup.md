@@ -13,7 +13,7 @@ ssh shrikanth@$hdhost
 * Set Hadoop version, root dir, mode (pseudo/fully) you want to continue with
 ```
 export hdhost=server1.exp.com
-export hdversion=3.0.0
+export hdversion=3.1.0
 export hdroot=/usr/local/hadoop
 export mode=pseudo
 ```
