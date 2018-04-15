@@ -95,7 +95,7 @@ sudo scp shrikanth@krbserver.exp.com:/etc/krb5.conf /etc/krb5.conf
 
 ***
 
-### Demo of user SSH authentication using kerberos
+### Demo of user SSH authentication using kerberos (not required for Hadoop)
 
 #### Single server
 * Set the mode
@@ -164,7 +164,7 @@ ssh $krbuser@$krbhost
 
 ***
 
-### Java JCE policy to support AES 256 encryption for Java 8 and lesser.  
+### Java JCE policy to support AES 256 encryption for Java 8 and lesser (not required for Hadoop).  
 If you happened use Java with Kerberos, you should install JCE policy manually to support AES 256. Below are the steps.
 ```
 wget --continue --no-check-certificate -P /tmp/ --header "Cookie: oraclelicense=accept-securebackup-cookie"  http://download.oracle.com/otn-pub/java/jce/8/jce_policy-8.zip
