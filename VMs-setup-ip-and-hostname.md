@@ -58,6 +58,6 @@ fi
 ```
 sudo sed -i '/127.0.1.1\tubuntu/d' /etc/hosts
 
-sudo rebooot             # error might get thrown, but retry
+sudo reboot             # error might get thrown, but retry
 
 ```
