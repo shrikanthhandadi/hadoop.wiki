@@ -68,7 +68,7 @@ sh -e -c 'echo "yarn.nodemanager.linux-container-executor.group=hadoop\nbanned.u
 
 * Update hadoop-env.sh 
 ```
-sed -i 's|# export JAVA_HOME=|export JAVA_HOME=/usr/lib/jvm/java-9-oracle|' $hdroot/$mode/hadoop-$hdversion/etc/hadoop/hadoop-env.sh
+sed -i 's|# export JAVA_HOME=|export JAVA_HOME=/usr/lib/jvm/java-8-oracle|' $hdroot/$mode/hadoop-$hdversion/etc/hadoop/hadoop-env.sh
 
 #add below line to include java activation module
 sed -i -e '$aexport HADOOP_OPTS="--add-modules java.activation"' $hdroot/$mode/hadoop-$hdversion/etc/hadoop/hadoop-env.sh
@@ -115,6 +115,6 @@ sudo chmod 775 $hdroot/$mode/hadoop-$hdversion/logs
 sudo mkdir $hdroot/$mode/hdfs
 sudo chown hdfs:hadoop $hdroot/$mode/hdfs
 
-export JAVA_HOME=/usr/lib/jvm/java-9-oracle
+export JAVA_HOME=/usr/lib/jvm/java-8-oracle
 sudo -H -u hdfs bash -c "$hdroot/$mode/hadoop-$hdversion/bin/hdfs namenode -format"
 ```
