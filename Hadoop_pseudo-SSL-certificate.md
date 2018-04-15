@@ -43,7 +43,7 @@ $hdroot/$mode/secure/ssl/gen-client-key.sh $srchost
 * Validate the common truststore file.
 ```
 keytool -list -v -keystore $hdroot/$mode/secure/ssl/CLIENT_KEY_LOCATION/all.jks -storepass passw0rd
-keytool -v -list -keystore $hdroot/$mode/secure/ssl/SERVER_KEY_LOCATION/keystore.jks  -storepass SERVER_STOREPASS_PASSWORD
+keytool -v -list -keystore $hdroot/$mode/secure/ssl/SERVER_KEY_LOCATION/keystore.jks  -storepass SERVER_PASSWORD
 keytool -v -list -keystore $hdroot/$mode/secure/ssl/SERVER_KEY_LOCATION/truststore.jks  -storepass s3cret
 keytool -printcert -v -file $hdroot/$mode/secure/ssl/SERVER_KEY_LOCATION/ceritficate.jks
 ```
