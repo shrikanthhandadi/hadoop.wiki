@@ -16,7 +16,7 @@ sudo apt-get update
 ```
 * Install Java
 ```
-sudo apt-get install oracle-java9-installer
+sudo apt-get install oracle-java8-installer
 ```
 * Verify the Java setup by using below commands
 ```
