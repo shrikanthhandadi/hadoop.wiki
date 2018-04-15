@@ -54,7 +54,7 @@ ssh hdfs@$hdhost
 ```
 * Now set the env
 ```
-export hdversion=3.0.0
+export hdversion=3.1.0
 export hdroot=/usr/local/hadoop
 export mode=pseudo
 export hdhost=server1.exp.com
@@ -82,7 +82,7 @@ ssh hduser@$hdhost
 
 * Set the mode
 ```
-export hdversion=3.0.0
+export hdversion=3.1.0
 export hdroot=/usr/local/hadoop
 export mode=pseudo
 export kpass=1
@@ -112,7 +112,7 @@ hadoop fs -cat input/sample.txt
 * Run the out of the box provided map reduce program
 ```
 hadoop fs -rm -r output/1
-hadoop jar $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-3.0.0.jar wordcount input output/1
+hadoop jar $HADOOP_HOME/share/hadoop/mapreduce/hadoop-mapreduce-examples-$hdversion.jar wordcount input output/1
 hadoop fs -ls output/1
 
 ```
