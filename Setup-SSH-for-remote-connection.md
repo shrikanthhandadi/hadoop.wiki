@@ -4,7 +4,7 @@ If you chose to go with server edition here on wards it would be convenient if y
 * Spin up VM if already not & login.
 * Install open ssh using command  
 ```
-sudo apt-get install openssh-server
+sudo apt-get install openssh-server -y
 ```
 * Obtain server IP by execute command `ifconfig | grep "inet addr"` or `hostname -I` 
 
