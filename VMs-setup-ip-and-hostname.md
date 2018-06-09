@@ -59,5 +59,5 @@ sudo reboot             # error might get thrown, but retry
 
 ```
 
-####
+#### Windows setup
 * Now if you are using windows update hosts file located at `C:\Windows\System32\drivers\etc\hosts` with above content
