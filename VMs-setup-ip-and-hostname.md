@@ -2,7 +2,7 @@
 
 Document guides to setup a fixed IP for VMs & few other things we need to take care while we have connect to each other hosts seamlessly say via SSH connections. Here we do not use any DNS lookup or anything, rather hosts file will be manually added with entries.
 
-This guide assumes set of IP to hostname pair : `192.168.1.151 server1.exp.com `   
+This guide assumes set of IP to hostname pair. Example : `192.168.1.151 server1.exp.com `   
 You can change this to have your own values.
 
 #### Steps
@@ -51,9 +51,6 @@ then
 sudo sed -i '5i '"$peerhosts"' ' /etc/hosts
 fi
 ```
-
-* Now if you are using windows update hosts file located at `C:\Windows\System32\drivers\etc\hosts` with above content
-
 * Now we are good to reboot the server & can connect to the server externally using putty using above hostname
 ```
 sudo sed -i '/127.0.1.1\tubuntu/d' /etc/hosts
@@ -61,3 +58,6 @@ sudo sed -i '/127.0.1.1\tubuntu/d' /etc/hosts
 sudo reboot             # error might get thrown, but retry
 
 ```
+
+####
+* Now if you are using windows update hosts file located at `C:\Windows\System32\drivers\etc\hosts` with above content
